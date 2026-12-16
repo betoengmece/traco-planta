@@ -10,6 +10,7 @@ function layout(data) {
 
 export function renovation(data) {
   return {
+    budgets:data.budgets??{},
     original:layout(data.original?.walls && Array.isArray(data.stages) ? data.original : data),
     surveyed:Boolean(data.surveyed || data.template==='survey' || data.original?.template==='survey' || data.original?.surveyed),
     stages:Array.isArray(data.stages) ? data.stages : []
@@ -17,7 +18,7 @@ export function renovation(data) {
 }
 
 export function sharedRenovation(document) {
-  return {...document.original,surveyed:document.surveyed,original:document.original,stages:document.stages};
+  return {...document.original,budgets:document.budgets,surveyed:document.surveyed,original:document.original,stages:document.stages};
 }
 
 function records(plan) {

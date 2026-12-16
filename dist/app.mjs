@@ -10,7 +10,7 @@ import { kitchenWindowDimensions, livingRoomLabel, livingWindowDimensions, lower
 import { resizeWindowType, withWindowTypes } from './window-types.mjs';
 import { measurePoint, wallFaces } from './measure.mjs';
 import { projectCode, startSync } from './sync.mjs?v=20261124-original';
-import { renovation, reviewStage, reviewStageRemoval, sharedRenovation, stagePlans } from './renovation.mjs?v=20261128-grupos';
+import { renovation, reviewStage, reviewStageRemoval, sharedRenovation, stagePlans } from './renovation.mjs?v=20261216-budget';
 import { minimumWallLength, moveWallEndpoint, moveWallGroup, snapWallPoint, straightenedEnd, stretchPoint, wallDragDelta } from './wall-edit.mjs';
 
 const $ = id => document.getElementById(id);
@@ -107,6 +107,7 @@ function applyRemote(data) {
   $('project-access').hidden=true;
   $('editor').hidden=false;
   $('timeline').hidden=false;
+  $('budget').hidden=false;
   $('share').hidden=false;
   displayStage(stageId,optionId);
   if (first) resize();
@@ -182,7 +183,7 @@ function renderTimeline() {
   $('delete-stage').hidden=Boolean(editing || optionId || stageId===null);
   $('edit-stage').disabled=$('add-stage').disabled=$('delete-stage').disabled=savingStage;
   $('add-stage').hidden=Boolean(editing || optionId);
-  $('stage-menu-label').textContent=optionId ? 'Etapas' : stageId===null ? 'Original' : list.querySelector('[aria-current]')?.textContent ?? 'Nova etapa';
+  $('stage-menu-label').textContent=optionId ? 'Etapas' : stageId===null ? 'Original · '+remodel.stages.length+(remodel.stages.length===1?' etapa':' etapas') : list.querySelector('[aria-current]')?.textContent ?? 'Nova etapa';
   $('stage-draft').hidden=!editing;
   const editingOriginal=editing?.id===null;
   $('original-edit-warning').hidden=!editingOriginal;
@@ -2221,7 +2222,7 @@ document.addEventListener('keyup',event => {
 });
 
 document.addEventListener('keydown',event => {
-  if (!remodel || event.target.matches('input,select,textarea') || $('review-dialog').open || $('survey-dialog').open || $('furniture-catalog').open) return;
+  if ($('estimate').open || !remodel || event.target.matches('input,select,textarea') || $('review-dialog').open || $('survey-dialog').open || $('furniture-catalog').open) return;
   const key=event.key.toLowerCase();
   if ((event.metaKey || event.ctrlKey) && ['z','y'].includes(key)) {
     event.preventDefault();
@@ -2267,7 +2268,7 @@ window.addEventListener('beforeunload',event=>{
 });
 sync=startSync({
   applyRemote,
-  isBusy:()=>Boolean(editing || savingStage || dragging || $('survey-dialog').open || $('review-dialog').open),
+  isBusy:()=>Boolean($('estimate').open || editing || savingStage || dragging || $('survey-dialog').open || $('review-dialog').open),
   status:syncStatus,
   unavailable:message=>{ $('access-message').textContent=message; }
 });
@@ -2284,4 +2285,15 @@ $('share').onclick=async ()=>{
   } catch (error) {
     if (error?.name!=='AbortError') window.prompt('Copie este link e abra no outro aparelho:',url);
   }
+};
+
+import {openBudget} from './budget.mjs';
+$('budget').onclick=()=>{
+  if(editing||savingStage||optionId)return toast('Salve a edição ou selecione uma etapa salva para orçar.');
+  const at=remodel.stages.findIndex(s=>s.id===stageId);
+  const key=stageId??'original';
+  openBudget($('estimate'),project,plans[at],at<0?'Original':'Etapa '+(at+1)+' · '+remodel.stages[at].title,remodel.budgets[key],async draft=>{
+    const budgets={...remodel.budgets,[key]:draft};
+    return sync.save(sharedRenovation({...remodel,budgets}));
+  },toast);
 };
