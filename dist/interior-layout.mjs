@@ -169,3 +169,15 @@ export function interiorLayout(project) {
   }
   return {rooms,items:[...items,...customFurniture(project)]};
 }
+
+export function surveyPads(project){
+  const walls=new Map(project.walls.map(w=>[w.id,w]));
+  const pads=[];
+  const colors=['#f0e9dc','#e1ebee','#d9e9e6','#e8d6bd','#dbe6cb','#72caca','#c7835f'];
+  for(const w of project.walls) for(const [name,x,y,r,b,t,vertical] of w.surveyPads??[]){
+    const at=(id,axis)=>typeof id==='number'?id:walls.get('ad-'+id)?.a[axis];
+    const left=at(x,'x'),top=at(y,'y'),right=at(r,'x'),bottom=at(b,'y');
+    if(right>left && bottom>top) pads.push({name,left,right,top,bottom,vertical,color:colors[t],t});
+  }
+  return pads;
+}
