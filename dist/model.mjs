@@ -7,7 +7,7 @@ import { surveyOutline } from './survey.mjs?v=20261122-janela-cozinha';
 import { canStand, eyeHeight, walkBarriers, walkCameraDistance, walkSpawn, walkStep } from './walk.mjs?v=20261128-caminhada';
 import { createGardenView } from './garden-view.mjs?v=20261128-vista-norte';
 import { livingRoomFurniture } from './living-room.mjs?v=20261126-catalogo';
-import { interiorLayout } from './interior-layout.mjs?v=20261126-reforma3';
+import { interiorLayout, surveyPads } from './interior-layout.mjs?v=20261219-pads';
 import { makeInterior } from './interior-model.mjs?v=20261126-catalogo';
 import { siteExterior } from './site-exterior.mjs';
 import { makeExterior } from './exterior-model.mjs?v=20261122-ressalto';
@@ -346,7 +346,13 @@ export function createModel(host, onZoom, northKitchenPhoto) {
     }
   }
 
+  const padMaterials=new Map();
   function addInteriors(project, {rooms,items}) {
+    for(const p of surveyPads(project)){
+      if(!padMaterials.has(p.color))padMaterials.set(p.color,new THREE.MeshStandardMaterial({color:p.color,roughness:p.t===5?.18:.88}));
+      const h=p.t===6?.91:.04;
+      solid(assembly,(p.left+p.right)/2,h/2-.041,(p.top+p.bottom)/2,p.right-p.left,h,p.bottom-p.top,padMaterials.get(p.color));
+    }
     for (const group of [ceiling,finishes]) {
       for (const surface of group.children) surface.geometry.dispose();
       group.clear();
