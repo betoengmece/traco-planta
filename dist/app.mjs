@@ -1,3 +1,4 @@
+import {projectMenu} from './projects.mjs';
 import { kitchenOptionPlan, kitchenOptions } from './kitchen-options.mjs?v=20261126-catalogo';
 import { siteExterior } from './site-exterior.mjs';
 import { furnitureCatalog, furnitureContains, furnitureCopy, furnitureGroupId, furnitureGroupTargets, furnitureNames, furnitureTarget } from './furniture-position.mjs?v=20261128-grupos';
@@ -17,7 +18,7 @@ const $ = id => document.getElementById(id);
 const plan = $('plan');
 const stage = $('stage');
 const context = plan.getContext('2d');
-const kitchenPhotoKey='traco-planta-foto-janela-cozinha';
+let kitchenPhotoKey='traco-planta-foto-janela-cozinha';
 const defaultKitchenPhoto=new URL('./assets/vista-cozinha.webp',import.meta.url).href;
 const northKitchenPhoto=new URL('./assets/vista-cozinha-norte.webp',import.meta.url).href;
 const unit = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 });
@@ -102,6 +103,8 @@ function syncStatus(state,text) {
 function applyRemote(data) {
   if (!data?.walls || !data?.openings) return;
   const first=!remodel;
+  showProject(data);
+  kitchenPhotoKey='traco-planta-foto-janela-cozinha'+(data.surveyed||data.template==='survey'?'':':'+projectCode(location.hash));
   remodel=renovation(Array.isArray(data.stages) ? data : prepareProject(data));
   plans=stagePlans(remodel);
   $('project-access').hidden=true;
@@ -169,7 +172,8 @@ function renderTimeline() {
     list.querySelector('[aria-current="step"]')?.scrollIntoView({block:'nearest',inline:'nearest'});
   }
   const options=$('kitchen-options');
-  options.hidden=Boolean(editing);
+  options.hidden=Boolean(editing || !remodel.surveyed);
+  $('projects').disabled=Boolean(editing || savingStage);
   for (const button of options.querySelectorAll('button')) {
     button.setAttribute('aria-pressed',String(button.dataset.option===optionId));
     button.disabled=savingStage;
@@ -1890,6 +1894,8 @@ function refresh() {
       !kitchenWindowDimensions(visibleProject).length && !siteExterior(visibleProject));
   $('orientation').hidden=view==='model';
   $('scale-bar').hidden=view==='model';
+  $('empty').querySelector('strong').textContent=editing?'Planta em branco':project.name;
+  $('empty').querySelector('span').textContent=editing?'Escolha Parede para começar a desenhar.':'Toque em Editar Original para desenhar a primeira parede.';
   $('empty').hidden=project.walls.length>0 || !isPlan || tool!=='select';
   $('undo').disabled=!past.length || !editing;
   $('redo').disabled=!future.length || !editing;
@@ -2019,10 +2025,10 @@ async function setView(next) {
     const { createModel }=await import('./model.mjs?v=20261128-vista-norte');
     if (turn!==viewChange) return;
     host.replaceChildren();
-    model=createModel(host,value => { if (view==='model') $('zoom').value=Math.round(value*100)+'%'; },northKitchenPhoto);
+    model=createModel(host,value => { if (view==='model') $('zoom').value=Math.round(value*100)+'%'; },remodel.surveyed?northKitchenPhoto:null);
     model.setProject(project);
     updateModelControls();
-    restoreKitchenPhoto();
+    if(remodel.surveyed) restoreKitchenPhoto();
     model.fit();
     model.resume();
   } catch (error) {
@@ -2266,6 +2272,7 @@ $('access-link').oninput=event=>event.target.setCustomValidity('');
 window.addEventListener('beforeunload',event=>{
   if (editing && (past.length || $('stage-name').value.trim()!==editing.title)) event.preventDefault();
 });
+const showProject=projectMenu($('projects'));
 sync=startSync({
   applyRemote,
   isBusy:()=>Boolean($('estimate').open || editing || savingStage || dragging || $('survey-dialog').open || $('review-dialog').open),

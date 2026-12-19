@@ -7,11 +7,18 @@
 <title>Traço Planta</title>
 <link rel="stylesheet" href="./style.css?v=20261128-grupos">
 <link rel="stylesheet" href="./budget.css">
+<style>
+.top{grid-template-columns:auto minmax(0,1fr) auto auto}
+#projects{max-width:100%;min-width:0;width:190px;border:1px solid #c6d9ce;border-radius:8px;background:#edf5f0;color:#234c40;padding:7px;font:inherit;font-weight:650;cursor:pointer;text-overflow:ellipsis}
+#projects:disabled{cursor:default;opacity:.75}
+@media(max-width:960px){.top .save-status,.top .brand-name,.top #share span{display:none}.top{gap:6px}.top-actions{gap:4px}}
+@media(max-width:520px){.top .brand{display:none}.top{grid-template-columns:minmax(0,1fr) auto auto}.top #projects{padding:6px 2px;font-size:13px}.top #budget{padding:6px;font-size:12px}}
+</style>
 </head>
 <body>
 <header class="top">
   <div class="brand"><span class="brand-mark" data-icon="brand"></span><span class="brand-name">Traço<span>Planta</span></span></div>
-  <label class="project"><input id="project-name" aria-label="Nome do projeto" maxlength="70"></label>
+  <div class="project"><select id="projects" aria-label="Trocar projeto"></select><input hidden id="project-name"></div>
   <div class="view-toggle" aria-label="Modo de visualização">
     <button id="plan-button" aria-label="Planta 2D" aria-pressed="true"><i data-icon="plan"></i> <span>2D</span></button>
     <button id="model-button" aria-label="Vista 3D" aria-pressed="false"><i data-icon="cube"></i> <span>3D</span></button>
@@ -160,6 +167,6 @@
 </form></dialog>
 <dialog id="estimate" aria-label="Orçamento da reforma"></dialog>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
-<script type="module" src="./app.mjs?v=20261216-budget"></script>
+<script type="module" src="./app.mjs?v=20261219-houses"></script>
 </body>
 </html>
