@@ -2,7 +2,7 @@ import {projectMenu} from './projects.mjs';
 import { kitchenOptionPlan, kitchenOptions } from './kitchen-options.mjs?v=20261126-catalogo';
 import { siteExterior } from './site-exterior.mjs';
 import { furnitureCatalog, furnitureContains, furnitureCopy, furnitureGroupId, furnitureGroupTargets, furnitureNames, furnitureTarget } from './furniture-position.mjs?v=20261128-grupos';
-import { interiorLayout } from './interior-layout.mjs?v=20261126-reforma3';
+import { interiorLayout, surveyPads } from './interior-layout.mjs?v=20261219-pads';
 import { livingRoomFurniture } from './living-room.mjs?v=20261126-catalogo';
 import { bounds, changeWallThickness, clamp, distance, heading, interval, joinedWallCaps, length, placeOpening, pointAt, projectToWall, validateOpening, withWallThickness } from './geometry.mjs';
 import { icon, renderIcons } from './icons.mjs';
@@ -955,6 +955,12 @@ function draw() {
   const exterior=siteExterior(drawing);
   paintExterior(exterior);
   const interiors=interiorLayout(drawing);
+  const pads=surveyPads(drawing);
+  for (const p of pads) {
+    const a=screen({x:p.left,y:p.top});
+    context.fillStyle=p.color;
+    context.fillRect(a.x,a.y,(p.right-p.left)*camera.scale,(p.bottom-p.top)*camera.scale);
+  }
   paintRoomFloors(interiors.rooms);
   if (showOriginal) paintOriginal(true);
   drawing.walls.forEach(wall => paintWall(wall,drawing.walls));
@@ -964,6 +970,21 @@ function draw() {
   });
   const living=livingRoomFurniture(drawing);
   const items=living ? [...interiors.items,...[living.sofa,living.tv].filter(Boolean)] : interiors.items;
+  for(const p of pads){
+    if(!p.name) continue;
+    const pos=screen({x:(p.left+p.right)/2,y:(p.top+p.bottom)/2});
+    const w=(p.vertical?p.bottom-p.top:p.right-p.left)*camera.scale;
+    if(w<19)continue;
+    context.save();
+    context.translate(pos.x,pos.y);
+    if(p.vertical)context.rotate(-Math.PI/2);
+    context.font='600 '+clamp(camera.scale*.48,9,13)+'px DM Sans, sans-serif';
+    context.textAlign='center';
+    context.textBaseline='middle';
+    context.fillStyle='#24463f';
+    context.fillText(p.name,0,0,w-5);
+    context.restore();
+  }
   paintRoomItems(interiors.rooms,items);
   const selectedWall = selectedWalls.size===1 ? drawing.walls.find(wall => selectedWalls.has(wall.id)) : null;
   if (selectedWall) {
@@ -2022,7 +2043,7 @@ async function setView(next) {
   const host=$('model');
   host.innerHTML='<div class="model-error" role="status">Carregando vista 3D…</div>';
   try {
-    const { createModel }=await import('./model.mjs?v=20261128-vista-norte');
+    const { createModel }=await import('./model.mjs?v=20261219-pads');
     if (turn!==viewChange) return;
     host.replaceChildren();
     model=createModel(host,value => { if (view==='model') $('zoom').value=Math.round(value*100)+'%'; },remodel.surveyed?northKitchenPhoto:null);
