@@ -4,25 +4,15 @@ const storage='traco-projetos-v1';
 const valid=id=>typeof id==='string' && /^[A-Za-z0-9_-]{16,64}$/.test(id);
 
 export function projectMenu(select) {
-  const params=new URLSearchParams(location.hash.slice(1));
-  const current=projectCode(location.hash);
-  const projects=new Map();
+  const home='09b5ff243bed4e4daeac84d3b9d22d34';
+  const mother='Cn5vQhxeiEcyNuU4rBT5J4';
+  const projects=new Map([[home,'Casa Adalberto'],[mother,'Casa da mãe']]);
+  const current=projectCode(location.hash)||home;
+  if(!projectCode(location.hash))history.replaceState(null,'',location.pathname+location.search+'#p='+current);
   try {
     for(const [id,label] of JSON.parse(localStorage.getItem(storage)||'[]'))
-      if(valid(id) && typeof label==='string') projects.set(id,label);
+      if(valid(id) && !projects.has(id) && typeof label==='string') projects.set(id,label);
   } catch {}
-  const mother=params.get('mae');
-  const other=params.get('adalberto');
-  if(current && valid(other) && current!==other){
-    projects.set(current,'Casa da mãe');
-    projects.set(other,'Casa Adalberto');
-  }
-  if(current && valid(mother) && current!==mother){
-    projects.set(mother,'Casa da mãe');
-    projects.set(current,'Casa Adalberto');
-
-  }
-  // Keep private project codes in the fragment or local storage only.
   const nav=document.createElement('nav');
   nav.setAttribute('aria-label','Links dos projetos');
   nav.className='project-links';
@@ -68,23 +58,19 @@ export function projectMenu(select) {
       };
       nav.append(link);
     }
-    const mom=entries.find(([,label])=>label==='Casa da mãe')?.[0];
-    const home=entries.find(([,label])=>label==='Casa Adalberto')?.[0];
-    if(mom && home){
-      const both=document.createElement('button');
-      both.textContent='Copiar os dois';
-      both.title='Copiar um link privado que abre as duas casas em outro aparelho';
-      both.setAttribute('aria-live','polite');
-      both.onclick=async()=>{
-        const url=id===mom?address(mom)+'&adalberto='+home:address(home)+'&mae='+mom;
-        try {
-          await navigator.clipboard.writeText(url);
-          both.textContent='Link copiado';
-          setTimeout(()=>both.textContent='Copiar os dois',2000);
-        } catch {window.prompt('Link privado das duas casas',url);}
-      };
-      nav.append(both);
-    }
+    const both=document.createElement('button');
+    both.textContent='Copiar link geral';
+    both.title='Qualquer pessoa com o link pode abrir e editar as duas casas';
+    both.setAttribute('aria-live','polite');
+    both.onclick=async()=>{
+      const url=location.origin+location.pathname;
+      try {
+        await navigator.clipboard.writeText(url);
+        both.textContent='Link copiado';
+        setTimeout(()=>both.textContent='Copiar link geral',2000);
+      } catch {window.prompt('Link público das duas casas',url);}
+    };
+    nav.append(both);
     syncLock();
   }
   const render=id=>{
