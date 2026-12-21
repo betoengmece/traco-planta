@@ -109,8 +109,8 @@ function setup(menu){
  ['Room','Aux','All'].forEach((v,i)=>el(v).onclick=()=>{view=i;model?.reset();refresh()});
  let model,air=true,heat=true,mode=false;
  const refresh=()=>{
- el('Canvas').hidden=!mode;el('Plan').hidden=mode||second;
- el('New').hidden=mode||!second;el('Hob').style.display=heat?'':'none';
+ el('Canvas').hidden=!mode;el('Plan').toggleAttribute('hidden',mode||second);
+ el('New').toggleAttribute('hidden',mode||!second);el('Hob').style.display=heat?'':'none';
  el('New').setAttribute('viewBox',['-25 -39 330 316','272 -39 372 316','-25 -39 665 316'][view]);
  el('Upper').style.display=air?'':'none';el('Burn').style.display=heat?'':'none';
  for(const [id,v] of [['One',!second],['Two',second],['Room',view===0],['Aux',view===1],['All',view===2],['3',mode],['2',!mode],['Air',air],['Heat',heat]])el(id).setAttribute('aria-pressed',v);
@@ -234,11 +234,11 @@ function makeScene(T,canvas,refresh){
  q(471.6,50,y,66.8,1.5,h,iron);q(475,51.5,y+3,60,.5,h-6,0x171f24);
  q(478,52,y+h-13,54,1.4,2,steel);q(522,52,y+h-8,7,.6,3,0x6bbaa3)
  }
- let yaw=0,pitch=.58,drag;
+ let yaw=0,pitch=.78,drag;
  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]};
  canvas.onpointermove=e=>{if(!drag)return;yaw=Math.max(-1.35,Math.min(1.35,drag[2]-(e.clientX-drag[0])*.009));pitch=Math.max(.1,Math.min(1.55,drag[3]+(e.clientY-drag[1])*.008));refresh()};
  canvas.onlostpointercapture=canvas.onpointerup=()=>drag=null;
- return {reset(){yaw=0;pitch=.58},draw(air,heat,second,view){
+ return {reset(){yaw=0;pitch=.78},draw(air,heat,second,view){
  const main=!second||view!==1;
  shell.forEach(o=>o.visible=main);old.forEach(o=>o.visible=!second);
  upper.visible=air&&!second;burner.visible=heat&&!second;
