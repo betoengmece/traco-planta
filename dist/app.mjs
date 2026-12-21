@@ -1,4 +1,4 @@
-import {projectMenu} from './projects.mjs';
+import {projectMenu} from './projects.mjs?v=20261221-links';
 import { kitchenOptionPlan, kitchenOptions } from './kitchen-options.mjs?v=20261126-catalogo';
 import { siteExterior } from './site-exterior.mjs';
 import { furnitureCatalog, furnitureContains, furnitureCopy, furnitureGroupId, furnitureGroupTargets, furnitureNames, furnitureTarget } from './furniture-position.mjs?v=20261128-grupos';
@@ -2286,7 +2286,7 @@ $('access-form').onsubmit=event=>{
   try { code=projectCode(new URL(input.value).hash); } catch {}
   input.setCustomValidity(code ? '' : 'Use o link da reforma que termina com #p= e o código de acesso.');
   if (!input.reportValidity()) return;
-  location.hash='p='+code;
+  location.hash=new URL(input.value).hash;
   location.reload();
 };
 $('access-link').oninput=event=>event.target.setCustomValidity('');
