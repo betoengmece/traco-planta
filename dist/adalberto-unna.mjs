@@ -93,20 +93,20 @@ function setup(menu){
  <b>Cômodo auxiliar</b><p>A geladeira sai daqui e vai para a cozinha. Ficam a torre quente e o apoio opcional de 80 cm.</p>
  <p class="unote"><b>Antes da compra</b><br>Medir a geladeira e ver no manual as folgas laterais e de trás. Conferir se há tomada nessa parede. Medir o centro do esgoto: a cuba fica centrada a 99 cm do canto. Identificar os dois pontos na parede principal. Resolver a umidade antes de montar.</p>
  <p style="margin-top:8px">A profundidade da cozinha até a entrada é estimada. Aéreos ficam para depois. Preços e estoque sujeitos a mudança.</p>`;
- const catalog7=[['1 × Canto reto C68','84 × 53,5 × 82','https://www.fenixeletromoveis.com.br/cozinha/balcoes/balcao-canto-reto-01-porta-connect-dunacristal-henn','305,99'],
-['1 × 2 portas e 3 gavetas C66 · cooktop','120 × 51 × 82','https://www.fenixeletromoveis.com.br/piata/balcao-pia-02-gavetas-03-portas-connect-dunacristal-henn','575,99'],
-['2 × 1 porta C61 · fim da bancada','35 × 51 × 82','https://www.prmoveis.com.br/balcao-cozinha','441,74'],
-['1 × 2 portas C64 · pia','80 × 51 × 82','https://www.lojaveneza.com.br/cozinha/cozinha-modulada/balcao/balcao-80cm-2-portas-connect-henn-dunacristal','383,80'],
-['1 × Porta-toalha C65','20 × 49,5 × 67,5','https://www.fenixeletromoveis.com.br/produtos/balcao-porta-toalha-connect-duna-1pdk6/','161,99']];
- const info7=`<b>Cozinha · Henn Connect em L, Duna/Cristal</b><p>Medidas da trena: fundo 285, lado da lavanderia 170, lado do apoio 166 até o batente · 100% MDF 15 mm · L × P × A em cm · preços à vista na internet em 22/12/2026, só como referência</p>
+ const catalog7=[['1 × Canto reto C68-35','84 × 53,5 × 82','https://www.fenixeletromoveis.com.br/cozinha/balcoes/balcao-canto-reto-01-porta-connect-dunacristal-henn','804,00'],
+['1 × 2 portas e 3 gavetas C66-35 · cooktop','120 × 51 × 82','https://www.fenixeletromoveis.com.br/piata/balcao-pia-02-gavetas-03-portas-connect-dunacristal-henn','1.509,00'],
+['1 × 1 porta C62-35 · fim da bancada','40 × 51 × 82','https://www.fenixeletromoveis.com.br/produtos/balcao-01-porta-40-cm-connect-duna-cristal-10cc2/','565,00'],
+['1 × 2 portas C64-35 · pia','80 × 51 × 82','https://www.lojaveneza.com.br/cozinha/cozinha-modulada/balcao/balcao-80cm-2-portas-connect-henn-dunacristal','819,00'],
+['Opcional · Porta-toalha C65-23','20 × 49,5 × 67,5','https://www.fenixeletromoveis.com.br/produtos/balcao-porta-toalha-connect-duna-1pdk6/','427,00']];
+ const info7=`<b>Cozinha · Henn Connect em L, Duna/Cristal</b><p>Medidas da trena: fundo 285, lado da lavanderia 170, lado do apoio 166 até o batente · 100% MDF · L × P × A em cm · preços do Catálogo Henn 2026</p>
  ${catalog7.map(row3).join('')}
- <p style="margin:8px 0">6 balcões: <b>R$ 1.869,51</b> à vista, sem frete e sem tampo</p>
- <p><b>Confirmar na loja</b><br>Se a linha é mesmo a Connect, o preço deles e se há canto, 80, 35 e porta-toalha a pronta entrega.</p>
- <p><b>Canto</b><br>O módulo tem 84 cm, mas o tampo de fábrica dele tem 94: ele é montado afastado cerca de 10 cm da parede lateral. Confirmar no manual.</p>
- <p><b>Encaixe no fundo</b><br>94 + 120 + 35 + 35 = 284 cm em 285. Medir a parede no chão e a 80 cm de altura. Se estiver torta, tirar o último balcão de 35 e fechar com painel.</p>
+ <p style="margin:8px 0">4 balcões essenciais: <b>R$ 3.697</b> no catálogo, sem tampo<br>Com o porta-toalha: <b>R$ 4.124</b></p>
+ <p>Os mesmos 4 balcões à vista em lojas da internet, em 22/12/2026: R$ 1.481,77, sem frete. Com o porta-toalha: R$ 1.643,76.</p>
+ <p><b>Canto</b><br>O módulo tem 84 cm e ocupa 94 na parede do fundo: o catálogo manda montar 10 cm afastado da parede lateral.</p>
+ <p><b>Encaixe no fundo</b><br>94 + 120 + 40 = 254 cm. Os 31 cm restantes fecham com painel fixo, atrás da geladeira.</p>
  <p><b>Altura</b><br>82 cm mais 2,5 de granito: cerca de 85. Os pés regulam de 14,5 a 17 cm e levam a até 87.</p>
  <p><b>Geladeira</b><br>A parede de 166 fica com 111 cm livres. O desenho usa uma de 70 × 75 cm, com 36 cm até a bancada.</p>
- <p><b>Além dos balcões</b><br>Granito com 55 cm de profundidade, cerca de 2,1 m² mais frontão e saia · cuba de embutir de até 60 cm · torneira, sifão e válvula · cooktop de 4 bocas · parafusos de união, buchas e silicone</p>
+ <p><b>Além dos balcões</b><br>Granito com 55 cm de profundidade, cerca de 2,1 m² mais frontão e saia · painel de MDF de 31 cm, com sarrafo na parede para apoiar o granito · cuba de embutir de até 60 cm · torneira, sifão e válvula · cooktop de 4 bocas · parafusos de união, buchas e silicone</p>
  <b>Cômodo auxiliar</b><p>Ficam a torre quente e o apoio opcional de 80 cm.</p>
  <p class="unote"><b>Antes da compra</b><br>Medir o centro do esgoto: a cuba fica centrada a 93,5 cm do canto. Resolver a umidade antes de montar.</p>`;
  dialog.innerHTML=`<div class="utop"><h2>Casa Adalberto · Cozinha em U</h2><button id="uClose">Fechar ×</button></div>
@@ -216,14 +216,14 @@ function setup(menu){
 <path d="M0 260h90M285 252h-86M588 274v-95" stroke="#819690" fill="none"/>
 <path d="M0 170a90 90 0 0 1 90 90M285 166a86 86 0 0 0-86 86M493 274a95 95 0 0 1 95-95" stroke="#819690" fill="none" stroke-dasharray="4 3"/>
 <path d="M0 0h285v55H55v105H0z" fill="#9aa1a3" stroke="#5f6668"/>
-<g fill="#dec298" stroke="#775737"><rect x="10" width="84" height="51"/><rect x="94" width="120" height="51"/><path d="M134 0v51M96 17h36M96 34h36" fill="none"/><rect x="214" width="35" height="51"/><rect x="249" width="35" height="51"/><rect y="133.5" width="49.5" height="20"/><rect x="395" width="80" height="52"/></g>
-<path d="M52 51h2v2.5h-2z" fill="#775737"/>
+<g fill="#dec298" stroke="#775737"><rect x="10" width="84" height="51"/><rect x="94" width="120" height="51"/><path d="M134 0v51M96 17h36M96 34h36" fill="none"/><rect x="214" width="40" height="51"/><rect y="133.5" width="49.5" height="20"/><rect x="395" width="80" height="52"/></g>
+<path d="M52 51h2v2.5h-2z" fill="#775737"/><rect x="254" width="31" height="51" fill="#ffcf85" stroke="#bb7117"/>
 <g fill="#c4d9db" stroke="#53747c"><rect y="53.5" width="51" height="80"/><rect x="9" y="68.5" width="36" height="50" rx="4" fill="#96b5bb"/><rect x="205" y="91" width="75" height="70"/><rect x="475" width="70" height="52" fill="#9ab4aa"/></g>
 <g id="uHob7" transform="translate(-14 0)"><rect x="160.5" y="3" width="55" height="46" fill="#263735" rx="3"/><g stroke="white" fill="none"><circle cx="174" cy="16" r="8"/><circle cx="202" cy="16" r="8"/><circle cx="174" cy="35" r="8"/><circle cx="202" cy="35" r="8"/></g></g>
 <g fill="#25463e" text-anchor="middle" font-family="system-ui" font-size="10" font-weight="600">
 <text x="142" y="-23" font-size="12">Cozinha · 285 cm</text><text x="462" y="-23" font-size="12">Apoio · 325 cm</text>
-<text x="47" y="-7">94</text><text x="154" y="-7">120</text><text x="231" y="-7">35</text><text x="267" y="-7">35</text>
-<text x="52" y="29">Canto 84</text><text x="114" y="67">Gavetas</text><text x="174" y="67">Cooktop</text><text x="231" y="29" font-size="8">1 porta</text><text x="266" y="29" font-size="8">1 porta</text>
+<text x="47" y="-7">94</text><text x="154" y="-7">120</text><text x="234" y="-7">40</text><text x="270" y="-7" fill="#9a5a0c">31</text>
+<text x="52" y="29">Canto 84</text><text x="114" y="67">Gavetas</text><text x="174" y="67">Cooktop</text><text x="234" y="29">1 porta</text>
 <text x="27" y="96">Pia 80</text><text x="25" y="146" font-size="8">Toalha 20</text><text x="242" y="124">Geladeira</text><text x="242" y="137">70 × 75</text><path d="M242 55v36M238 55h8M238 91h8" stroke="#a4570c"/><text x="257" y="77" fill="#9a5a0c">36</text>
 <text transform="translate(-9 85)rotate(-90)">Lavanderia · 170</text><text transform="translate(290 128)rotate(90)" font-size="8">166</text>
 <text x="129" y="125">150 livres</text><path d="M55 131h150M55 127v8M205 127v8" stroke="#508579"/><text x="129" y="152" font-size="8" fill="#5f6668">Granito 55 cm</text>
@@ -305,7 +305,7 @@ function setup(menu){
  for(const [id,v] of [['One',opt===0],['Two',opt===1],['Three',opt===2],['Four',opt===3],['Five',opt===4],['Six',opt===5],['Seven',opt===6],['Room',view===0],['Aux',view===1],['All',view===2],['3',mode],['2',!mode],['Air',air],['Heat',heat],['Cota',cota]])el(id).setAttribute('aria-pressed',v);
  el('Reset').hidden=!mode&&flat.k===1;el('Cota').hidden=el('FullCota').hidden=!mode;el('FullCota').setAttribute('aria-pressed',cota);el('Cotas').toggleAttribute('hidden',!mode||!cota);el('Heat').hidden=second&&view===1;
  el('Hint').textContent=mode?'Arraste para girar. Use dois dedos para dar zoom e mover. A pia fica à esquerda, na divisa com a lavanderia.':'Vista de cima · Os aéreos aparecem em tracejado verde quando ativados. Os arcos mostram o giro das portas do ambiente.';
- if(second)el('Hint').textContent=(mode?'Arraste para girar. Use dois dedos para dar zoom e mover. ':'Medidas em centímetros. ')+[opt===6?'Henn Connect em L. A parede de 166 fica livre para a geladeira: 111 cm. O fundo fecha com 284 dos 285 cm. O canto de 84 fica a cerca de 10 cm da parede lateral.':opt===5?'Bancada em L. A parede de 166 fica livre para a geladeira: 111 cm entre a bancada e o batente. No desenho, geladeira de 70 cm, com 36 cm até a bancada. Em laranja, painel fixo de 27 cm no canto.':opt===4?'Geladeira na ponta da parede de 166, ao lado da porta do apoio, com 5 cm atrás. O vão tem 68 cm. Fundo e lado da pia iguais à opção 4. Há 149 cm livres na frente da geladeira.':opt===3?'Medidas da trena: fundo 285, lado da lavanderia 170 e lado do apoio 166 até o batente. Balcões encostados na parede e frentes alinhadas em 52 cm. Em laranja, a régua de 8 cm. Há 175 cm livres entre os braços.':opt===2?'A pia fica na divisa com a lavanderia. O cooktop fica no centro do balcão de 120 cm. O canto direito vira para a porta do apoio, com um balcão de 40 cm. Há 176 cm livres entre os braços.':'A pia fica na divisa com a lavanderia. O vão de 12 cm fica após o cooktop. Há 176 cm livres entre os braços.',opt>=4?'A geladeira foi para a cozinha. Aqui ficam o balcão de 80 cm e a torre quente.':'A geladeira fica perto da passagem. O balcão de 80 cm separa os eletros e serve de apoio.','A porta de 86 cm liga a cozinha ao apoio. Veja os giros das portas na planta.'][view];
+ if(second)el('Hint').textContent=(mode?'Arraste para girar. Use dois dedos para dar zoom e mover. ':'Medidas em centímetros. ')+[opt===6?'Henn Connect em L. A parede de 166 fica livre para a geladeira: 111 cm. Em laranja, painel fixo de 31 cm no canto. O canto de 84 fica a cerca de 10 cm da parede lateral.':opt===5?'Bancada em L. A parede de 166 fica livre para a geladeira: 111 cm entre a bancada e o batente. No desenho, geladeira de 70 cm, com 36 cm até a bancada. Em laranja, painel fixo de 27 cm no canto.':opt===4?'Geladeira na ponta da parede de 166, ao lado da porta do apoio, com 5 cm atrás. O vão tem 68 cm. Fundo e lado da pia iguais à opção 4. Há 149 cm livres na frente da geladeira.':opt===3?'Medidas da trena: fundo 285, lado da lavanderia 170 e lado do apoio 166 até o batente. Balcões encostados na parede e frentes alinhadas em 52 cm. Em laranja, a régua de 8 cm. Há 175 cm livres entre os braços.':opt===2?'A pia fica na divisa com a lavanderia. O cooktop fica no centro do balcão de 120 cm. O canto direito vira para a porta do apoio, com um balcão de 40 cm. Há 176 cm livres entre os braços.':'A pia fica na divisa com a lavanderia. O vão de 12 cm fica após o cooktop. Há 176 cm livres entre os braços.',opt>=4?'A geladeira foi para a cozinha. Aqui ficam o balcão de 80 cm e a torre quente.':'A geladeira fica perto da passagem. O balcão de 80 cm separa os eletros e serve de apoio.','A porta de 86 cm liga a cozinha ao apoio. Veja os giros das portas na planta.'][view];
  if(mode)model.draw(air,heat,opt,view,cota?el('Cotas'):null);
  };
  async function three(){
@@ -458,9 +458,10 @@ function makeScene(T,canvas,refresh){
  const door=(u,size)=>[u,size,14.5,67.5];
  const corner=mod(10,0,0,84,[[0,44,14.5,67.5,true],door(44,40)]);corner(42,51,14.5,2,2.5,67.5,duna);
  mod(94,0,0,120,[[0,40,14.5,30],[0,40,44.5,18.7],[0,40,63.2,18.8],door(40,40),door(80,40)]);
- mod(214,0,0,35,[door(0,35)]);mod(249,0,0,35,[door(0,35)]);
+ mod(214,0,0,40,[door(0,40)]);
  mod(0,133.5,Math.PI/2,80,[door(0,40),door(40,40)]);
  const h=(...a)=>box(henn,...a);
+ h(254,49,0,31,2,82,duna);
  h(0,133.5,14.5,49.5,1.5,67.5,duna);h(0,152,14.5,49.5,1.5,67.5,duna);h(0,135,14.5,1.5,17,67.5,duna);
  for(const y of [38,60])h(2,143,y,46,1,1,bronze);
  h(0,0,82,285,55,2.5,stone);h(0,55,82,55,100,2.5,stone);
@@ -520,14 +521,14 @@ function makeScene(T,canvas,refresh){
  const left=(a,b,name,free)=>add([.6,a],[.6,b],[1,0],b-a,name,free);
  const right=(a,b,name,free)=>add([284.4,a],[284.4,b],[-1,0],b-a,name,free);
  if(opt===6){
- back(0,94,'Canto');back(94,134,'Gavetas');back(134,214,'Cooktop');back(214,249,'1 porta');back(249,284,'1 porta');
+ back(0,94,'Canto');back(94,134,'Gavetas');back(134,214,'Cooktop');back(214,254,'1 porta');back(254,285,'Painel');
  left(0,53.5,'Canto');left(53.5,133.5,'Pia');left(133.5,153.5,'Toalha');left(153.5,170,'Livre',true);
  for(const [a,b,name,free] of [[55,91,'Livre',true],[91,161,'Geladeira'],[161,166,'Folga',true]])
  list.push({a:[196,.5,a],b:[196,.5,b],w:b-a,name,free,ticks:[[[190,.5,a],[204,.5,a]],[[190,.5,b],[204,.5,b]]]});
  list.push({a:[60,0,157],b:[60,84.5,157],w:84.5,text:'≈ 85',name:'Altura',ticks:[[[56,0,157],[64,0,157]],[[56,84.5,157],[64,84.5,157]]]});
  if(zoom>1.5){
  const f=(t,y)=>[t,y,52],l=(t,y)=>[52,y,t];
- for(const [a,b,name,at] of [[54,94,'Porta',f],[94,134,'Gavetas',f],[134,174,'Porta',f],[174,214,'Porta',f],[214,249,'1 porta',f],[249,284,'1 porta',f],[53.5,133.5,'Pia',l],[133.5,153.5,'Toalha',l]])
+ for(const [a,b,name,at] of [[54,94,'Porta',f],[94,134,'Gavetas',f],[134,174,'Porta',f],[174,214,'Porta',f],[214,254,'1 porta',f],[254,285,'Painel',f],[53.5,133.5,'Pia',l],[133.5,153.5,'Toalha',l]])
  list.push({a:at(a,9),b:at(b,9),w:b-a,name,ticks:[a,b].map(t=>[at(t,6),at(t,81)])});
  }
  return list;
