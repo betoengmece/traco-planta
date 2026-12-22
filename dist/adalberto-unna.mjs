@@ -29,6 +29,8 @@ function setup(menu){
  #uKitchen canvas{touch-action:none;cursor:grab}
  #uKitchen [hidden]{display:none!important}
  #uKitchen .usmall{padding:8px 16px 14px;font-size:13px}
+ #uKitchen .uview{overflow:hidden;user-select:none;-webkit-user-select:none}#uKitchen #uCotas{position:absolute;inset:0;pointer-events:none}
+ #uKitchen .uzoom{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}#uKitchen .uzoom button{width:40px;height:40px;padding:0;font-size:20px;line-height:1;box-shadow:0 1px 4px #0003}
  @media(max-width:800px){#uKitchen .ulayout{display:block}#uKitchen .uview{height:min(95vw,48dvh)}#uKitchen .ubar{padding:8px;gap:4px}#uKitchen button{padding:8px;font-size:12px}#uKitchen h2{font-size:16px}}
  `;
  document.head.append(css);
@@ -79,8 +81,8 @@ function setup(menu){
  <p class="unote"><b>Antes da compra</b><br>Medir a geladeira e ver no manual as folgas laterais e de trás. Conferir se há tomada nessa parede. Medir o centro do esgoto: a cuba fica centrada a 99 cm do canto. Identificar os dois pontos na parede principal. Resolver a umidade antes de montar.</p>
  <p style="margin-top:8px">A profundidade da cozinha até a entrada é estimada. Aéreos ficam para depois. Preços e estoque sujeitos a mudança.</p>`;
  dialog.innerHTML=`<div class="utop"><h2>Casa Adalberto · Cozinha em U</h2><button id="uClose">Fechar ×</button></div>
- <div class="ubar" id="uTabs"><button id="uOne">1 · Unna</button><button id="uTwo">2 · Acordes</button><button id="uThree">3 · Acordes 120</button><button id="uFour">4 · Celeste</button><button id="uFive">5 · Com geladeira</button></div><div class="ulayout"><div class="uleft"><div class="ubar"><button id="u3">3D</button><button id="u2">Planta</button><button id="uRoom">Cozinha</button><button id="uAux">Apoio</button><button id="uAll">Conjunto</button><button id="uAir">Aéreos</button><button id="uHeat">Cooktop</button><button id="uReset">Recentrar</button></div>
- <div class="uview"><canvas id="uCanvas" hidden></canvas>
+ <div class="ubar" id="uTabs"><button id="uOne">1 · Unna</button><button id="uTwo">2 · Acordes</button><button id="uThree">3 · Acordes 120</button><button id="uFour">4 · Celeste</button><button id="uFive">5 · Com geladeira</button></div><div class="ulayout"><div class="uleft"><div class="ubar"><button id="u3">3D</button><button id="u2">Planta</button><button id="uRoom">Cozinha</button><button id="uAux">Apoio</button><button id="uAll">Conjunto</button><button id="uAir">Aéreos</button><button id="uHeat">Cooktop</button><button id="uCota">Cotas</button><button id="uReset">Recentrar</button></div>
+ <div class="uview" id="uView"><canvas id="uCanvas" hidden></canvas>
  <svg id="uPlan" viewBox="-34 -37 348 316" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Planta cotada, parede comprida em cima e pia à esquerda">
  <defs><pattern id="uTile" width="55" height="55" patternUnits="userSpaceOnUse"><rect width="55" height="55" fill="#fdfcf8" stroke="#dddcd5" stroke-width=".55"/></pattern></defs>
  <rect width="280" height="245" fill="url(#uTile)"/>
@@ -192,23 +194,46 @@ function setup(menu){
  panel.innerHTML=[info1,info2,info3,info4,info5][opt];
  for(const id of ['Room','Aux','All'])el(id).hidden=!second;
  el('Air').hidden=second;
- model?.reset();refresh();
+ model?.reset();flat={k:1,x:0,y:0};refresh();
  }
  el('One').onclick=()=>choose(0);el('Two').onclick=()=>choose(1);el('Three').onclick=()=>choose(2);el('Four').onclick=()=>choose(3);el('Five').onclick=()=>choose(4);
- ['Room','Aux','All'].forEach((v,i)=>el(v).onclick=()=>{view=i;model?.reset();refresh()});
- let model,air=true,heat=true,mode=false;
+ ['Room','Aux','All'].forEach((v,i)=>el(v).onclick=()=>{view=i;model?.reset();flat={k:1,x:0,y:0};refresh()});
+ let model,air=true,heat=true,cota=true,mode=false,flat={k:1,x:0,y:0};
+ const box=el('View');
+ box.insertAdjacentHTML('beforeend','<svg id="uCotas" aria-hidden="true"></svg><div class="uzoom"><button id="uMinus" aria-label="Diminuir zoom">−</button><button id="uPlus" aria-label="Aumentar zoom">+</button></div>');
+ const plans=['Plan','New','Alt','Cel','Fri'],baseBox={Plan:el('Plan').getAttribute('viewBox')};
+ const planBox=()=>baseBox[plans[opt]].split(' ').map(Number);
+ function applyFlat(){
+ const [x,y,w,h]=planBox(),k=flat.k,limit=1-1/k;
+ flat.x=Math.max(-w/2*limit,Math.min(w/2*limit,flat.x));flat.y=Math.max(-h/2*limit,Math.min(h/2*limit,flat.y));
+ el(plans[opt]).setAttribute('viewBox',[x+w/2+flat.x-w/k/2,y+h/2+flat.y-h/k/2,w/k,h/k].join(' '));
+ box.style.touchAction=mode||k>1?'none':'pan-y';
+ }
+ const unitPx=()=>{const [,,w,h]=planBox();return Math.min(box.clientWidth/w,box.clientHeight/h)*flat.k};
+ const act={
+ one(dx,dy){if(mode)model.turn(dx,dy);else if(flat.k>1)act.pan(dx,dy);else return;refresh()},
+ pan(dx,dy){if(mode)model.pan(dx,dy);else{const u=unitPx();flat.x-=dx/u;flat.y-=dy/u}refresh()},
+ zoom(f,px,py){
+ if(mode)model.zoom(f,px,py);
+ else{const u=unitPx(),k=Math.max(1,Math.min(8,flat.k*f)),d=1/u-flat.k/(u*k);flat.x+=px*d;flat.y+=py*d;flat.k=k}
+ refresh();
+ }
+ };
+ gestures(box,act);
+ el('Plus').onclick=()=>act.zoom(1.5,0,0);el('Minus').onclick=()=>act.zoom(1/1.5,0,0);
  const refresh=()=>{
  el('Canvas').hidden=!mode;el('Plan').toggleAttribute('hidden',mode||opt!==0);
  el('New').toggleAttribute('hidden',mode||opt!==1);el('Alt').toggleAttribute('hidden',mode||opt!==2);el('Cel').toggleAttribute('hidden',mode||opt!==3);el('Fri').toggleAttribute('hidden',mode||opt!==4);
  el('Hob').style.display=heat?'':'none';el('Hob3').style.display=heat?'':'none';el('Hob4').style.display=el('Hob5').style.display=heat?'':'none';
- for(const svg of ['New','Alt'])el(svg).setAttribute('viewBox',['-25 -39 330 316','272 -39 372 316','-25 -39 665 316'][view]);
- for(const svg of ['Cel','Fri'])el(svg).setAttribute('viewBox',['-25 -39 335 350','277 -39 372 350','-25 -39 670 350'][view]);
+ for(const svg of ['New','Alt'])baseBox[svg]=(['-25 -39 330 316','272 -39 372 316','-25 -39 665 316'][view]);
+ for(const svg of ['Cel','Fri'])baseBox[svg]=(['-25 -39 335 350','277 -39 372 350','-25 -39 670 350'][view]);
+ applyFlat();
  el('Upper').style.display=air?'':'none';el('Burn').style.display=heat?'':'none';
- for(const [id,v] of [['One',opt===0],['Two',opt===1],['Three',opt===2],['Four',opt===3],['Five',opt===4],['Room',view===0],['Aux',view===1],['All',view===2],['3',mode],['2',!mode],['Air',air],['Heat',heat]])el(id).setAttribute('aria-pressed',v);
- el('Reset').hidden=!mode;el('Heat').hidden=second&&view===1;
- el('Hint').textContent=mode?'Arraste para girar e ver de cima. A pia fica à esquerda, na divisa com a lavanderia.':'Vista de cima · Os aéreos aparecem em tracejado verde quando ativados. Os arcos mostram o giro das portas do ambiente.';
- if(second)el('Hint').textContent=(mode?'Arraste para girar. ':'Medidas em centímetros. ')+[opt===4?'Geladeira na ponta da parede de 166, ao lado da porta do apoio, com 5 cm atrás. O vão tem 68 cm. Fundo e lado da pia iguais à opção 4. Há 149 cm livres na frente da geladeira.':opt===3?'Medidas da trena: fundo 285, lado da lavanderia 170 e lado do apoio 166 até o batente. Balcões encostados na parede e frentes alinhadas em 52 cm. Em laranja, a régua de 8 cm. Há 175 cm livres entre os braços.':opt===2?'A pia fica na divisa com a lavanderia. O cooktop fica no centro do balcão de 120 cm. O canto direito vira para a porta do apoio, com um balcão de 40 cm. Há 176 cm livres entre os braços.':'A pia fica na divisa com a lavanderia. O vão de 12 cm fica após o cooktop. Há 176 cm livres entre os braços.',opt===4?'A geladeira foi para a cozinha. Aqui ficam o balcão de 80 cm e a torre quente.':'A geladeira fica perto da passagem. O balcão de 80 cm separa os eletros e serve de apoio.','A porta de 86 cm liga a cozinha ao apoio. Veja os giros das portas na planta.'][view];
- if(mode)model.draw(air,heat,opt,view);
+ for(const [id,v] of [['One',opt===0],['Two',opt===1],['Three',opt===2],['Four',opt===3],['Five',opt===4],['Room',view===0],['Aux',view===1],['All',view===2],['3',mode],['2',!mode],['Air',air],['Heat',heat],['Cota',cota]])el(id).setAttribute('aria-pressed',v);
+ el('Reset').hidden=!mode&&flat.k===1;el('Cota').hidden=!mode;el('Cotas').toggleAttribute('hidden',!mode||!cota);el('Heat').hidden=second&&view===1;
+ el('Hint').textContent=mode?'Arraste para girar. Use dois dedos para dar zoom e mover. A pia fica à esquerda, na divisa com a lavanderia.':'Vista de cima · Os aéreos aparecem em tracejado verde quando ativados. Os arcos mostram o giro das portas do ambiente.';
+ if(second)el('Hint').textContent=(mode?'Arraste para girar. Use dois dedos para dar zoom e mover. ':'Medidas em centímetros. ')+[opt===4?'Geladeira na ponta da parede de 166, ao lado da porta do apoio, com 5 cm atrás. O vão tem 68 cm. Fundo e lado da pia iguais à opção 4. Há 149 cm livres na frente da geladeira.':opt===3?'Medidas da trena: fundo 285, lado da lavanderia 170 e lado do apoio 166 até o batente. Balcões encostados na parede e frentes alinhadas em 52 cm. Em laranja, a régua de 8 cm. Há 175 cm livres entre os braços.':opt===2?'A pia fica na divisa com a lavanderia. O cooktop fica no centro do balcão de 120 cm. O canto direito vira para a porta do apoio, com um balcão de 40 cm. Há 176 cm livres entre os braços.':'A pia fica na divisa com a lavanderia. O vão de 12 cm fica após o cooktop. Há 176 cm livres entre os braços.',opt===4?'A geladeira foi para a cozinha. Aqui ficam o balcão de 80 cm e a torre quente.':'A geladeira fica perto da passagem. O balcão de 80 cm separa os eletros e serve de apoio.','A porta de 86 cm liga a cozinha ao apoio. Veja os giros das portas na planta.'][view];
+ if(mode)model.draw(air,heat,opt,view,cota?el('Cotas'):null);
  };
  async function three(){
  try {if(!model)model=makeScene(await import('three'),el('Canvas'),refresh);mode=true;refresh()}
@@ -218,9 +243,32 @@ function setup(menu){
  el('Close').onclick=()=>dialog.close();
  el('2').onclick=()=>{mode=false;refresh()};el('3').onclick=three;
  el('Air').onclick=()=>{air=!air;refresh()};el('Heat').onclick=()=>{heat=!heat;refresh()};
- el('Reset').onclick=()=>{model.reset();refresh()};
+ el('Reset').onclick=()=>{model?.reset();flat={k:1,x:0,y:0};refresh()};el('Cota').onclick=()=>{cota=!cota;refresh()};
  new ResizeObserver(()=>{if(dialog.open&&mode)refresh()}).observe(el('Canvas').parentElement);
  if(['u','acordes','c3','c4','c5'].includes(params.get('cozinha')))btn.click();
+}
+
+// Um dedo gira (ou move a planta ampliada); dois dedos ampliam e movem.
+function gestures(target,act){
+ const points=new Map();
+ const at=(x,y)=>{const r=target.getBoundingClientRect();return [x-r.left-r.width/2,y-r.top-r.height/2]};
+ target.addEventListener('pointerdown',e=>{
+ if(e.target.closest('button')||points.size>1)return;
+ target.setPointerCapture(e.pointerId);points.set(e.pointerId,[e.clientX,e.clientY]);
+ });
+ target.addEventListener('pointermove',e=>{
+ const old=points.get(e.pointerId);if(!old)return;
+ const now=[e.clientX,e.clientY];
+ if(points.size===1){points.set(e.pointerId,now);if(e.shiftKey||e.buttons&6)act.pan(now[0]-old[0],now[1]-old[1]);else act.one(now[0]-old[0],now[1]-old[1]);return}
+ const other=[...points].find(([id])=>id!==e.pointerId)[1];
+ const gap=p=>Math.max(12,Math.hypot(p[0]-other[0],p[1]-other[1]));
+ points.set(e.pointerId,now);
+ act.pan((now[0]-old[0])/2,(now[1]-old[1])/2);
+ act.zoom(gap(now)/gap(old),...at((now[0]+other[0])/2,(now[1]+other[1])/2));
+ });
+ for(const name of ['pointerup','pointercancel','lostpointercapture'])target.addEventListener(name,e=>points.delete(e.pointerId));
+ target.addEventListener('contextmenu',e=>e.preventDefault());
+ target.addEventListener('wheel',e=>{e.preventDefault();act.zoom(Math.exp(-Math.max(-120,Math.min(120,e.deltaY))*.0025),...at(e.clientX,e.clientY))},{passive:false});
 }
 
 function makeScene(T,canvas,refresh){
@@ -248,7 +296,7 @@ function makeScene(T,canvas,refresh){
  for(let x=0;x<280;x+=40)for(let y=86;y<150;y+=16)b(x,.1,y,39.6,.4,15.6,0xf5f4ed);
  function unit(x,z,angle,w,h,kind,high=false){
  const parent=new T.Group();parent.position.set(x,high?150:0,z);parent.rotation.y=angle;
- (high?upper:scene).add(parent);
+ (high?upper:scene).add(parent);if(!high)auto('u',x,z,angle,w,names[kind]);
  const p=(...args)=>box(parent,...args);
  const d=high?31:50,base=high?0:14.5,col=high?0x8e968c:white;
  if(!high)p(1,3,0,w-2,43,base,0xc8c4b9);
@@ -271,7 +319,9 @@ function makeScene(T,canvas,refresh){
  p(22,4,h+1.6,2.6,2.6,25,steel);p(22,4,h+25,2.6,18,2,steel);p(22,20,h+20,2.6,2,6,steel);
  }
  }
- const shell=scene.children.slice(start);
+ const shell=scene.children.slice(start),autos=[];
+ const auto=(group,x,z,angle,w,name)=>autos.push({group,name,w,a:[x,z],b:[x+w*Math.cos(angle),z-w*Math.sin(angle)],d:[Math.sin(angle),Math.cos(angle)]});
+ const names={left:'Canto',right:'Canto',corner:'Canto',cook:'Cooktop',sink:'Pia',side:'Lateral',drawers:'Gavetões',doors:'Cooktop',one:'1 porta'};
  const first=scene.children.length;
  unit(0,0,0,95,83.5,'corner');unit(95,0,0,80,84,'cook');
  unit(0,135,Math.PI/2,80,84,'sink');unit(280,0,-Math.PI/2,41,83.3,'side');
@@ -285,11 +335,12 @@ function makeScene(T,canvas,refresh){
  for(const [y,h] of [[1,120],[122,58]]){b(199.1,70,y,5.9,60,h,0xc0c9ce);b(199,71,y,1,58,1,iron)}
  b(198.8,94,145,.4,12,18,iron);
  const old=scene.children.slice(first);
- const kitchen=new T.Group(),kitchen3=new T.Group(),kitchen4=new T.Group(),arm4=new T.Group(),fridge5=new T.Group(),extra=new T.Group(),flame=burner.clone(),flame3=burner.clone(),flame4=burner.clone();scene.add(kitchen,kitchen3,kitchen4,arm4,fridge5,extra,flame,flame3,flame4);flame4.position.set(53,2.5,1);
+ const kitchen=new T.Group(),kitchen3=new T.Group(),kitchen4=new T.Group(),arm4=new T.Group(),fridge5=new T.Group(),extra=new T.Group(),flame=burner.clone(),flame3=burner.clone(),flame4=burner.clone();scene.add(kitchen,kitchen3,kitchen4,arm4,fridge5,extra,flame,flame3,flame4);flame4.position.set(53,6.6,1);kitchen4.scale.y=arm4.scale.y=88/84;
  flame.position.set(-1,0,1);flame3.position.set(19,0,1);
  const stone=0x343739,front=0x363b40;
  function base(x,z,angle,w,d,type,parent=kitchen){
  const g=new T.Group();parent.add(g);g.position.set(x,0,z);g.rotation.y=angle;
+ if(parent===kitchen||parent===kitchen3)auto(parent,x,z,angle,w,names[type]);
  const part=(...args)=>box(g,...args);
  part(1,2,0,w-2,d-6,13,0xdad9d5);part(0,0,13,w,d-2,68.5,white);
  const door=(u,size,h=68,y=13)=>{
@@ -354,11 +405,83 @@ function makeScene(T,canvas,refresh){
  q(471.6,50,y,66.8,1.5,h,iron);q(475,51.5,y+3,60,.5,h-6,0x171f24);
  q(478,52,y+h-13,54,1.4,2,steel);q(522,52,y+h-8,7,.6,3,0x6bbaa3)
  }
- let yaw=0,pitch=.78,drag;
- canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]};
- canvas.onpointermove=e=>{if(!drag)return;yaw=Math.max(-1.35,Math.min(1.35,drag[2]-(e.clientX-drag[0])*.009));pitch=Math.max(.1,Math.min(1.55,drag[3]+(e.clientY-drag[1])*.008));refresh()};
- canvas.onlostpointercapture=canvas.onpointerup=()=>drag=null;
- return {reset(){yaw=0;pitch=.78},draw(air,heat,opt,view){
+ let yaw=0,pitch=.78,zoom=1,panX=0,panY=0,half=200,ratio=1;
+ // Cotas: começo e fim de cada módulo na parede, com a divisa riscada sobre a bancada.
+ function segments(opt,view){
+ const list=[];
+ if(view!==0){
+ const shift=opt>2?5:0,y=218;
+ for(const [from,w,name] of [[315,60,'Geladeira'],[390,80,'Apoio'],[470,70,'Torre']]){
+ if(opt===4&&name==='Geladeira')continue;
+ const u=from+shift;list.push({a:[u,y,1],b:[u+w,y,1],w,name,ticks:[[[u,y+5,1],[u,y-7,1]],[[u+w,y+5,1],[u+w,y-7,1]]]});
+ }
+ if(view===1)return list;
+ }
+ const top=opt>2?90.8:87,y=top+15,reach=opt>2?55:51;
+ const add=(a,b,d,w,name,free)=>{
+ const tick=([x,z])=>free?[[x,y+4,z],[x,y-4,z]]:[[x,y+4,z],[x,top,z],[x+d[0]*reach,top,z+d[1]*reach]];
+ list.push({a:[a[0],y,a[1]],b:[b[0],y,b[1]],w,name,free,ticks:[tick(a),tick(b)]});
+ };
+ if(opt<3){const group=[ 'u',kitchen,kitchen3][opt];for(const m of autos)if(m.group===group){const inn=p=>p.map((n,i)=>n+m.d[i]*.6);add(inn(m.a),inn(m.b),m.d,m.w,m.name)}return list}
+ const back=(a,b,name,free)=>add([a,.6],[b,.6],[0,1],b-a,name,free);
+ const left=(a,b,name,free)=>add([.6,a],[.6,b],[1,0],b-a,name,free);
+ const right=(a,b,name,free)=>add([284.4,a],[284.4,b],[-1,0],b-a,name,free);
+ back(0,98,'Canto');back(98,158,'Gavetas');back(158,218,'Cooktop');back(218,226,'Régua');back(226,285,'Canto');
+ left(0,59,'Canto');left(59,139,'Pia');left(139,159,'Temperos');left(159,170,'Livre',true);
+ right(0,98,'Canto');
+ if(opt===3){right(98,158,'1 porta');right(158,166,'Livre',true)}
+ else for(const [a,b,name,free] of [[98,101,'Folga',true],[101,161,'Geladeira'],[161,166,'Folga',true]])
+ list.push({a:[196,.5,a],b:[196,.5,b],w:b-a,name,free,ticks:[[[190,.5,a],[204,.5,a]],[[190,.5,b],[204,.5,b]]]});
+ // Com zoom, a largura aparece também na frente, junto ao rodapé.
+ if(zoom>1.5){
+ const front=(a,b,w,name,at,seam)=>list.push({a:at(a,7),b:at(b,7),w,name,ticks:[a,b].map(t=>[at(t,4),at(t,seam??84)])});
+ const f=(t,y)=>[t,y,53],l=(t,y)=>[53,y,t],q=(t,y)=>[232,y,t];
+ front(59,98,39,'Porta',f);front(98,158,60,'Gavetas',f);front(158,218,60,'Cooktop',f);front(218,226,8,'Régua',f);
+ front(59,139,80,'Pia',l);front(139,159,20,'Temperos',l);
+ front(59,98,39,'Porta',q);if(opt===3)front(98,158,60,'1 porta',q);
+ }
+ list.push({a:[60,0,162],b:[60,90.5,162],w:90.5,text:'≈ 90',name:'Altura',ticks:[[[56,0,162],[64,0,162]],[[56,90.5,162],[64,90.5,162]]]});
+ return list;
+ }
+ const ray=new T.Raycaster();
+ function paint(svg,opt,view,W,H){
+ const at=p=>{const v=new T.Vector3(...p).project(camera);return [(v.x+1)*W/2,(1-v.y)*H/2]};
+ const solid=[];scene.traverseVisible(o=>{if(o.isMesh)solid.push(o)});
+ const seen=p=>{
+ const v=new T.Vector3(...p),n=v.clone().project(camera);ray.setFromCamera(new T.Vector2(n.x,n.y),camera);
+ const hit=ray.intersectObjects(solid,false)[0];return !hit||hit.distance>ray.ray.origin.distanceTo(v)-2;
+ };
+ const path=points=>points.map((p,i)=>(i?'L':'M')+at(p).map(n=>n.toFixed(1)).join(' ')).join('');
+ let lines='',labels='';const used=[];
+ const items=segments(opt,view).map(m=>{
+ const a=at(m.a),b=at(m.b),mid=m.a.map((n,i)=>(n+m.b[i])/2);
+ return {...m,pa:a,pb:b,size:Math.hypot(a[0]-b[0],a[1]-b[1]),visible:seen(mid)};
+ }).sort((a,b)=>b.visible-a.visible||b.size-a.size);
+ for(const m of items){
+ const color=m.free?'#a4570c':m.name==='Régua'?'#a4570c':'#0b6b5b',fade=m.visible?1:.22;
+ const parts=[[path([m.a,m.b]),fade],...m.ticks.map(t=>[path(t),seen(t[t.length-1])?1:.22])];
+ for(const [d,o] of parts)lines+='<g opacity="'+o+'" fill="none"><path d="'+d+'" stroke="#fff" stroke-opacity=".75" stroke-width="3.4"/><path d="'+d+'" stroke="'+color+'" stroke-width="1.5"/></g>';
+ if(!m.visible)continue;
+ const num=m.text??String(Math.round(m.w*10)/10).replace('.',','),x=(m.pa[0]+m.pb[0])/2,y=(m.pa[1]+m.pb[1])/2;
+ for(const text of [m.name+' '+num,num]){
+ const w=text.length*6.6+8,rect=[x-w/2,y-9,x+w/2,y+9];
+ if(text!==num&&m.size<w*.8)continue;
+ if(rect[2]<0||rect[0]>W||rect[3]<0||rect[1]>H||used.some(u=>u[0]<rect[2]&&u[2]>rect[0]&&u[1]<rect[3]&&u[3]>rect[1]))continue;
+ used.push(rect);
+ labels+='<rect x="'+rect[0].toFixed(1)+'" y="'+rect[1].toFixed(1)+'" width="'+w.toFixed(1)+'" height="18" rx="5" fill="'+color+'"/><text x="'+x.toFixed(1)+'" y="'+(y+4.2).toFixed(1)+'">'+text+'</text>';
+ break;
+ }
+ }
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);
+ svg.innerHTML=lines+'<g fill="#fff" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="650">'+labels+'</g>';
+ }
+ const clampPan=()=>{const m=1-1/zoom;panX=Math.max(-half*ratio*m,Math.min(half*ratio*m,panX));panY=Math.max(-half*m,Math.min(half*m,panY))};
+ const perPx=()=>2*half/(zoom*(canvas.clientHeight||1));
+ return {
+ turn(dx,dy){const f=1/Math.sqrt(zoom);yaw=Math.max(-1.35,Math.min(1.35,yaw-dx*.009*f));pitch=Math.max(.1,Math.min(1.55,pitch+dy*.008*f))},
+ pan(dx,dy){const u=perPx();panX-=dx*u;panY+=dy*u;clampPan()},
+ zoom(f,px,py){const u=perPx(),next=Math.max(1,Math.min(8,zoom*f)),d=u*(1-zoom/next);panX+=px*d;panY-=py*d;zoom=next;clampPan()},
+ reset(){yaw=0;pitch=.78;zoom=1;panX=panY=0},draw(air,heat,opt,view,svg){
  const second=opt>0;
  const main=!second||view!==1;
  const m4=opt>=3;auxFridge.forEach(o=>o.visible=opt!==4);shell.forEach(o=>o.visible=main&&!m4);shell4.visible=main&&m4;extra4.visible=m4&&view!==0;rooms.visible=!m4;extra.position.x=m4?5:0;old.forEach(o=>o.visible=!second);
@@ -371,11 +494,12 @@ function makeScene(T,canvas,refresh){
  const center=[140,457.5,310][view]+(m4?3:0),span=[290,335,630][view]+(m4?8:0),deep=m4?283:250,cz=m4?137:120;
  for(const list of [sides,sides4])list.forEach((o,i)=>o.visible=main&&(m4===(list===sides4))&&(i<3?yaw>-.05:(view!==2&&yaw<.05)));
  const W=canvas.clientWidth,H=canvas.clientHeight;if(!W||!H)return;
- renderer.setSize(W,H,false);const aspect=W/H;
+ renderer.setSize(W,H,false);const aspect=ratio=W/H;
  const width=span*Math.cos(yaw)+deep*Math.abs(Math.sin(yaw)),depth=span*Math.abs(Math.sin(yaw))+deep*Math.cos(yaw);
- const half=.525*Math.max(width/aspect,234*Math.cos(pitch)+depth*Math.sin(pitch));
- Object.assign(camera,{left:-half*aspect,right:half*aspect,top:half,bottom:-half});
- camera.position.set(center+700*Math.sin(yaw)*Math.cos(pitch),117+700*Math.sin(pitch),cz+700*Math.cos(yaw)*Math.cos(pitch));camera.lookAt(center,117,cz);camera.updateProjectionMatrix();renderer.render(scene,camera);
+ half=.525*Math.max(width/aspect,234*Math.cos(pitch)+depth*Math.sin(pitch));
+ clampPan();const hw=half*aspect/zoom,hh=half/zoom;
+ Object.assign(camera,{left:panX-hw,right:panX+hw,top:panY+hh,bottom:panY-hh});
+ camera.position.set(center+700*Math.sin(yaw)*Math.cos(pitch),117+700*Math.sin(pitch),cz+700*Math.cos(yaw)*Math.cos(pitch));camera.lookAt(center,117,cz);camera.updateProjectionMatrix();renderer.render(scene,camera);if(svg)paint(svg,opt,view,W,H);
  }};
 }
 
