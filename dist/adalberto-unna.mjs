@@ -30,6 +30,7 @@ function setup(menu){
  #uKitchen [hidden]{display:none!important}
  #uKitchen .usmall{padding:8px 16px 14px;font-size:13px}
  #uKitchen .uview{overflow:hidden;user-select:none;-webkit-user-select:none}#uKitchen #uCotas{position:absolute;inset:0;pointer-events:none}
+ #uKitchen .uview.ufull{position:fixed;inset:0;width:100%;height:100%;z-index:9;background:#eeeee8}#uKitchen .ufs{position:absolute;right:10px;top:10px;display:flex;gap:6px}#uKitchen .ufs button{height:40px;box-shadow:0 1px 4px #0003}#uKitchen .uview:not(.ufull) .uonly{display:none}
  #uKitchen .uzoom{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}#uKitchen .uzoom button{width:40px;height:40px;padding:0;font-size:20px;line-height:1;box-shadow:0 1px 4px #0003}
  @media(max-width:800px){#uKitchen #uTabs button{flex:1 0 30%}#uKitchen .ulayout{display:block}#uKitchen .uview{height:min(95vw,48dvh)}#uKitchen .ubar{padding:8px;gap:4px}#uKitchen button{padding:8px;font-size:12px}#uKitchen h2{font-size:16px}}
  `;
@@ -232,7 +233,7 @@ function setup(menu){
  ['Room','Aux','All'].forEach((v,i)=>el(v).onclick=()=>{view=i;model?.reset();flat={k:1,x:0,y:0};refresh()});
  let model,air=true,heat=true,cota=true,mode=false,flat={k:1,x:0,y:0};
  const box=el('View');
- box.insertAdjacentHTML('beforeend','<svg id="uCotas" aria-hidden="true"></svg><div class="uzoom"><button id="uMinus" aria-label="Diminuir zoom">−</button><button id="uPlus" aria-label="Aumentar zoom">+</button></div>');
+ box.insertAdjacentHTML('beforeend','<svg id="uCotas" aria-hidden="true"></svg><div class="ufs"><button id="uFullCota" class="uonly">Cotas</button><button id="uFullReset" class="uonly">Recentrar</button><button id="uFull">⤢ Tela cheia</button></div><div class="uzoom"><button id="uMinus" aria-label="Diminuir zoom">−</button><button id="uPlus" aria-label="Aumentar zoom">+</button></div>');
  const plans=['Plan','New','Alt','Cel','Fri','Ele'],baseBox={Plan:el('Plan').getAttribute('viewBox')};
  const planBox=()=>baseBox[plans[opt]].split(' ').map(Number);
  function applyFlat(){
@@ -252,6 +253,10 @@ function setup(menu){
  }
  };
  gestures(box,act);
+ const full=on=>{box.classList.toggle('ufull',on);el('Full').textContent=on?'✕ Sair':'⤢ Tela cheia';refresh()};
+ el('Full').onclick=()=>full(!box.classList.contains('ufull'));
+ el('FullCota').onclick=()=>el('Cota').click();el('FullReset').onclick=()=>el('Reset').click();
+ dialog.addEventListener('cancel',e=>{if(box.classList.contains('ufull')){e.preventDefault();full(false)}});
  el('Plus').onclick=()=>act.zoom(1.5,0,0);el('Minus').onclick=()=>act.zoom(1/1.5,0,0);
  const refresh=()=>{
  el('Canvas').hidden=!mode;el('Plan').toggleAttribute('hidden',mode||opt!==0);
@@ -262,7 +267,7 @@ function setup(menu){
  applyFlat();
  el('Upper').style.display=air?'':'none';el('Burn').style.display=heat?'':'none';
  for(const [id,v] of [['One',opt===0],['Two',opt===1],['Three',opt===2],['Four',opt===3],['Five',opt===4],['Six',opt===5],['Room',view===0],['Aux',view===1],['All',view===2],['3',mode],['2',!mode],['Air',air],['Heat',heat],['Cota',cota]])el(id).setAttribute('aria-pressed',v);
- el('Reset').hidden=!mode&&flat.k===1;el('Cota').hidden=!mode;el('Cotas').toggleAttribute('hidden',!mode||!cota);el('Heat').hidden=second&&view===1;
+ el('Reset').hidden=!mode&&flat.k===1;el('Cota').hidden=el('FullCota').hidden=!mode;el('FullCota').setAttribute('aria-pressed',cota);el('Cotas').toggleAttribute('hidden',!mode||!cota);el('Heat').hidden=second&&view===1;
  el('Hint').textContent=mode?'Arraste para girar. Use dois dedos para dar zoom e mover. A pia fica à esquerda, na divisa com a lavanderia.':'Vista de cima · Os aéreos aparecem em tracejado verde quando ativados. Os arcos mostram o giro das portas do ambiente.';
  if(second)el('Hint').textContent=(mode?'Arraste para girar. Use dois dedos para dar zoom e mover. ':'Medidas em centímetros. ')+[opt===5?'Bancada em L. A parede de 166 fica livre para a geladeira: 111 cm entre a bancada e o batente. No desenho, geladeira de 70 cm, com 36 cm até a bancada. Em laranja, painel fixo de 27 cm no canto.':opt===4?'Geladeira na ponta da parede de 166, ao lado da porta do apoio, com 5 cm atrás. O vão tem 68 cm. Fundo e lado da pia iguais à opção 4. Há 149 cm livres na frente da geladeira.':opt===3?'Medidas da trena: fundo 285, lado da lavanderia 170 e lado do apoio 166 até o batente. Balcões encostados na parede e frentes alinhadas em 52 cm. Em laranja, a régua de 8 cm. Há 175 cm livres entre os braços.':opt===2?'A pia fica na divisa com a lavanderia. O cooktop fica no centro do balcão de 120 cm. O canto direito vira para a porta do apoio, com um balcão de 40 cm. Há 176 cm livres entre os braços.':'A pia fica na divisa com a lavanderia. O vão de 12 cm fica após o cooktop. Há 176 cm livres entre os braços.',opt>=4?'A geladeira foi para a cozinha. Aqui ficam o balcão de 80 cm e a torre quente.':'A geladeira fica perto da passagem. O balcão de 80 cm separa os eletros e serve de apoio.','A porta de 86 cm liga a cozinha ao apoio. Veja os giros das portas na planta.'][view];
  if(mode)model.draw(air,heat,opt,view,cota?el('Cotas'):null);
@@ -494,9 +499,9 @@ function makeScene(T,canvas,refresh){
  const parts=[[path([m.a,m.b]),fade],...m.ticks.map(t=>[path(t),seen(t[t.length-1])?1:.22])];
  for(const [d,o] of parts)lines+='<g opacity="'+o+'" fill="none"><path d="'+d+'" stroke="#fff" stroke-opacity=".75" stroke-width="3.4"/><path d="'+d+'" stroke="'+color+'" stroke-width="1.5"/></g>';
  if(!m.visible)continue;
- const num=m.text??String(Math.round(m.w*10)/10).replace('.',','),x=(m.pa[0]+m.pb[0])/2,y=(m.pa[1]+m.pb[1])/2;
+ const num=m.text??String(Math.round(m.w*10)/10).replace('.',','),mx=(m.pa[0]+m.pb[0])/2,y=(m.pa[1]+m.pb[1])/2;
  for(const text of [m.name+' '+num,num]){
- const w=text.length*6.6+8,rect=[x-w/2,y-9,x+w/2,y+9];
+ const w=text.length*6.6+8,x=mx>=0&&mx<=W?Math.max(w/2+2,Math.min(W-w/2-2,mx)):mx,rect=[x-w/2,y-9,x+w/2,y+9];
  if(text!==num&&m.size<w*.8)continue;
  if(rect[2]<0||rect[0]>W||rect[3]<0||rect[1]>H||used.some(u=>u[0]<rect[2]&&u[2]>rect[0]&&u[1]<rect[3]&&u[3]>rect[1]))continue;
  used.push(rect);
