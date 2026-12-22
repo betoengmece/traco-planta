@@ -58,7 +58,7 @@ function setup(menu){
  <b>Cômodo auxiliar</b><p>Igual à opção 2: geladeira, torre quente e apoio opcional.</p>
  <p class="unote"><b>Antes da compra</b><br>O gabinete de 120 tem 81 cm de altura, 3 cm a menos que os outros: calçar ou regular os pés para o granito ficar nivelado. Vão de 11 cm na frente do canto direito, fechar com régua. Sem gavetas: trocar o 120 por 60 com 3 gavetas + 60 de 1 porta custa uns R$ 500 a mais.</p>
  <p style="margin-top:8px">Bancada contínua nas três paredes, mesmo comprimento da opção 2: a planta não comporta mais módulos da linha (larguras de 40, 60, 80, 120 e canto 94). Sem eletros, pia, granito, frete ou montagem. Preços e estoque sujeitos a mudança.</p>`;
- const info4=`<b>Cozinha · Kappesberg Celeste branco</b><p>Medidas da trena: fundo 285, laterais 166 cm até o batente · 100% MDF 15 mm · L × P × A em cm · preços no Pix da loja oficial em 22/12/2026</p>
+ const info4=`<b>Cozinha · Kappesberg Celeste branco</b><p>Medidas da trena: fundo 285, lado da lavanderia 170, lado do apoio 166 até o batente · 100% MDF 15 mm · L × P × A em cm · preços no Pix da loja oficial em 22/12/2026</p>
  ${catalog4.map(row3).join('')}
  <p style="margin:8px 0">7 balcões: <b>R$ 2.764,94</b> no Pix, sem frete</p>
  <p><a target="_blank" rel="noopener noreferrer" href="https://www.kappesberg.com/checkout/cart/add?sku=1266&qty=2&seller=1&sku=2104&qty=1&seller=1&sku=1251&qty=2&seller=1&sku=1260&qty=1&seller=1&sku=1244&qty=1&seller=1&sc=1">Abrir o carrinho com as 7 peças</a> e calcular o frete para o CEP.</p>
@@ -108,11 +108,11 @@ function setup(menu){
 <text x="30" y="192">90 cm</text><text x="247" y="192">86 cm</text><text x="132" y="263">Entrada</text>
 <text x="345" y="38">Geladeira</text><text x="345" y="52">60</text><text x="430" y="23">Apoio</text><text x="430" y="37">80</text><text x="505" y="23">Torre</text><text x="505" y="37">70</text>
 <text x="532" y="210">95 cm</text><text x="433" y="145">Área livre</text><text x="347" y="190">← Cozinha</text></g></svg>
-<svg id="uCel" hidden viewBox="-25 -39 335 350" role="img" aria-label="Planta da opção 4, Kappesberg Celeste, 285 por 166 cm" xmlns="http://www.w3.org/2000/svg">
+<svg id="uCel" hidden viewBox="-25 -39 335 350" role="img" aria-label="Planta da opção 4, Kappesberg Celeste, 285 no fundo, 170 e 166 nas laterais" xmlns="http://www.w3.org/2000/svg">
 <g stroke="#466456" stroke-width="4" fill="#fffdf8"><rect width="285" height="274"/><rect x="300" width="325" height="274"/></g>
-<path d="M0 166v90M285 166v86M300 166v86M85 274h100M493 274h95" stroke="#fffdf8" stroke-width="6"/>
-<path d="M0 256h90M285 252h-86M588 274v-95" stroke="#819690" fill="none"/>
-<path d="M0 166a90 90 0 0 1 90 90M285 166a86 86 0 0 0-86 86M493 274a95 95 0 0 1 95-95" stroke="#819690" fill="none" stroke-dasharray="4 3"/>
+<path d="M0 170v90M285 166v86M300 166v86M85 274h100M493 274h95" stroke="#fffdf8" stroke-width="6"/>
+<path d="M0 260h90M285 252h-86M588 274v-95" stroke="#819690" fill="none"/>
+<path d="M0 170a90 90 0 0 1 90 90M285 166a86 86 0 0 0-86 86M493 274a95 95 0 0 1 95-95" stroke="#819690" fill="none" stroke-dasharray="4 3"/>
 <path d="M0 0h285v160h-55v-105H55v105H0z" fill="#9aa1a3" stroke="#5f6668"/>
 <g fill="#dec298" stroke="#775737"><rect width="98" height="52"/><rect x="98" width="60" height="52"/><rect x="158" width="60" height="52"/><rect x="233" width="52" height="98"/><rect x="233" y="98" width="52" height="60"/><rect y="139" width="52" height="20"/><path d="M100 17h56M100 34h56" fill="none"/><rect x="395" width="80" height="52"/></g>
 <path d="M52 52h2v7h-2zM226 52h7v2h-7z" fill="#775737"/><rect x="218" width="8" height="52" fill="#ffcf85" stroke="#bb7117"/>
@@ -123,7 +123,7 @@ function setup(menu){
 <text x="49" y="-7">98</text><text x="128" y="-7">60</text><text x="188" y="-7">60</text><text x="222" y="-7" fill="#9a5a0c">8</text><text x="255" y="-7">59</text>
 <text x="49" y="29">Canto</text><text x="128" y="67">Gavetas</text><text x="188" y="67">Cooktop</text><text x="259" y="40">Canto</text><text x="259" y="53">98</text>
 <text x="27" y="102">Pia 80</text><text x="26" y="152" font-size="8">Temperos 20</text><text x="259" y="131">1 porta 60</text>
-<text transform="translate(-9 85)rotate(-90)">Lavanderia · 166</text><text transform="translate(290 128)rotate(90)" font-size="8">166</text>
+<text transform="translate(-9 85)rotate(-90)">Lavanderia · 170</text><text transform="translate(290 128)rotate(90)" font-size="8">166</text>
 <text x="142" y="109">175 livres</text><path d="M55 115h175M55 111v8M230 111v8" stroke="#508579"/><text x="142" y="142" font-size="8" fill="#5f6668">Granito 55 cm</text>
 <text x="30" y="222">90 cm</text><text x="252" y="222">86 cm</text><text x="135" y="292">Entrada</text>
 <text x="350" y="38">Geladeira</text><text x="350" y="52">60</text><text x="435" y="23">Apoio</text><text x="435" y="37">80</text><text x="510" y="23">Torre</text><text x="510" y="37">70</text>
@@ -176,7 +176,7 @@ function setup(menu){
  for(const [id,v] of [['One',opt===0],['Two',opt===1],['Three',opt===2],['Four',opt===3],['Room',view===0],['Aux',view===1],['All',view===2],['3',mode],['2',!mode],['Air',air],['Heat',heat]])el(id).setAttribute('aria-pressed',v);
  el('Reset').hidden=!mode;el('Heat').hidden=second&&view===1;
  el('Hint').textContent=mode?'Arraste para girar e ver de cima. A pia fica à esquerda, na divisa com a lavanderia.':'Vista de cima · Os aéreos aparecem em tracejado verde quando ativados. Os arcos mostram o giro das portas do ambiente.';
- if(second)el('Hint').textContent=(mode?'Arraste para girar. ':'Medidas em centímetros. ')+[opt===3?'Medidas da trena: fundo 285 e laterais 166 até o batente. Balcões encostados na parede e frentes alinhadas em 52 cm. Em laranja, a régua de 8 cm. Há 175 cm livres entre os braços.':opt===2?'A pia fica na divisa com a lavanderia. O cooktop fica no centro do balcão de 120 cm. O canto direito vira para a porta do apoio, com um balcão de 40 cm. Há 176 cm livres entre os braços.':'A pia fica na divisa com a lavanderia. O vão de 12 cm fica após o cooktop. Há 176 cm livres entre os braços.','A geladeira fica perto da passagem. O balcão de 80 cm separa os eletros e serve de apoio.','A porta de 86 cm liga a cozinha ao apoio. Veja os giros das portas na planta.'][view];
+ if(second)el('Hint').textContent=(mode?'Arraste para girar. ':'Medidas em centímetros. ')+[opt===3?'Medidas da trena: fundo 285, lado da lavanderia 170 e lado do apoio 166 até o batente. Balcões encostados na parede e frentes alinhadas em 52 cm. Em laranja, a régua de 8 cm. Há 175 cm livres entre os braços.':opt===2?'A pia fica na divisa com a lavanderia. O cooktop fica no centro do balcão de 120 cm. O canto direito vira para a porta do apoio, com um balcão de 40 cm. Há 176 cm livres entre os braços.':'A pia fica na divisa com a lavanderia. O vão de 12 cm fica após o cooktop. Há 176 cm livres entre os braços.','A geladeira fica perto da passagem. O balcão de 80 cm separa os eletros e serve de apoio.','A porta de 86 cm liga a cozinha ao apoio. Veja os giros das portas na planta.'][view];
  if(mode)model.draw(air,heat,opt,view);
  };
  async function three(){
@@ -290,13 +290,13 @@ function makeScene(T,canvas,refresh){
  k(218,50,13,8,2,68.5,white);
  k(0,0,84,285,55,2.5,stone);k(0,55,84,55,105,2.5,stone);k(230,55,84,55,105,2.5,stone);
  k(10,74,86.5,34,50,.25,0x657a83);k(4,98,86.5,2,2,24,steel);k(4,98,109,18,2,2,steel);k(20,98,104,2,2,6,steel);}
- // Opção 4: casca com as medidas da trena (285 e 166); profundidade de 274 estimada.
+ // Opção 4: casca com as medidas da trena (285, 170 e 166); profundidade de 274 estimada.
  const shell4=new T.Group(),extra4=new T.Group(),D4=274;scene.add(shell4,extra4);
  const r=(...a)=>box(shell4,...a),e4=(...a)=>box(extra4,...a),sides4=[];
  for(let x=0;x<285;x+=55)for(let z=0;z<D4;z+=55)r(x,z,-3,Math.min(54.5,285-x),Math.min(54.5,D4-z),3,0xd5cfc4);
  r(0,-5,0,285,5,234,0xe1ded6);
  for(let x=0;x<285;x+=40)for(let y=86;y<150;y+=16)r(x,.1,y,Math.min(39.6,285-x),.4,15.6,0xf5f4ed);
- for(const [x,door] of [[-5,90],[285,86]])sides4.push(r(x,0,0,5,166,234,0xe9e7df),r(x,166+door,0,5,D4-166-door,234,0xe9e7df),r(x,166,210,5,door,24,0xe9e7df));
+ for(const [x,door,wide] of [[-5,90,170],[285,86,166]])sides4.push(r(x,0,0,5,wide,234,0xe9e7df),r(x,wide+door,0,5,D4-wide-door,234,0xe9e7df),r(x,wide,210,5,door,24,0xe9e7df));
  for(let x=300;x<625;x+=55)for(let z=0;z<D4;z+=55)e4(x,z,-3,Math.min(54.5,625-x),Math.min(54.5,D4-z),3,0xd5cfc4);
  e4(300,-5,0,325,5,234,0xe1ded6);
  const mid4=[e4(285,0,0,15,166,234,0xe9e7df),e4(285,252,0,15,22,234,0xe9e7df)],end4=e4(625,0,0,5,D4,234,0xe9e7df);
