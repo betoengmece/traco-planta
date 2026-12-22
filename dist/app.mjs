@@ -9,6 +9,7 @@ import { icon, renderIcons } from './icons.mjs';
 import { defaultProject, houseOutline } from './template.mjs';
 import { kitchenWindowDimensions, livingRoomLabel, livingWindowDimensions, lowerLeftDoorDimensions, rearBathroomDimensions, surveyDimensions, surveyDoors, surveyOutline, withSurveyCorrections } from './survey.mjs?v=20261124-etapas';
 import { resizeWindowType, withWindowTypes } from './window-types.mjs';
+import { adalbertoDimensions } from './adalberto-cotas.mjs?v=20261222b';
 import { measurePoint, wallFaces } from './measure.mjs';
 import { projectCode, startSync } from './sync.mjs?v=20261124-original';
 import { renovation, reviewStage, reviewStageRemoval, sharedRenovation, stagePlans } from './renovation.mjs?v=20261216-budget';
@@ -911,6 +912,46 @@ function paintCorridorDimension(project,rooms) {
   context.restore();
 }
 
+function paintAdalbertoDimensions(visibleProject) {
+  const cotas=adalbertoDimensions(visibleProject);
+  if (!cotas) return;
+  const middle=cotas.measured[0];
+  const edge=screen({x:cotas.out,y:(middle.a.y+middle.b.y)/2});
+  const zoom=screen({x:cotas.out+1,y:0}).x-edge.x;
+  context.save();
+  context.textBaseline='middle';
+  context.font='700 12px DM Sans, sans-serif';
+  if (zoom>=75) {
+    context.textAlign='center';
+    paintDimensions(cotas.estimated);
+  }
+  // As medidas da trena ficam do lado de fora da parede, legíveis em qualquer zoom.
+  context.textAlign='left';
+  context.lineWidth=2;
+  for (const {a,b,cm,row} of cotas.measured) {
+    const first=screen(a),last=screen(b);
+    const x=edge.x+9,y=row ? first.y : edge.y;
+    context.strokeStyle='#1c7062';
+    stroke(first.x,first.y,last.x,last.y);
+    for (const p of [first,last]) {
+      if (row) stroke(p.x,p.y-4,p.x,p.y+4);
+      else stroke(p.x-4,p.y,p.x+4,p.y);
+    }
+    if (row) stroke(last.x,last.y,x,y);
+    const label=measureNumber(cm);
+    const width=context.measureText(label).width;
+    context.fillStyle='#1c7062';
+    context.fillRect(x-2,y-9,width+10,18);
+    context.fillStyle='#fff';
+    context.fillText(label,x+3,y+.5);
+  }
+  context.restore();
+}
+
+function measureNumber(cm) {
+  return unit.format(Math.round(cm))+' cm';
+}
+
 function paintDimensions(dimensions) {
   for (const {a,b,cm,display,reference,approximate,suffix=''} of dimensions) {
     const first=screen(a);
@@ -999,6 +1040,7 @@ function draw() {
   if (drawing===project && tool==='select') {
     paintSurveyDimensions(project);
     paintCorridorDimension(project,interiors.rooms);
+    paintAdalbertoDimensions(project);
   }
   paintExteriorDimensions(exterior);
   paintFurnitureLabels(items);
