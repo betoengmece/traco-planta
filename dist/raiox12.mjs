@@ -1,4 +1,4 @@
-// Raio-x da opção 12: as 72 peças do serviço 24887974 do Corte Cloud, em cm, no lugar de cada módulo.
+// Raio-x da opção 12: as 72 peças do serviço 24891055 do Corte Cloud, em cm, no lugar de cada módulo.
 // Medidas das peças: lista do serviço. Posição dos furos: regra dos módulos lidos na Marcenaria.
 const E=1.8,CH=15,H=70;
 export function modelo(){
@@ -54,13 +54,13 @@ export function modelo(){
  {const m=modulo('Pia',esq(62),90);m.caixa(true,true);m.cil('furo',10,2.1,'w',40,48,2.75);m.porta('Porta esquerda',44.55,.3,'a');m.porta('Porta direita',44.55,45.15,'b')}
  {const m=modulo('Porta-pano',esq(152),15,['Base','Travessa dianteira','Travessa traseira'],'Lateral direita');m.caixa(false,true);m.porta('Porta direita',14.4,.3,'b');
   m.cx('comprar',E,62,10,1.3,3.5,43.5);for(const [u,y] of [[4,60],[6.3,64],[8.6,60]])m.cil('comprar',.8,43,'w',u,y,32);m.cx('comprar',3.1,59,52.5,6.5,6,.6)}
- {const m=modulo('Canto',fundo(187),97.5);m.caixa(true);m.prateleira('Prateleira',E,93.9,CH+34);m.porta('Porta direita',35.6,.3,'a');
-  m.p('Fechamento',700,613,36.2,CH,55,61.3,H,E,'frente');m.p('Vista do fechamento',700,60,41.2,CH,56.8,E,H,6,'frente');
+ {const m=modulo('Canto',fundo(187),96.5);m.caixa(true);m.prateleira('Prateleira',E,92.9,CH+34);m.porta('Porta direita',35.6,.3,'a');
+  m.p('Fechamento',700,603,36.2,CH,55,60.3,H,E,'frente');m.p('Vista do fechamento',700,60,41.2,CH,56.8,E,H,6,'frente');
   m.p('Batente',664,70,36.2,CH+E,48,E,66.4,7);m.p('Apoio do batente',664,70,38,CH+E,53.2,7,66.4,E)}
  {const m=modulo('Temperos',dir(63),20,['Base','Travessa dianteira','Travessa traseira','Contra frente gaveta','Contra fundo gaveta','Frente do temperos'],'Lateral esquerda');m.caixa(false);
   m.gaveta(1,E,18.2,48,10,53.5,9.5,11.6,51.4,50);m.gaveta(2,E,18.2,18.5,10,53.5,9.5,11.6,51.4,50);
   m.porta('Frente do temperos',19.4,.3)}
- pecas.push({mod:'Réguas',nome:'Régua 1',C:700,L:52,box:[55,CH,56.8,E,H,5.2],mat:'frente'},{mod:'Réguas',nome:'Régua 2',C:700,L:52,box:[56.8,CH,55,5.2,H,E],mat:'frente'});
+ pecas.push({mod:'Réguas',nome:'Régua 1',C:700,L:52,box:[55,CH,56.8,E,H,5.2],mat:'frente'},{mod:'Réguas',nome:'Régua 2',C:700,L:70,box:[55,CH,55,7,H,E],mat:'frente'});
  return {pecas,ferr};
 }
 

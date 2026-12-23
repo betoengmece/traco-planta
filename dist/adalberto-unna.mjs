@@ -1,5 +1,5 @@
 import {cpuView} from './cpu-view.mjs';
-import {cria as criaRaio} from './raiox12.mjs?v=2';
+import {cria as criaRaio} from './raiox12.mjs?v=3';
 const home='09b5ff243bed4e4daeac84d3b9d22d34';
 const params=new URLSearchParams(location.search);
 const menu=document.querySelector('.project-links');
@@ -177,19 +177,19 @@ function setup(menu){
  <div class="uitem">1 × Pia · 2 portas, com fundo<span>90 cm</span></div>
  <div class="uitem">1 × Porta-pano<span>15 cm</span></div>
  <div class="uitem">1 × 3 gavetas e cooktop com 2 portas<span>125 cm</span></div>
- <div class="uitem">1 × Canto reto · 1 porta<span>97,5 cm</span></div>
+ <div class="uitem">1 × Canto reto · 1 porta<span>96,5 cm</span></div>
  <div class="uitem">1 × Temperos · 2 bandejas de puxar<span>20 cm</span></div>
- <div class="uitem">Réguas soltas<span>2 peças</span></div>
- <div class="uitem"><b>Total na central</b><b>R$ 3.069,74</b></div>
- <p>Serviço 24887974, Modullar, 23/12/2026. Materiais R$ 1.839,15 · corte, fita e furação R$ 1.230,59. Já inclui dobradiças, trilhos, puxadores, parafusos e cavilhas. O site avisa que alguns preços podem estar desatualizados.</p>
+ <div class="uitem">Réguas soltas, em L<span>5,2 e 7 cm</span></div>
+ <div class="uitem"><b>Total na central</b><b>R$ 3.066,15</b></div>
+ <p>Serviço 24891055, Modullar, 23/12/2026. Materiais R$ 1.839,15 · corte, fita e furação R$ 1.227,00. Já inclui dobradiças, trilhos, puxadores, parafusos e cavilhas. O site avisa que alguns preços podem estar desatualizados.</p>
  <p>A opção 11 em 18 mm (serviço 24887753) ficou em R$ 2.509,01.</p>
  <p><b>Fora do total</b><br>Suporte cromado do porta-pano, deslizante de até 45 cm, uns R$ 40 a R$ 80 · granito, cerca de 2,5 m² · pés de 15 cm · embalagem e frete ou retirada · montagem · cuba e cooktop</p>
  <b>Parede do apoio · 166 cm</b>
  <div class="uitem">Canto fechado e régua<span>63 cm</span></div><div class="uitem">Temperos<span>20 cm</span></div><div class="uitem">Livre para a geladeira de 63<span>83 cm</span></div>
- <p><b>Fundo · 285 cm</b><br>62 de canto fechado, 45 de gavetas, 80 de cooktop e 97,5 de canto. Sobra 0,5 cm.</p>
+ <p><b>Fundo · 285 cm</b><br>62 de canto fechado, 45 de gavetas, 80 de cooktop e 96,5 de canto. Sobra 1,5 cm, para compensar parede fora de esquadro.</p>
  <p><b>Pia</b><br>De 62 a 152 cm do canto, depois o porta-pano até 167. A água, a 1 m do chão, sai acima do granito. O esgoto passa por um furo de 10 cm no fundo: centro a 40 cm da lateral do lado do canto e a 33 da base.</p>
  <p class="unote"><b>Bom saber</b><br>A central não fura peças com menos de 20 cm. Nos módulos de 15 e 20, a base, as travessas, as cabeceiras das bandejas e a frente do temperos vêm cortadas e com fita, para furar na montagem. A porta do canto e o temperos não abrem juntos. A porta da pia perto do canto e as gavetas também não abrem juntas. O canto perto da pia fica vazio, sem uso, e o granito precisa de apoio preso nas duas paredes.</p>
- <p class="unote"><b>Cooktop e cuba</b><br>Entre a travessa da frente e o fundo sobram 42 cm. O recorte no granito tem de caber aí: escolha o cooktop pelo recorte, de até uns 38 cm de profundidade, e confira a cuba do mesmo jeito.</p>`;
+ <p class="unote"><b>Cooktop e cuba</b><br>Entre a travessa da frente e o fundo sobram 42 cm. O recorte no granito tem de caber aí: o Atlas U Top de 4 bocas cabe, com nicho de 51 × 34,5. Referência para o corte: centro a 146 cm da parede da lavanderia, de 9,5 a 44 cm da parede do fundo. Confira no gabarito. A cuba segue o mesmo limite.</p>`;
  dialog.innerHTML=`<div class="utop"><h2>Casa Adalberto · Cozinha em U</h2><button id="uClose">Fechar ×</button></div>
  <div class="ubar" id="uTabs"><button id="uOne">1 · Unna</button><button id="uTwo">2 · Acordes</button><button id="uThree">3 · Acordes 120</button><button id="uFour">4 · Celeste</button><button id="uFive">5 · Com geladeira</button><button id="uSix">6 · Em L</button><button id="uSeven">7 · Henn em L</button><button id="uEight">8 · Sob medida</button><button id="uNine">9 · Allure MM</button><button id="uTen">10 · Allure + geladeira</button><button id="uEleven">11 · Planejada em U</button><button id="uTwelve">12 · U com temperos</button></div><div class="ulayout"><div class="uleft"><div class="ubar"><button id="u3">3D</button><button id="u2">Planta</button><button id="uRoom">Cozinha</button><button id="uAux">Apoio</button><button id="uAll">Conjunto</button><button id="uAir">Aéreos</button><button id="uHeat">Cooktop</button><button id="uCota">Cotas</button><button id="uBack">Atrás da pia</button><button id="uRaio">Raio-x</button><button id="uFrente">Frentes</button><button id="uReset">Recentrar</button></div>
  <div class="uview" id="uView"><canvas id="uCanvas" hidden></canvas>
@@ -315,14 +315,14 @@ function setup(menu){
 <path d="M0 260h90M285 252h-86M588 274v-95" stroke="#819690" fill="none"/>
 <path d="M0 170a90 90 0 0 1 90 90M285 166a86 86 0 0 0-86 86M493 274a95 95 0 0 1 95-95" stroke="#819690" fill="none" stroke-dasharray="4 3"/>
 <path d="M0 0h285v85h-59V58H58v111H0z" fill="#9aa1a3" stroke="#5f6668"/>
-<g fill="#d8cdbf" stroke="#775737"><path d="M62 0h125v56.8h-125zM107 0v56.8M147 0v56.8M63.500 19h42M63.500 38h42M187 0h97.500v56.8h-97.500zM223.300 0v56.8M228.200 63h56.8v20h-56.8z"/><rect x="395" width="80" height="52"/></g>
-<path d="M55 56.800h1.800v5.200h-1.800zM56.800 55h5.200v1.800h-5.200zM223.300 55h6.700v7.800h-1.800v-6h-4.900z" fill="#a4570c"/>
+<g fill="#d8cdbf" stroke="#775737"><path d="M62 0h125v56.8h-125zM107 0v56.8M147 0v56.8M63.500 19h42M63.500 38h42M187 0h96.500v56.8h-96.500zM223.300 0v56.8M228.200 63h56.8v20h-56.8z"/><rect x="395" width="80" height="52"/></g>
+<path d="M55 56.800h1.800v5.200h-1.800zM55 55h7v1.800h-7zM223.300 55h6.700v7.800h-1.800v-6h-4.900z" fill="#a4570c"/>
 <g fill="none" stroke="#976028" stroke-dasharray="3 2"><path d="M223.300 56.800A36.300 36.300 0 0 1 187 93.100V56.800"/><path d="M228 63h-48v20h48"/></g>
 <g fill="#c4d9db" stroke="#53747c"><rect y="62" width="56.8" height="90"/><rect y="152" width="56.8" height="15" fill="#d8cdbf"/><rect x="11" y="76.5" width="36" height="50" rx="4" fill="#96b5bb"/><rect x="211" y="98" width="69" height="63" rx="2"/><path d="M217 98v63"/><rect x="475" width="70" height="52" fill="#9ab4aa"/></g>
 <g stroke="#fff" stroke-width=".8"><circle cx="3.5" cy="95" r="3" fill="#1f6fb5"/><circle cx="3.5" cy="102" r="3" fill="#7a4a21"/></g><g id="uHob12" transform="translate(-41 2)"><rect x="160.5" y="3" width="55" height="46" fill="#263735" rx="3"/><g stroke="white" fill="none"><circle cx="174" cy="16" r="8"/><circle cx="202" cy="16" r="8"/><circle cx="174" cy="35" r="8"/><circle cx="202" cy="35" r="8"/></g></g>
 <g fill="#25463e" text-anchor="middle" font-family="system-ui" font-size="10" font-weight="600">
 <text x="142" y="-23" font-size="12">Cozinha · 285 cm</text><text x="462" y="-23" font-size="12">Apoio · 325 cm</text>
-<text x="31" y="-7">62</text><text x="84" y="-7">45</text><text x="147" y="-7">80</text><text x="236" y="-7">97,5</text>
+<text x="31" y="-7">62</text><text x="84" y="-7">45</text><text x="147" y="-7">80</text><text x="236" y="-7">96,5</text>
 <text x="30" y="29" font-size="8" fill="#fff">Fechado</text><text x="86" y="70">Gavetas</text><text x="148" y="70">Cooktop</text><text x="240" y="30">Canto</text>
 <text x="28" y="142">Pia 90</text><text x="28" y="163" font-size="8">Pano 15</text><text x="257" y="76" font-size="8">Temperos 20</text><text x="248" y="125">Geladeira</text><text x="248" y="138">63</text>
 <text transform="translate(-9 85)rotate(-90)">Lavanderia · 170</text><text transform="translate(290 128)rotate(90)" font-size="8">166</text>
@@ -720,17 +720,17 @@ function makeScene(T,canvas,refresh){
  g(62,0,15,125,55,70,white);pes(62,0,125,55);
  for(const y of [15.3,38.6,61.9])fz(62,y,44.5,19.4);
  fz(106.7,15.3,40.2,65.9);fz(146.9,15.3,40.1,65.9);
- g(187,0,15,97.5,55,70,white);pes(187,0,97.5,55);fz(187,15.3,36,65.9);
- g(223.3,55,15,61.2,1.8,70,fr);g(228.2,56.8,15,1.8,6,70,fr);
+ g(187,0,15,96.5,55,70,white);pes(187,0,96.5,55);fz(187,15.3,36,65.9);
+ g(223.3,55,15,60.2,1.8,70,fr);g(228.2,56.8,15,1.8,6,70,fr);
  g(230,63,15,55,18.2,70,white);g(230,81.2,15,55,1.8,70,fr);pes(230,63,55,20);fx(228.2,63,15.3,20,65.9);
  g(0,62,15,55,90,70,white);pes(0,62,55,90);fx(55,62,15.3,45,65.9);fx(55,107,15.3,45,65.9);
  g(0,152,15,55,13.2,70,white);g(0,165.2,15,55,1.8,70,fr);pes(0,152,55,15);fx(55,152,15.3,15,65.9);
- g(55,56.8,15,1.8,5.2,70,fr);g(56.8,55,15,5.2,1.8,70,fr);
+ g(55,56.8,15,1.8,5.2,70,fr);g(55,55,15,7,1.8,70,fr);
  g(0,0,85,285,58,2.5,stone);g(0,58,85,58,111,2.5,stone);g(226,58,85,59,27,2.5,stone);
  g(11,76.5,87.5,34,50,.25,0x657a83);g(0,94,99,5,2,2,steel);g(4,94,99,2,2,18,steel);g(4,94,116,18,2,2,steel);g(20,94,111,2,2,6,steel);}
  const raio12=criaRaio(T,!gl),apoio12=new T.Group();scene.add(raio12.grupo,apoio12);
  {const g=(...a)=>box(apoio12,...a);
- for(const [x,z,w,d] of [[62,0,125,55],[187,0,97.5,55],[230,63,55,20],[0,62,55,90],[0,152,55,15]])for(const u of [x+3,x+w-7])for(const v of [z+3,z+d-7])g(u,v,0,4,4,15,iron);
+ for(const [x,z,w,d] of [[62,0,125,55],[187,0,96.5,55],[230,63,55,20],[0,62,55,90],[0,152,55,15]])for(const u of [x+3,x+w-7])for(const v of [z+3,z+d-7])g(u,v,0,4,4,15,iron);
  g(0,94,99,5,2,2,steel);g(4,94,99,2,2,18,steel);g(4,94,116,18,2,2,steel);g(20,94,111,2,2,6,steel);}
  for(const [g,z,w,d] of [[fridge5,101,60,70],[fridge6,91,70,69],[fridge10,98,63,63]]){const f=(...a)=>box(g,...a),x=280-d;
  f(x,z,0,d,w,180,steel);
@@ -787,7 +787,7 @@ function makeScene(T,canvas,refresh){
  const left=(a,b,name,free)=>add([.6,a],[.6,b],[1,0],b-a,name,free);
  const right=(a,b,name,free)=>add([284.4,a],[284.4,b],[-1,0],b-a,name,free);
  if(opt===11){
- back(0,62,'Fechado',true);back(62,107,'Gavetas');back(107,187,'Cooktop');back(187,284.5,'Canto');
+ back(0,62,'Fechado',true);back(62,107,'Gavetas');back(107,187,'Cooktop');back(187,283.5,'Canto');back(283.5,285,'',true);
  left(0,56.8,'Fechado',true);left(56.8,62,'',true);left(62,152,'Pia');left(152,167,'Pano');right(0,63,'Fechado',true);right(63,83,'Temperos');
  for(const [a,b,name,free] of [[83,98,'Livre',true],[98,161,'Geladeira'],[161,166,'',true]])list.push({a:[205,.5,a],b:[205,.5,b],w:b-a,name,free,ticks:[a,b].map(z=>[[201,.5,z],[211,.5,z]])});
  return list;
