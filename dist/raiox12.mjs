@@ -1,4 +1,4 @@
-// Raio-x da opção 12: as 71 peças do serviço 24887974 do Corte Cloud, em cm, no lugar de cada módulo.
+// Raio-x da opção 12: as 72 peças do serviço 24887974 do Corte Cloud, em cm, no lugar de cada módulo.
 // Medidas das peças: lista do serviço. Posição dos furos: regra dos módulos lidos na Marcenaria.
 const E=1.8,CH=15,H=70;
 export function modelo(){
@@ -7,8 +7,8 @@ export function modelo(){
  const fundo=x0=>({b:(u,y,w,a,h,c)=>[x0+u,y,w,a,h,c],eixo:{u:'x',w:'z',y:'y'}});
  const esq=z0=>({b:(u,y,w,a,h,c)=>[w,y,z0+u,c,h,a],eixo:{u:'z',w:'x',y:'y'}});
  const dir=z0=>({b:(u,y,w,a,h,c)=>[285-w-c,y,z0+u,c,h,a],eixo:{u:'z',w:'x',y:'y'}});
- function modulo(mod,loc,W,manual=[]){
-  const p=(nome,C,L,u,y,w,a,h,c,mat='caixa')=>{pecas.push({mod,nome,C,L,box:loc.b(u,y,w,a,h,c),mat,manual:manual.includes(nome.replace(/ \d$/,''))})};
+ function modulo(mod,loc,W,manual=[],frape=''){
+  const p=(nome,C,L,u,y,w,a,h,c,mat='caixa')=>{pecas.push({mod,nome,C,L,box:loc.b(u,y,w,a,h,c),mat:nome===frape?'frente':mat,manual:manual.includes(nome.replace(/ \d$/,''))})};
   const cx=(tipo,u,y,w,a,h,c)=>ferr.push({mod,tipo,box:loc.b(u,y,w,a,h,c)});
   const cil=(tipo,d,comp,eixo,u,y,w)=>{const c=loc.b(u,y,w,0,0,0);ferr.push({mod,tipo,d,comp,eixo:loc.eixo[eixo],c:c.slice(0,3)})};
   // Junta em u: s=1 a lateral fica antes da peça, s=-1 depois. face = face de fora da lateral.
@@ -50,26 +50,26 @@ export function modelo(){
    m.p('Frente gaveta '+n,194.3,442.5,.3,y,55,44.25,19.433,E,'frente');m.cx('puxador',.3,y+19.433,55,44.25,3.4,E)}
   m.prateleira('Prateleira',45.6,77.6,CH+34);
   m.porta('Porta direita',39.775,44.9,'a');m.porta('Porta esquerda',39.775,84.925,'b')}
- {const m=modulo('Pia',esq(62),90);m.caixa(false);m.porta('Porta esquerda',44.55,.3,'a');m.porta('Porta direita',44.55,45.15,'b')}
- {const m=modulo('Porta-pano',esq(152),15,['Base','Travessa dianteira','Travessa traseira']);m.caixa(false);m.porta('Porta direita',14.4,.3,'b');
+ {const m=modulo('Pia',esq(62),90);m.caixa(true);m.cil('furo',10,2.1,'w',40,48,2.75);m.porta('Porta esquerda',44.55,.3,'a');m.porta('Porta direita',44.55,45.15,'b')}
+ {const m=modulo('Porta-pano',esq(152),15,['Base','Travessa dianteira','Travessa traseira'],'Lateral esquerda');m.caixa(false);m.porta('Porta direita',14.4,.3,'b');
   m.cx('comprar',E,62,10,1.3,3.5,43.5);for(const [u,y] of [[4,60],[6.3,64],[8.6,60]])m.cil('comprar',.8,43,'w',u,y,32);m.cx('comprar',3.1,59,52.5,6.5,6,.6)}
  {const m=modulo('Canto',fundo(187),97.5);m.caixa(true);m.prateleira('Prateleira',E,93.9,CH+34);m.porta('Porta direita',35.6,.3,'a');
   m.p('Fechamento',700,613,36.2,CH,55,61.3,H,E,'frente');m.p('Vista do fechamento',700,60,41.2,CH,56.8,E,H,6,'frente');
   m.p('Batente',664,70,36.2,CH+E,48,E,66.4,7);m.p('Apoio do batente',664,70,38,CH+E,53.2,7,66.4,E)}
- {const m=modulo('Temperos',dir(63),20,['Base','Travessa dianteira','Travessa traseira','Contra frente gaveta','Contra fundo gaveta','Frente do temperos']);m.caixa(false);
+ {const m=modulo('Temperos',dir(63),20,['Base','Travessa dianteira','Travessa traseira','Contra frente gaveta','Contra fundo gaveta','Frente do temperos'],'Lateral esquerda');m.caixa(false);
   m.gaveta(1,E,18.2,48,10,53.5,9.5,11.6,51.4,50);m.gaveta(2,E,18.2,18.5,10,53.5,9.5,11.6,51.4,50);
   m.porta('Frente do temperos',19.4,.3)}
  pecas.push({mod:'Réguas',nome:'Régua 1',C:700,L:52,box:[55,CH,56.8,E,H,5.2],mat:'frente'},{mod:'Réguas',nome:'Régua 2',C:700,L:52,box:[56.8,CH,55,5.2,H,E],mat:'frente'});
  return {pecas,ferr};
 }
 
-const CORES={parafuso:0x6f747a,cavilha:0xd98324,dobradica:0x2f6fb0,trilho:0x2f6fb0,cantoneira:0x7b4fa3,puxador:0xc3c7cb,comprar:0x1d8a57};
+const CORES={parafuso:0x6f747a,cavilha:0xd98324,dobradica:0x2f6fb0,trilho:0x2f6fb0,cantoneira:0x7b4fa3,puxador:0xc3c7cb,comprar:0x1d8a57,furo:0x7a4a21};
 const num=n=>String(Math.round(n)/10).replace('.',',');
 export const texto=p=>`${p.mod} · ${p.nome.replace(' direita gaveta',' de gaveta').replace(' esquerda gaveta',' de gaveta').replace(/ (direita|esquerda)$/,'')} · ${num(p.C)} × ${num(p.L)} × 1,8 cm${p.manual?' · furar na montagem':''}`;
 export function cria(T,simples){
  const g=new T.Group(),{pecas,ferr}=modelo(),geo=new T.BoxGeometry(),arestas=new T.EdgesGeometry(geo);
  const vidro=(color,opacity)=>new T.MeshLambertMaterial(simples?{color}:{color,transparent:true,opacity,depthWrite:false,side:T.DoubleSide});
- const mats={caixa:vidro(0xe9e2d2,.16),frente:vidro(0x9c8a78,.2),manual:vidro(0xd2493f,.34),alvo:vidro(0x0b6b5b,.62)};
+ const mats={caixa:vidro(0xe9e2d2,.16),frente:vidro(0xa3978a,.3),manual:vidro(0xd2493f,.34),alvo:vidro(0x0b6b5b,.62)};
  const linha=new T.LineBasicMaterial({color:0x7d7464,transparent:true,opacity:.75}),linhaM=new T.LineBasicMaterial({color:0xb5352c}),duro={};
  for(const [k,color] of Object.entries(CORES))duro[k]=new T.MeshLambertMaterial({color});
  const poe=(o,[x,y,z,a,b,c])=>{o.position.set(x+a/2,y+b/2,z+c/2);o.scale.set(a,b,c);g.add(o);return o};
@@ -85,7 +85,7 @@ export function cria(T,simples){
  }
  let vezes=0,chave='';
  return {grupo:g,
-  frentes(v){for(const o of g.children){const m=o.userData.i;if(o.frente||m!==undefined&&pecas[m].mat==='frente'){o.visible=v;if(o.linha)o.linha.visible=v}}},
+  frentes(v){for(const o of g.children){const m=o.userData.i;if(o.frente||m!==undefined&&/^(Porta|Frente|Fechamento|Vista|Régua)/.test(pecas[m].nome)){o.visible=v;if(o.linha)o.linha.visible=v}}},
   // Toque repetido no mesmo lugar passa para a peça de trás.
   toca(ray,k){
    const h=ray.intersectObjects(chapas.filter(o=>o.visible),false).map(x=>x.object).filter((o,i,l)=>l.indexOf(o)===i);

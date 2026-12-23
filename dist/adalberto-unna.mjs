@@ -170,21 +170,24 @@ function setup(menu){
  <p><b>Fundo · 285 cm</b><br>63,5 de canto fechado, 45 de gavetas, 80 de cooktop e 95 de canto em L. Sobra 1,5 cm.</p>
  <p><b>Pia</b><br>De 63,5 a 153,5 cm do canto. Água a 95 e esgoto a 102 caem dentro do módulo, que não tem fundo.</p>
  <p class="unote"><b>Bom saber</b><br>O canto perto da pia fica fechado, sem uso. A porta do canto ao lado da geladeira abre 90 graus. Gaveta e porta da pia não abrem juntas. Conferir a folga de ventilação no manual da geladeira.</p>`;
- const info12=`<b>Planejada em U · com temperos</b><p>Módulos do Corte Cloud · tudo em MDF 18 mm · corpo branco e frentes frapê · 55 cm de fundo, 70 de altura sobre pés de 15</p>
- <div class="uitem">1 × Pia · 2 portas, sem fundo<span>90 cm</span></div>
+ const info12=`<b>Planejada em U · com temperos</b><p>Módulos do Corte Cloud · tudo em MDF 18 mm · 55 cm de fundo, 70 de altura sobre pés de 15</p>
+ <div class="uitem"><span style="display:flex;align-items:center;gap:10px"><i style="width:54px;height:54px;border-radius:8px;background:#b7afa6;border:1px solid #9a938b"></i><b>Frapê Matt · Arauco</b></span><a href="https://arauco.com.br/produto/frape/" target="_blank" rel="noopener">Ver amostra</a></div>
+ <div class="uitem"><span style="display:flex;align-items:center;gap:10px"><i style="width:54px;height:54px;border-radius:8px;background:#f6f5f1;border:1px solid #cfccc4"></i><b>Branco texturizado</b></span></div>
+ <p>Frapê: frentes, réguas e as duas laterais à vista, ao lado da lavanderia e da geladeira. Branco: por dentro e nas laterais escondidas. A cor muda um pouco em cada tela, então confira numa amostra física.</p>
+ <div class="uitem">1 × Pia · 2 portas, com fundo<span>90 cm</span></div>
  <div class="uitem">1 × Porta-pano<span>15 cm</span></div>
  <div class="uitem">1 × 3 gavetas e cooktop com 2 portas<span>125 cm</span></div>
  <div class="uitem">1 × Canto reto · 1 porta<span>97,5 cm</span></div>
  <div class="uitem">1 × Temperos · 2 bandejas de puxar<span>20 cm</span></div>
  <div class="uitem">Réguas soltas<span>2 peças</span></div>
- <div class="uitem"><b>Total na central</b><b>R$ 3.048,07</b></div>
- <p>Serviço 24887974, Modullar, 23/12/2026. Materiais R$ 1.836,11 · corte, fita e furação R$ 1.211,96. Já inclui dobradiças, trilhos, puxadores, parafusos e cavilhas. O site avisa que alguns preços podem estar desatualizados.</p>
+ <div class="uitem"><b>Total na central</b><b>R$ 3.069,74</b></div>
+ <p>Serviço 24887974, Modullar, 23/12/2026. Materiais R$ 1.839,15 · corte, fita e furação R$ 1.230,59. Já inclui dobradiças, trilhos, puxadores, parafusos e cavilhas. O site avisa que alguns preços podem estar desatualizados.</p>
  <p>A opção 11 em 18 mm (serviço 24887753) ficou em R$ 2.509,01.</p>
  <p><b>Fora do total</b><br>Suporte cromado do porta-pano, deslizante de até 45 cm, uns R$ 40 a R$ 80 · granito, cerca de 2,5 m² · pés de 15 cm · embalagem e frete ou retirada · montagem · cuba e cooktop</p>
  <b>Parede do apoio · 166 cm</b>
  <div class="uitem">Canto fechado e régua<span>63 cm</span></div><div class="uitem">Temperos<span>20 cm</span></div><div class="uitem">Livre para a geladeira de 63<span>83 cm</span></div>
  <p><b>Fundo · 285 cm</b><br>62 de canto fechado, 45 de gavetas, 80 de cooktop e 97,5 de canto. Sobra 0,5 cm.</p>
- <p><b>Pia</b><br>De 62 a 152 cm do canto, depois o porta-pano até 167. Água a 95 e esgoto a 102 caem dentro do módulo da pia.</p>
+ <p><b>Pia</b><br>De 62 a 152 cm do canto, depois o porta-pano até 167. A água, a 1 m do chão, sai acima do granito. O esgoto passa por um furo de 10 cm no fundo: centro a 40 cm da lateral do lado do canto e a 33 da base.</p>
  <p class="unote"><b>Bom saber</b><br>A central não fura peças com menos de 20 cm. Nos módulos de 15 e 20, a base, as travessas, as cabeceiras das bandejas e a frente do temperos vêm cortadas e com fita, para furar na montagem. A porta do canto e o temperos não abrem juntos. O canto perto da pia fica fechado, sem uso.</p>`;
  dialog.innerHTML=`<div class="utop"><h2>Casa Adalberto · Cozinha em U</h2><button id="uClose">Fechar ×</button></div>
  <div class="ubar" id="uTabs"><button id="uOne">1 · Unna</button><button id="uTwo">2 · Acordes</button><button id="uThree">3 · Acordes 120</button><button id="uFour">4 · Celeste</button><button id="uFive">5 · Com geladeira</button><button id="uSix">6 · Em L</button><button id="uSeven">7 · Henn em L</button><button id="uEight">8 · Sob medida</button><button id="uNine">9 · Allure MM</button><button id="uTen">10 · Allure + geladeira</button><button id="uEleven">11 · Planejada em U</button><button id="uTwelve">12 · U com temperos</button></div><div class="ulayout"><div class="uleft"><div class="ubar"><button id="u3">3D</button><button id="u2">Planta</button><button id="uRoom">Cozinha</button><button id="uAux">Apoio</button><button id="uAll">Conjunto</button><button id="uAir">Aéreos</button><button id="uHeat">Cooktop</button><button id="uCota">Cotas</button><button id="uBack">Atrás da pia</button><button id="uRaio">Raio-x</button><button id="uFrente">Frentes</button><button id="uReset">Recentrar</button></div>
@@ -485,7 +488,7 @@ function setup(menu){
  el('Reset').hidden=!mode&&flat.k===1;el('Cota').hidden=el('FullCota').hidden=!mode;el('Back').hidden=!mode||opt<3||view===1;el('FullCota').setAttribute('aria-pressed',cota);el('Cotas').toggleAttribute('hidden',!mode||!cota);el('Heat').hidden=second&&view===1;
  el('Hint').textContent=mode?'Arraste para girar. Use dois dedos para dar zoom e mover. A pia fica à esquerda, na divisa com a lavanderia.':'Vista de cima · Os aéreos aparecem em tracejado verde quando ativados. Os arcos mostram o giro das portas do ambiente.';
  if(second)el('Hint').textContent=(mode?'Arraste para girar. Use dois dedos para dar zoom e mover. ':'Medidas em centímetros. '+(opt>2?'Na parede da pia: azul é a água (95 do canto) e marrom é o esgoto (102). ':''))+[opt===11?'Planejada em U com temperos de 20 cm e 83 cm livres para a geladeira. Em laranja, as réguas fixas. A porta do canto e o temperos não abrem juntos.':opt===10?'Planejada em U com geladeira de 63 cm. Em laranja, as réguas fixas. No canto em L, cada porta abre sozinha.':opt===9?'Geladeira • 63 cm reservados, 46 cm até o canto e 5 cm até o batente. Na planta, veja os giros estimados.':opt===8?'Allure • 181 cm entre os balcões. Vão de 19 cm no fundo e folgas de 5 cm nas viradas. Cuba e cooktop ilustrativos.':opt===7?'Sob medida em L, corpo branco e frentes grafite. A parede de 166 fica livre para a geladeira: 108 cm. Com a de 70 do desenho, a última porta do fundo abre só em parte. Puxadores ilustrativos.':opt===6?'Henn Connect em L. A parede de 166 fica livre para a geladeira: 111 cm. Em laranja, painel fixo de 31 cm no canto. O canto de 84 fica a cerca de 10 cm da parede lateral.':opt===5?'Bancada em L. A parede de 166 fica livre para a geladeira: 111 cm entre a bancada e o batente. No desenho, geladeira de 70 cm, com 36 cm até a bancada. Em laranja, painel fixo de 27 cm no canto.':opt===4?'Geladeira na ponta da parede de 166, ao lado da porta do apoio, com 5 cm atrás. O vão tem 68 cm. Fundo e lado da pia iguais à opção 4. Há 149 cm livres na frente da geladeira.':opt===3?'Medidas da trena: fundo 285, lado da lavanderia 170 e lado do apoio 166 até o batente. Balcões encostados na parede e frentes alinhadas em 52 cm. Em laranja, a régua de 8 cm. Há 175 cm livres entre os braços.':opt===2?'A pia fica na divisa com a lavanderia. O cooktop fica no centro do balcão de 120 cm. O canto direito vira para a porta do apoio, com um balcão de 40 cm. Há 176 cm livres entre os braços.':'A pia fica na divisa com a lavanderia. O vão de 12 cm fica após o cooktop. Há 176 cm livres entre os braços.',opt>=4&&opt!==8?'A geladeira foi para a cozinha. Aqui ficam o balcão de 80 cm e a torre quente.':'A geladeira fica perto da passagem. O balcão de 80 cm separa os eletros e serve de apoio.','A porta de 86 cm liga a cozinha ao apoio. Veja os giros das portas na planta.'][view];
- if(temRaio()&&raio)el('Hint').textContent='Toque numa peça para ver nome e medida. Toque de novo para a de trás. '+'Cinza: parafuso. Laranja: cavilha. Azul: dobradiça e trilho. Roxo: cantoneira. Vermelho: peça sem furo, para furar na montagem. Verde: suporte do porta-pano, comprado à parte.';
+ if(temRaio()&&raio)el('Hint').textContent='Toque numa peça para ver nome e medida. Toque de novo para a de trás. '+'Cinza: parafuso. Laranja: cavilha. Azul: dobradiça e trilho. Roxo: cantoneira. Vermelho: peça sem furo, para furar na montagem. Marrom: furo do esgoto no fundo da pia. Verde: suporte do porta-pano, comprado à parte.';
  el('Peca').textContent=peca;el('Peca').hidden=!peca||!raio||!temRaio();if(raio&&temRaio())el('Heat').hidden=true;
  if(mode)model.draw(air,heat,opt,view,cota?el('Cotas'):null,raio&&temRaio(),frente);
  };
@@ -531,6 +534,8 @@ function gestures(target,act){
  target.addEventListener('wheel',e=>{e.preventDefault();act.zoom(Math.exp(-Math.max(-120,Math.min(120,e.deltaY))*.0025),...at(e.clientX,e.clientY))},{passive:false});
 }
 
+// Frapê Matt da Arauco: #b7afa6 na amostra do fabricante. Cor e luz calibradas para a frente aparecer nesse tom no 3D.
+const FRAPE={cor:0x8c857f,luz:0x8c857f};
 function makeScene(T,canvas,refresh){
  const gl=canvas.getContext('webgl2',{antialias:true,alpha:true});
  const renderer=gl?new T.WebGLRenderer({canvas,context:gl,antialias:true,alpha:true}):cpuView(T,canvas);
@@ -705,8 +710,9 @@ function makeScene(T,canvas,refresh){
  g(0,0,85,285,58,2.5,stone);g(0,58,85,58,97,2.5,stone);g(226,58,85,59,38,2.5,stone);
  g(11,78,87.5,34,50,.25,0x657a83);g(0,94,99,5,2,2,steel);g(4,94,99,2,2,18,steel);g(4,94,116,18,2,2,steel);g(20,94,111,2,2,6,steel);}
  // Opção 12: a mesma linha em 18 mm, canto reto de 1 porta, temperos de 20 e porta-pano de 15.
+ materials.set(0xb7afa6,new T.MeshLambertMaterial({color:FRAPE.cor,emissive:FRAPE.luz}));
  const plan12=new T.Group(),flame12=burner.clone();scene.add(plan12,flame12);flame12.position.set(12,.5,3);
- {const fr=0xb3a89c,alu=0xc3c7cb,g=(...a)=>box(plan12,...a);
+ {const fr=0xb7afa6,alu=0xc3c7cb,g=(...a)=>box(plan12,...a);
  const pes=(x,z,w,d)=>{for(const u of [x+3,x+w-7])for(const v of [z+3,z+d-7])g(u,v,0,4,4,15,iron)};
  const fz=(x,y,w,h)=>{g(x+.15,55,y,w-.3,1.8,h,fr);g(x+.15,55,y+h,w-.3,1.8,3.4,alu)};
  const fx=(x,z,y,w,h)=>{g(x,z+.15,y,1.8,w-.3,h,fr);g(x,z+.15,y+h,1.8,w-.3,3.4,alu)};
@@ -715,9 +721,9 @@ function makeScene(T,canvas,refresh){
  fz(106.7,15.3,40.2,65.9);fz(146.9,15.3,40.1,65.9);
  g(187,0,15,97.5,55,70,white);pes(187,0,97.5,55);fz(187,15.3,36,65.9);
  g(223.3,55,15,61.2,1.8,70,fr);g(228.2,56.8,15,1.8,6,70,fr);
- g(230,63,15,55,20,70,white);pes(230,63,55,20);fx(228.2,63,15.3,20,65.9);
+ g(230,63,15,55,18.2,70,white);g(230,81.2,15,55,1.8,70,fr);pes(230,63,55,20);fx(228.2,63,15.3,20,65.9);
  g(0,62,15,55,90,70,white);pes(0,62,55,90);fx(55,62,15.3,45,65.9);fx(55,107,15.3,45,65.9);
- g(0,152,15,55,15,70,white);pes(0,152,55,15);fx(55,152,15.3,15,65.9);
+ g(0,152,15,55,13.2,70,white);g(0,165.2,15,55,1.8,70,fr);pes(0,152,55,15);fx(55,152,15.3,15,65.9);
  g(55,56.8,15,1.8,5.2,70,fr);g(56.8,55,15,5.2,1.8,70,fr);
  g(0,0,85,285,58,2.5,stone);g(0,58,85,58,111,2.5,stone);g(226,58,85,59,27,2.5,stone);
  g(11,76.5,87.5,34,50,.25,0x657a83);g(0,94,99,5,2,2,steel);g(4,94,99,2,2,18,steel);g(4,94,116,18,2,2,steel);g(20,94,111,2,2,6,steel);}
