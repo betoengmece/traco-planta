@@ -25,3 +25,7 @@ Lidas em serviços do próprio usuário: 24462521 (balcão 900 com rodapé) e 24
 ## O que é suposição (o desenho não mostra)
 Profundidades (cavilha 11 na face e 20 no topo, tambor 12,5, dobradiça 12,5, parafusos 10), gaveteiro com frentes por fora, posição da corrediça na lateral, porta única, fundo de 6 mm e puxador comum em balcão.
 Ainda não faz: módulo com divisória interna (ex.: gavetas + portas na mesma caixa) nem canto.
+
+## Tela Marcenaria no app
+
+`dist/marcenaria-modulo.mjs` repete as regras do `modulos.py`, e `dist/marcenaria.mjs` é a tela. Ao mudar uma regra, mude nos dois e rode `node ferramentas/marcenaria/teste_app.mjs`, que compara os dois e confere o encaixe dos furos em 3D. Abre direto com `?marcenaria=1`.
