@@ -28,7 +28,7 @@ RASGO_PROF = 7.5
 LARG_TRAV_ROD = 600.0   # travessa do rodapé só acima disso (visto: 500 sem, 900 com)
 M = 37.0            # margem padrão (linha dos 37)
 CAV_TOPO, CAV_FACE = 20.0, 11.0      # cavilha 8x30: 20 no topo, 11 na face
-PAR_D, PAR_TOPO = 3, 15.0               # parafuso 4,0x40: guia de 15 no topo, furo passante na face
+PAR_D, PAR_TOPO = 3, 15.0               # parafuso 4,0x35: guia de 15 no topo, furo passante na face
 TAMBOR = 24.0                        # centro do tambor do minifix até a borda
 r1 = lambda v: round(v + 1e-9, 1)
 r2 = lambda v: round(v + 1e-9, 2)
@@ -76,6 +76,12 @@ class Modulo:
     ferragens: Counter
     avisos: list = field(default_factory=list)
 
+    def __post_init__(s):
+        for p in s.pecas:      # puxador: metros de perfil ou número de alças
+            if p.funcao.startswith(('Porta ', 'Frente gaveta')):
+                if len(p.fita.split()) == 3: s.ferragens['puxador perfil 15-35, metros'] = r2(s.ferragens['puxador perfil 15-35, metros'] + p.L / 1000)
+                else: s.ferragens['puxador alça 128'] += 1
+
     def fita_m(s):
         t = Counter()
         for p in s.pecas:
@@ -120,7 +126,7 @@ def _caixa(W, H, D, rodape, fundo, fix):
     for x, t in ((22, 'parafuso'), (78, 'parafuso')) if PAR else ((22, 'cavilha'), (50, 'minifix'), (78, 'cavilha')):
         tt.topo(x, t)
         for l in (d, e): l.face(D - E / 2, l.alt(H - x), t)
-    if PAR: fer['parafuso 4,0x40'] += 14
+    if PAR: fer['parafuso 4,0x35'] += 14
     else: fer['minifix 15 + pino'] += 10; fer['cavilha 8x30'] += 12
     ps = [d, e, base, td, tt]
     if fundo:
@@ -144,7 +150,7 @@ def _caixa(W, H, D, rodape, fundo, fix):
                 else: tr.furo(rodape, xb - xf - E, 8, CAV_TOPO, 'cavilha', 'C2')
                 base.face(xb, I / 2, t, 'ext')
             ps.append(tr)
-        fer['parafuso 4,0x40' if PAR else 'cavilha 8x30'] += 14 if meio_rod else 8
+        fer['parafuso 4,0x35' if PAR else 'cavilha 8x30'] += 14 if meio_rod else 8
     return ps, d, e, base, fer, A
 
 
@@ -161,15 +167,15 @@ def _prateleira(W, D, A, h_centro, d, e, fer):
     return p
 
 
-def _porta(h, w, lado, chao, lat, topo_livre, fer, nome):
+def _porta(h, w, lado, chao, lat, topo_livre, fer, nome, desloca=True, dob='dobradiça 35 reta'):
     """Dobradiça 35 reta. Porta esquerda sobe 10 mm para as calços não se encontrarem."""
     p = Peca(nome, h, w, 'C1 C2' + (' L1' if lado == 'direita' else ' L2') if topo_livre else 'C1 C2 L1 L2', 'frente')
-    de_cima = (100, h - 100) if lado == 'direita' else (90, h - 110)
+    de_cima = (100, h - 100) if lado == 'direita' or not desloca else (90, h - 110)
     for t in de_cima:
         p.furo(w - 21.5, t if lado == 'direita' else h - t, 35, 12.5, 'dobradiça 35')
         centro = chao + h - t
         for k in (16, -16): lat.furo(M, lat.alt(centro + k), 3, 10, 'calço dobradiça')
-    fer['dobradiça 35 reta'] += 2
+    fer[dob] += 2
     fer['parafuso 4,0x16'] += 8
     return p
 
@@ -190,6 +196,65 @@ def balcao(W, H=700, D=550, rodape=0, portas=2, prateleiras=1, fundo=15.0, puxad
         av.append('Porta única: medida deduzida (mesma folga de 3 mm), não vista no original.')
     if fundo not in (0, 15.0): av.append('Fundo de %s mm: rasgo deduzido da regra "espessura + 0,7", já vista no fundo de gaveta.' % num(fundo))
     return Modulo(nome or f'Balcão {num(W)}' + (' com rodapé' if rodape else ''), ps, fer, av)
+
+
+REGUA = 37.0      # régua fixa visível de cada lado do canto, para uma porta não travar a outra
+
+
+def canto(W=900, P=800, H=700, D=350, prateleiras=1, puxador='perfil', portas='livres', nome=None):
+    """Balcão em L, como o "Balcão L 2 portas". W = parede do fundo, P = parede do lado, D = profundidade dos dois braços.
+    portas: 'original' (a esquerda só abre depois da direita) ou 'livres' (régua fixa no canto, cada uma abre sozinha)."""
+    PF = 15.0; A = D - E - PF - RASGO_FOLGA; Y = D - E; av = []; fer = Counter()   # A: até o rasgo; Y: até o fundo do braço y
+    larg = lambda v: v - D - E - (REGUA if portas == 'livres' else 0) - 2 * FOLGA
+    if min(larg(W), P - D - 2 * FOLGA if portas != 'livres' else larg(P)) < 150: raise ValueError('sobra pouco espaço para as portas')
+    S, K = 'parafuso', 'cavilha'
+    d, e = _lateral(H, D, 'direita', PF), _lateral(H, D, 'esquerda', 0)
+    base, by = Peca('Base', W - E, D, 'C1'), Peca('Base y', P - D - E, D, 'C1')
+    fy, em = Peca('Fundo reforçado y', H - E, r1(A)), Peca('Fundo reforçado emenda y', H - E, P - D - E)
+    base.rasgos.append((r1(A), PF + RASGO_FOLGA, RASGO_PROF))
+    td, tt, ty = Peca('Travessa dianteira', W - 2 * E, 90, 'C1'), Peca('Travessa traseira v', W - E, 100, 'C1 C2'), Peca('Travessa dianteira y', P - D - E, 90, 'C1')
+    fundo = Peca('Fundo', H - RASGO_PROF, W - RASGO_PROF)
+    juntas = lambda v: [(M, S), (M + 20, K)] + ([(v / 2 - 10, S), (v / 2 + 10, K)] if v >= 400 else []) + [(v - M - 20, K), (v - M, S)]
+    def ponta(p, x, t, face):        # furo no topo de uma ponta só
+        p.furo(x, 0 if face == 'L2' else p.C, PAR_D if t == S else 8, PAR_TOPO if t == S else CAV_TOPO, 'parafuso topo' if t == S else K, face)
+    for x, t in juntas(A):
+        ponta(base, x, t, 'L2'); d.face(x, d.alt(E / 2), t)
+        ponta(fy, x, t, 'L2'); base.face(x, base.C - E / 2, t)
+    for x, t in juntas(Y):
+        ponta(by, x, t, 'L1'); e.face(x, e.alt(E / 2), t)
+    for x in (M, Y - M):             # base y encosta na borda da frente da base
+        ponta(by, x, K, 'L2'); base.furo(0, W - D - E + x, 8, CAV_FACE, K, 'C1')
+    for y in (M, em.C / 2, em.C - M):
+        fy.furo(0, y, 8, CAV_TOPO, K, 'C1'); em.furo(em.L, y, 8, CAV_FACE, K, 'C2')
+        em.furo(0, y, 8, CAV_TOPO, K, 'C1'); e.face(D - E / 2, e.alt(E + y), K)
+    for x, t in ((22, S), (68, K)):
+        ponta(td, x, t, 'L2'); ponta(td, x, t, 'L1'); d.face(x, d.alt(H - E / 2), t); fy.face(x, fy.C - E / 2, t)
+        ponta(ty, x, t, 'L2'); e.face(x, e.alt(H - E / 2), t)
+        ponta(ty, x, K, 'L1'); td.furo(0, Y - x, 8, CAV_FACE, K, 'C1')
+    for x, t in ((22, K), (50, S), (78, K)): ponta(tt, x, t, 'L2'); d.face(D - E / 2, d.alt(H - x), t)
+    ps = [d, e, base, by, fy, em, fundo, td, tt, ty]
+    topo = VAO_PERFIL if puxador == 'perfil' else FOLGA; h = H - topo - FOLGA
+    wd = larg(W); we = larg(P) if portas == 'livres' else P - D - 2 * FOLGA
+    for lado, w, l in (('direita', wd, d), ('esquerda', we, e)):
+        ps.append(_porta(h, w, lado, FOLGA, l, puxador == 'perfil', fer, 'Porta ' + lado, desloca=False, dob='dobradiça 35 reta 165°'))
+    if prateleiras:
+        hc = H / 2 - 15; pr, py = Peca('Prateleira', W - 2 * E, r1(A - 70), 'C1'), Peca('Prateleira y', P - E - (D - 70), Y - 70, 'C1')
+        for x in (M, pr.L - M):
+            for y in (8, pr.C - 8): pr.furo(x, y, 3, 10, 'cantoneira')
+            d.furo(70 + x, d.alt(hc), 3, 10, 'cantoneira'); fy.furo(70 + x, hc - E, 3, 10, 'cantoneira')
+        for x in (M, py.L - M):
+            py.furo(x, 8, 3, 10, 'cantoneira'); e.furo(70 + x, e.alt(hc), 3, 10, 'cantoneira')
+            ponta(py, x, K, 'L1'); pr.furo(0, py.L - x, 8, CAV_FACE, K, 'C1')
+        ps += [pr, py]; fer['cantoneira 2 furos'] += 6; fer['parafuso 4,0x16'] += 12
+    if portas == 'livres':
+        ry, rx = Peca('Régua do canto y', H - 2 * FOLGA, E + REGUA, 'C2', 'frente'), Peca('Régua do canto', H - 2 * FOLGA, REGUA, 'C2', 'frente')
+        for y in (60, ry.C / 2, ry.C - 60): ry.face(E / 2, y, S, 'ext'); rx.furo(0, y, PAR_D, PAR_TOPO, 'parafuso topo', 'C1')
+        ps += [ry, rx]; fer['cantoneira 2 furos'] += 4; fer['parafuso 4,0x16'] += 8
+        av.append('Régua do canto: desenho nosso, não existe no original. Prenda por dentro com 2 cantoneiras em cima e 2 embaixo.')
+    fer['cavilha 8x30'] += sum(1 for p in ps for f in p.furos if f['tipo'] == K and f['prof'] == CAV_TOPO)
+    fer['parafuso 4,0x35'] += sum(1 for p in ps for f in p.furos if f['tipo'] == 'parafuso topo')
+    if D != 350: av.append('Profundidade diferente de 350: furos deduzidos do original de 350.')
+    return Modulo(nome or f'Canto {num(W)} x {num(P)}', ps, fer, av)
 
 
 def furos_corredica(n):
@@ -221,7 +286,7 @@ def gaveta(I, prof, alt=100, n=1, recuo_lado=13.5, fundo=15.0, fix='parafuso', c
             for x, y in ((30, 60), (rc - 30, B / 2), (30, B - 60)): c.furo(x, y, 3, E, 'parafuso da frente')
         out.append(c)
     out.append(Peca(f'Fundo gaveta {n}', B + 15, r1(prof - 15), '', 'caixa' if fundo == E else 'fundo', fundo))
-    return out, Counter({'parafuso 4,0x40' if fix == 'parafuso' else 'minifix 15 + pino': 8, 'parafuso 4,0x25': 3})
+    return out, Counter({'parafuso 4,0x35' if fix == 'parafuso' else 'minifix 15 + pino': 8, 'parafuso 4,0x25': 3})
 
 
 def gaveteiro(W, H=700, D=550, rodape=0, gavetas=3, fundo=15.0, puxador='perfil', fix='parafuso', fundo_gaveta=15.0, corredica=None, nome=None):
@@ -344,14 +409,15 @@ def grava_svg(ms, arq, col=4):
 
 if __name__ == '__main__':
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument('tipo', choices=['balcao', 'gaveteiro'])
+    a.add_argument('tipo', choices=['balcao', 'gaveteiro', 'canto'])
     for k, v in dict(largura=900, altura=700, profundidade=550, rodape=0, fundo=15).items(): a.add_argument('--' + k, type=float, default=float(v))
     a.add_argument('--portas', type=int, default=2); a.add_argument('--prateleiras', type=int, default=1)
     a.add_argument('--gavetas', type=int, default=3); a.add_argument('--puxador', choices=['perfil', 'comum'], default='perfil')
-    a.add_argument('--fixacao', choices=['parafuso', 'cavilha'], default='parafuso'); a.add_argument('--fundo-gaveta', type=float, default=15.0)
+    a.add_argument('--fixacao', choices=['parafuso', 'cavilha'], default='parafuso'); a.add_argument('--parede2', type=float, default=800.0); a.add_argument('--portas-canto', choices=['livres', 'original'], default='livres'); a.add_argument('--fundo-gaveta', type=float, default=15.0)
     a.add_argument('--json'); a.add_argument('--csv'); a.add_argument('--svg'); a.add_argument('--colar', action='store_true')
     o = a.parse_args(); c = (o.largura, o.altura, o.profundidade, o.rodape)
-    m = balcao(*c, portas=o.portas, prateleiras=o.prateleiras, fundo=o.fundo, puxador=o.puxador, fix=o.fixacao) if o.tipo == 'balcao' else gaveteiro(*c, gavetas=o.gavetas, fundo=o.fundo, puxador=o.puxador, fix=o.fixacao, fundo_gaveta=o.fundo_gaveta)
+    if o.tipo == 'canto': m = canto(o.largura, o.parede2, o.altura, o.profundidade if '--profundidade' in ' '.join(sys.argv) else 350.0, o.prateleiras, o.puxador, o.portas_canto)
+    else: m = balcao(*c, portas=o.portas, prateleiras=o.prateleiras, fundo=o.fundo, puxador=o.puxador, fix=o.fixacao) if o.tipo == 'balcao' else gaveteiro(*c, gavetas=o.gavetas, fundo=o.fundo, puxador=o.puxador, fix=o.fixacao, fundo_gaveta=o.fundo_gaveta)
     print(colar([m]) if o.colar else tabela(m))
     if o.json: grava_json([m], o.json)
     if o.csv: grava_csv([m], o.csv)

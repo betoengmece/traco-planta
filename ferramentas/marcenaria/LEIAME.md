@@ -33,3 +33,16 @@ Ainda não faz: módulo com divisória interna (ex.: gavetas + portas na mesma c
 ## Tela Marcenaria no app
 
 `dist/marcenaria-modulo.mjs` repete as regras do `modulos.py`, e `dist/marcenaria.mjs` é a tela. Ao mudar uma regra, mude nos dois e rode `node ferramentas/marcenaria/teste_app.mjs`, que compara os dois e confere o encaixe dos furos em 3D. Abre direto com `?marcenaria=1`.
+
+## Módulo de canto (`canto`, original "Balcão L 2 portas" 900 × 700 × 800)
+
+- Lido no serviço 24462521: 14 peças, 12,18 m de fita, 92 marcas de furo, 6 cantoneiras e 4 dobradiças 165°. Tudo confere com o gerado.
+- Montagem do original: parafuso 4,0×35 e cavilha juntos. A emenda, a base y e a travessa y só levam cavilha, então vão com cola.
+- No original a ponta da porta esquerda fica atrás da direita e não abre sozinha.
+- `--portas-canto livres` (padrão): régua fixa em L no canto, 37 mm à vista de cada lado. É desenho nosso, não vem do Corte Cloud.
+- Deduzido: profundidade diferente de 350, régua e a fixação dela.
+- `teste_app.mjs` gira cada porta de 1 a 105° com o puxador e confere que ela não encosta na outra fechada nem na régua.
+
+## Ferragens com o nome do orçamento
+
+Parafusos chatos 4,0×16, 4,0×25 e 4,0×35 e cavilha 8×30 em pacote de 100. Puxador perfil 15-35 em barra de 3 m. Puxador alça 128 mm: o Corte Cloud não fura para ele. O formato dos puxadores no 3D é ilustrativo.
