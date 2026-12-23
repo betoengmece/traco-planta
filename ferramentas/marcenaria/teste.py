@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compara o que modulos.py gera com o que foi lido nos balcões originais do Corte Cloud."""
 import json, os
-from modulos import balcao, gaveta
+from modulos import balcao, gaveta, gaveteiro
 MED = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'medidas_originais.json')))
 TOL = 1.0       # mm, posição (a leitura do desenho tem erro de uns 0,8 mm)
 TOL_PROF = 2.2  # mm, só ao longo dos furos de topo: a mancha encosta na borda da peça e o centro sai menos exato
@@ -16,16 +16,23 @@ LISTA_1000 = [('Lateral direita', 700, 550, 'C1 L1 L2'), ('Lateral esquerda', 70
   ('Prateleira conjunto prateleiras', 970, 449.3, 'C1'), ('Porta direita', 659, 495.5, 'C1 C2 L1'), ('Porta esquerda', 659, 495.5, 'C1 C2 L2')]
 LISTA_GAV = [('Lateral direita gaveta 1', 434.3, 100, 'C1'), ('Lateral esquerda gaveta 1', 434.3, 100, 'C1'), ('Contra frente gaveta 1', 863, 100, 'C1'),
   ('Contra fundo gaveta 1', 863, 100, 'C1'), ('Fundo gaveta 1', 878, 419.3, '')]
-m9, m10 = balcao(900, rodape=80), balcao(1000)
-g, _ = gaveta(970, 434.3, 100, 1, recuo_lado=38.5)     # a original é gaveta interna, com espaçador
+LISTA_500 = [('Lateral direita', 700, 550, 'C1 L1 L2'), ('Lateral esquerda', 700, 550, 'C1 L1 L2'), ('Base', 470, 550, 'C1'),
+  ('Travessa dianteira', 470, 90, 'C1'), ('Travessa traseira v', 470, 100, 'C1 C2'), ('Fundo', 612.5, 485, ''), ('Rodapé', 470, 80, 'C1'), ('Rodapé', 470, 80, 'C1')]
+for i in '123':
+    LISTA_500 += [('Lateral direita gaveta ' + i, 504.3, 166.67, 'C1'), ('Lateral esquerda gaveta ' + i, 504.3, 166.67, 'C1'), ('Contra frente gaveta ' + i, 413, 161.67, 'C1'),
+      ('Contra fundo gaveta ' + i, 413, 161.67, 'C1'), ('Fundo gaveta ' + i, 428, 489.3, ''), ('Frente gaveta ' + i, 202.67, 494, 'C1 C2 L1 L2')]
+m9, m10 = balcao(900, rodape=80, fix='cavilha'), balcao(1000, fix='cavilha')
+m5 = gaveteiro(500, rodape=80, gavetas=3, puxador='comum')     # parafuso, 3 gavetas iguais
+g, _ = gaveta(970, 434.3, 100, 1, recuo_lado=38.5, fundo=6.0, fix='cavilha', rebaixo=0)     # a original é gaveta interna, com espaçador
 ok = True
-for nome, ps, ref in (('900 com rodapé', m9.pecas, LISTA_900), ('1000 sem rodapé', m10.pecas, LISTA_1000), ('gaveta', g, LISTA_GAV)):
+for nome, ps, ref in (('900 com rodapé', m9.pecas, LISTA_900), ('1000 sem rodapé', m10.pecas, LISTA_1000), ('gaveta', g, LISTA_GAV), ('500 com 3 gavetas', m5.pecas, LISTA_500)):
     a = sorted((p.funcao, p.C, p.L, p.fita) for p in ps); b = sorted(ref)
     igual = [x[0] for x in a] == [x[0] for x in b] and all(abs(x[1]-y[1]) < .06 and abs(x[2]-y[2]) < .06 and x[3] == y[3] for x, y in zip(a, b))
     ok &= igual; print(f'lista {nome}: {len(a)} peças', 'IGUAL' if igual else 'DIFERENTE')
 f = sum(m9.fita_m().values()); a = sum(m9.area_m2().values())
 print(f'fita {f:.2f} m (original 13,36)  área {a:.2f} m² (original 3,04)'); ok &= abs(f-13.36) < .01 and abs(a-3.04) < .01
 
+f5 = sum(m5.fita_m().values()); print(f'fita do gaveteiro {f5:.2f} m (original 16,1)'); ok &= abs(f5-16.1) < .06
 # 2) furos
 P = lambda m, n, i=0: [p for p in m if p.funcao == n][i]
 PARES = {'lateral_direita': P(m9.pecas, 'Lateral direita'), 'lateral_esquerda': P(m9.pecas, 'Lateral esquerda'), 'base': P(m9.pecas, 'Base'),
@@ -34,7 +41,11 @@ PARES = {'lateral_direita': P(m9.pecas, 'Lateral direita'), 'lateral_esquerda': 
   'porta_dir': P(m9.pecas, 'Porta direita'), 'porta_esq': P(m9.pecas, 'Porta esquerda'),
   '4_lat_dir': P(m10.pecas, 'Lateral direita'), '4_lat_esq': P(m10.pecas, 'Lateral esquerda'), '4_base': P(m10.pecas, 'Base'),
   '4_prat': P(m10.pecas, 'Prateleira conjunto prateleiras'), '4_dir_porta': P(m10.pecas, 'Porta direita'), '4_esq_porta': P(m10.pecas, 'Porta esquerda'),
-  'gav_lat_dir': g[0], 'gav_lat_esq': g[1], 'gav_cfrente': g[2], 'gav_cfundo': g[3]}
+  'gav_lat_dir': g[0], 'gav_lat_esq': g[1], 'gav_cfrente': g[2], 'gav_cfundo': g[3],
+  '5_lateral_direita': P(m5.pecas, 'Lateral direita'), '5_lateral_esquerda': P(m5.pecas, 'Lateral esquerda'), '5_base': P(m5.pecas, 'Base'),
+  '5_trav_diant': P(m5.pecas, 'Travessa dianteira'), '5_trav_tras': P(m5.pecas, 'Travessa traseira v'), '5_rodape': P(m5.pecas, 'Rodapé'),
+  '5_lat_dir_gaveta': P(m5.pecas, 'Lateral direita gaveta 1'), '5_lat_esq_gaveta': P(m5.pecas, 'Lateral esquerda gaveta 2'),
+  '5_contra_frente': P(m5.pecas, 'Contra frente gaveta 1'), '5_contra_fundo': P(m5.pecas, 'Contra fundo gaveta 3'), '5_frente': P(m5.pecas, 'Frente gaveta 1')}
 tot = 0; pior = 0
 for k, p in PARES.items():
     # no desenho, haste + tambor do minifix aparecem como uma mancha só; o rasgo também é uma mancha
@@ -43,7 +54,7 @@ for k, p in PARES.items():
         if q['tipo'] == 'minifix haste': continue
         x, y = q['x'], q['y']
         if q['tipo'] == 'minifix tambor': y = 15.9 if y < p.C/2 else p.C - 15.9
-        elif q['face'] in ('L1', 'L2'): y = 10 if q['face'] == 'L2' else p.C - 10
+        elif q['face'] in ('L1', 'L2'): y = q['prof'] / 2 if q['face'] == 'L2' else p.C - q['prof'] / 2
         elif q['face'] == 'C2': x = p.L - 10
         topo = 'x' if q['face'] == 'C2' else 'y' if q['face'] in ('L1', 'L2') or q['tipo'] == 'minifix tambor' else ''
         ger.append((x, y, topo))
@@ -59,7 +70,7 @@ for k, p in PARES.items():
     print(f'{k:17s} original {len(med):2d}  gerado {len(ger):2d}  maior diferença {max(difs):.1f} mm' + (f' (ao longo do topo {max(profs):.1f})' if profs else ''), '' if bom else '  <<<')
 # 3) o JSON, lido de volta pelas regras da documentação, tem de dar os mesmos furos
 from modulos import usinagem
-for p in m9.pecas + m10.pecas + g:
+for p in m9.pecas + m10.pecas + g + m5.pecas:
     u = usinagem(p)
     if u is None: ok &= not p.furos; continue
     pos = lambda q: (q['y'] if q['corner'] in (0, 1) else p.L - q['y'], q['x'] if q['corner'] in (0, 3) else p.C - q['x'])

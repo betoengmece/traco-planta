@@ -25,11 +25,14 @@ FOLGA = 3.0         # folga entre frentes e nas bordas
 VAO_PERFIL = 38.0   # vão em cima da porta quando o puxador é perfil
 RASGO_FOLGA = 0.7   # rasgo do fundo = espessura + 0,7
 RASGO_PROF = 7.5
+LARG_TRAV_ROD = 600.0   # travessa do rodapé só acima disso (visto: 500 sem, 900 com)
 M = 37.0            # margem padrão (linha dos 37)
 CAV_TOPO, CAV_FACE = 20.0, 11.0      # cavilha 8x30: 20 no topo, 11 na face
+PAR_D, PAR_TOPO = 3, 15.0               # parafuso 4,0x40: guia de 15 no topo, furo passante na face
 TAMBOR = 24.0                        # centro do tambor do minifix até a borda
 r1 = lambda v: round(v + 1e-9, 1)
-num = lambda v: ('%.1f' % v).rstrip('0').rstrip('.')
+r2 = lambda v: round(v + 1e-9, 2)
+num = lambda v: ('%.2f' % v).rstrip('0').rstrip('.')
 
 
 @dataclass
@@ -52,14 +55,17 @@ class Peca:
     def topo(s, pos, tipo):
         """Mesma furação nas duas pontas (L2 e L1), na posição x = pos."""
         for face, y in (('L2', 0), ('L1', s.C)):
-            if tipo == 'cavilha':
+            if tipo == 'parafuso':
+                s.furo(pos, y, PAR_D, PAR_TOPO, 'parafuso topo', face)
+            elif tipo == 'cavilha':
                 s.furo(pos, y, 8, CAV_TOPO, 'cavilha', face)
             else:
                 s.furo(pos, y, 8, TAMBOR, 'minifix haste', face)
                 s.furo(pos, TAMBOR if y == 0 else s.C - TAMBOR, 15, 12.5, 'minifix tambor')
 
     def face(s, x, y, tipo, face='int'):
-        if tipo == 'cavilha': s.furo(x, y, 8, CAV_FACE, 'cavilha', face)
+        if tipo == 'parafuso': s.furo(x, y, PAR_D, s.esp, 'parafuso passante', face)
+        elif tipo == 'cavilha': s.furo(x, y, 8, CAV_FACE, 'cavilha', face)
         else: s.furo(x, y, 5, 11, 'minifix pino', face)
 
 
@@ -90,51 +96,55 @@ def _lateral(H, D, lado, fundo):
     return p
 
 
-def _caixa(W, H, D, rodape, fundo):
+def _caixa(W, H, D, rodape, fundo, fix):
     """Laterais, base, travessas, fundo e rodapé. Devolve (peças, d, e, ferragens, A, h0)."""
     I = W - 2 * E
     A = D - E - fundo - RASGO_FOLGA if fundo else D      # onde começa o rasgo do fundo
     d, e = _lateral(H, D, 'direita', fundo), _lateral(H, D, 'esquerda', fundo)
-    fer = Counter()
-    # base: 3 pares minifix + cavilha
+    fer, PAR = Counter(), fix == 'parafuso'
+    # base: 3 pares minifix + cavilha, ou 3 parafusos
     base = Peca('Base', I, D, 'C1')
     if fundo: base.rasgos.append((r1(A), fundo + RASGO_FOLGA, RASGO_PROF))
     meio = (M + A - M) / 2
-    for x, t in ((M, 'minifix'), (M + 20, 'cavilha'), (meio - 10, 'minifix'), (meio + 10, 'cavilha'),
+    for x, t in ((M, 'parafuso'), (meio, 'parafuso'), (A - M, 'parafuso')) if PAR else (
+                 (M, 'minifix'), (M + 20, 'cavilha'), (meio - 10, 'minifix'), (meio + 10, 'cavilha'),
                  (A - M - 20, 'cavilha'), (A - M, 'minifix')):
         base.topo(x, t)
         for l in (d, e): l.face(x, l.alt(rodape + E / 2), t)
     # travessa da frente (deitada) e de trás (em pé)
     td = Peca('Travessa dianteira', I, 90, 'C1')
-    for x, t in ((22, 'minifix'), (68, 'cavilha')):
+    for x, t in ((22, 'parafuso'), (68, 'parafuso')) if PAR else ((22, 'minifix'), (68, 'cavilha')):
         td.topo(x, t)
         for l in (d, e): l.face(x, l.alt(H - E / 2), t)
     tt = Peca('Travessa traseira v', I, 100, 'C1 C2')
-    for x, t in ((22, 'cavilha'), (50, 'minifix'), (78, 'cavilha')):
+    for x, t in ((22, 'parafuso'), (78, 'parafuso')) if PAR else ((22, 'cavilha'), (50, 'minifix'), (78, 'cavilha')):
         tt.topo(x, t)
         for l in (d, e): l.face(D - E / 2, l.alt(H - x), t)
-    fer['minifix 15 + pino'] += 10
-    fer['cavilha 8x30'] += 12
+    if PAR: fer['parafuso 4,0x40'] += 14
+    else: fer['minifix 15 + pino'] += 10; fer['cavilha 8x30'] += 12
     ps = [d, e, base, td, tt]
     if fundo:
         ps.append(Peca('Fundo', H - rodape - RASGO_PROF, I + 2 * RASGO_PROF, '', 'fundo' if fundo != E else 'caixa', fundo))
     if rodape:
         xf, xt = 20.0, D - 55.0          # faces da frente dos dois rodapés
-        T = xt - xf - E
+        T, t = xt - xf - E, 'parafuso' if PAR else 'cavilha'
+        meio_rod = W > LARG_TRAV_ROD     # o balcão de 500 veio sem a travessa do meio; o de 900 veio com ela
         for x0 in (xf, xt):
             rp = Peca('Rodapé', I, rodape, 'C1')
             for x in (22, rodape - 22):
-                rp.topo(x, 'cavilha')
-                rp.face(x, I / 2, 'cavilha', 'int' if x0 == xf else 'ext')
-                for l in (d, e): l.face(x0 + E / 2, l.alt(x), 'cavilha')
+                rp.topo(x, t)
+                if meio_rod: rp.face(x, I / 2, t, 'int' if x0 == xf else 'ext')
+                for l in (d, e): l.face(x0 + E / 2, l.alt(x), t)
             ps.append(rp)
-        tr = Peca('Travessa rodapé', T, rodape, 'C1')
-        for x in (22, rodape - 22): tr.topo(x, 'cavilha')
-        for xb in (93.0, A - 92.0):      # cavilhas que entram por baixo da base
-            tr.furo(rodape, xb - xf - E, 8, CAV_TOPO, 'cavilha', 'C2')
-            base.face(xb, I / 2, 'cavilha', 'ext')
-        ps.append(tr)
-        fer['cavilha 8x30'] += 14
+        if meio_rod:
+            tr = Peca('Travessa rodapé', T, rodape, 'C1')
+            for x in (22, rodape - 22): tr.topo(x, t)
+            for xb in (93.0, A - 92.0):      # entram por baixo da base
+                if PAR: tr.furo(rodape, xb - xf - E, PAR_D, PAR_TOPO, 'parafuso topo', 'C2')
+                else: tr.furo(rodape, xb - xf - E, 8, CAV_TOPO, 'cavilha', 'C2')
+                base.face(xb, I / 2, t, 'ext')
+            ps.append(tr)
+        fer['parafuso 4,0x40' if PAR else 'cavilha 8x30'] += 14 if meio_rod else 8
     return ps, d, e, base, fer, A
 
 
@@ -164,8 +174,8 @@ def _porta(h, w, lado, chao, lat, topo_livre, fer, nome):
     return p
 
 
-def balcao(W, H=700, D=550, rodape=0, portas=2, prateleiras=1, fundo=15.0, puxador='perfil', nome=None):
-    ps, d, e, base, fer, A = _caixa(W, H, D, rodape, fundo)
+def balcao(W, H=700, D=550, rodape=0, portas=2, prateleiras=1, fundo=15.0, puxador='perfil', fix='parafuso', nome=None):
+    ps, d, e, base, fer, A = _caixa(W, H, D, rodape, fundo, fix)
     av = []
     if prateleiras > 1: raise ValueError('só há modelo medido com 0 ou 1 prateleira')
     if prateleiras: ps.append(_prateleira(W, D, A, (rodape + H) / 2, d, e, fer))
@@ -182,52 +192,64 @@ def balcao(W, H=700, D=550, rodape=0, portas=2, prateleiras=1, fundo=15.0, puxad
     return Modulo(nome or f'Balcão {num(W)}' + (' com rodapé' if rodape else ''), ps, fer, av)
 
 
-def gaveta(I, prof, alt=100, n=1, recuo_lado=13.0, fundo=6.0):
-    """Caixa de gaveta. I = vão interno; recuo_lado = espaço da corrediça de cada lado."""
-    B = r1(I - 2 * recuo_lado - 2 * E)
-    rx = alt - 10 - fundo - RASGO_FOLGA
-    out = []
+def furos_corredica(n):
+    """Furos da corrediça telescópica de n mm, a partir do primeiro. 400 e 500 lidos no original; as outras, deduzidas."""
+    if n >= 500: return (0, 64, 128, 320, 448)
+    if n >= 400: return (0, 64, 128, 320)
+    return (0, 64, 128, 64 * ((n - 44) // 64))
+
+
+def gaveta(I, prof, alt=100, n=1, recuo_lado=13.5, fundo=15.0, fix='parafuso', corredica=400, rebaixo=5.0):
+    """Caixa de gaveta. I = vão interno; recuo_lado = espaço da corrediça de cada lado;
+    rebaixo = quanto a contra frente e o contra fundo ficam abaixo do topo das laterais."""
+    B, altc = r1(I - 2 * recuo_lado - 2 * E), r2(alt - rebaixo)
+    rx, rc = alt - 10 - fundo - RASGO_FOLGA, altc - 10 - fundo - RASGO_FOLGA
+    t, xs, out = 'parafuso' if fix == 'parafuso' else 'minifix', (22, rc - 22), []
     for lado in ('direita', 'esquerda'):
         l = Peca(f'Lateral {lado} gaveta {n}', prof, alt, 'C1')
         l.rasgos.append((r1(rx), fundo + RASGO_FOLGA, RASGO_PROF))
         for y in (E / 2, prof - E / 2):
-            for x in (22, 61): l.face(x, y, 'minifix')
-        for f in (34, 98, 162, 354):       # corrediça de 400; f = distância da frente da gaveta
-            if f < prof - 20: l.furo(alt / 2, prof - f if lado == 'direita' else f, 3, 10, 'corrediça', 'ext')
+            for x in xs: l.face(x + rebaixo, y, t)
+        for f in furos_corredica(corredica):       # 34 mm da frente da gaveta até o primeiro
+            l.furo(alt / 2, prof - 34 - f if lado == 'direita' else 34 + f, 3, 10, 'corrediça', 'ext')
         out.append(l)
     for fn in ('Contra frente', 'Contra fundo'):
-        c = Peca(f'{fn} gaveta {n}', B, alt, 'C1')
-        c.rasgos.append((r1(rx), fundo + RASGO_FOLGA, RASGO_PROF))
-        for x in (22, 61): c.topo(x, 'minifix')
+        c = Peca(f'{fn} gaveta {n}', B, altc, 'C1')
+        c.rasgos.append((r1(rc), fundo + RASGO_FOLGA, RASGO_PROF))
+        for x in xs: c.topo(x, t)
         if fn == 'Contra frente':
-            for x, y in ((30, 60), (53, B / 2), (30, B - 60)): c.furo(x, y, 3, 15, 'parafuso da frente')
+            for x, y in ((30, 60), (rc - 30, B / 2), (30, B - 60)): c.furo(x, y, 3, E, 'parafuso da frente')
         out.append(c)
-    out.append(Peca(f'Fundo gaveta {n}', B + 15, prof - 15, '', 'fundo', fundo))
-    return out, Counter({'minifix 15 + pino': 8, 'parafuso 4,0x25': 3})
+    out.append(Peca(f'Fundo gaveta {n}', B + 15, r1(prof - 15), '', 'caixa' if fundo == E else 'fundo', fundo))
+    return out, Counter({'parafuso 4,0x40' if fix == 'parafuso' else 'minifix 15 + pino': 8, 'parafuso 4,0x25': 3})
 
 
-def gaveteiro(W, H=700, D=550, rodape=0, gavetas=3, fundo=15.0, puxador='perfil', corredica=400, alturas=None, nome=None):
-    """Gaveteiro com frentes por fora. A caixa da gaveta segue a medida real;
-    altura das frentes e posição das corrediças na lateral são deduzidas."""
-    ps, d, e, base, fer, A = _caixa(W, H, D, rodape, fundo)
+def gaveteiro(W, H=700, D=550, rodape=0, gavetas=3, fundo=15.0, puxador='perfil', fix='parafuso', fundo_gaveta=15.0, corredica=None, nome=None):
+    """Gaveteiro com frentes iguais por fora, como o "Balcão com rodapé Gavetas iguais"."""
+    ps, d, e, base, fer, A = _caixa(W, H, D, rodape, fundo, fix)
     topo = VAO_PERFIL if puxador == 'perfil' else FOLGA
-    livre = H - rodape - topo * gavetas - FOLGA * (1 if puxador == 'perfil' else gavetas and 1)
-    if puxador != 'perfil': livre = H - rodape - FOLGA * (gavetas + 1)
-    hs = alturas or [r1(livre / gavetas)] * gavetas
-    if abs(sum(hs) - livre) > .5 * gavetas: raise ValueError(f'as frentes têm de somar {num(livre)} mm')
-    y = topo
-    for i, h in enumerate(hs, 1):
-        alt = min(150, int((h - 40) // 10 * 10))
-        cx, f = gaveta(W - 2 * E, corredica, alt, i)
+    h = r2((H - rodape - topo * gavetas - FOLGA) / gavetas)
+    prof = r1((A if fundo else D - E) - 15)          # a gaveta para 15 mm antes do fundo
+    corredica = corredica or min(500, int(prof // 50 * 50))
+    alt, av, y = r2(h - 36), [], topo                # a caixa fica centrada na frente, 18 em cima e 18 embaixo
+    if alt < 85: raise ValueError('gavetas demais para essa altura')
+    for i in range(1, gavetas + 1):
+        cx, f = gaveta(W - 2 * E, prof, alt, i, fundo=fundo_gaveta, fix=fix, corredica=corredica)
         ps += cx; fer += f
-        fr = Peca(f'Frente gaveta {i}', h, W - 2 * FOLGA, 'C1 C2 L1' if puxador == 'perfil' else 'C1 C2 L1 L2', 'frente')
-        fr.obs = 'linha da corrediça na lateral: %s mm do topo do módulo' % num(y + h / 2)
+        cf, L = cx[2], W - 2 * FOLGA
+        # no desenho da frente, L2 é a borda de baixo
+        fr = Peca(f'Frente gaveta {i}', h, L, 'C1 C2 L2' if puxador == 'perfil' else 'C1 C2 L1 L2', 'frente')
+        for q in cf.furos:
+            if q['tipo'] == 'parafuso da frente': fr.furo(L / 2 - cf.C / 2 + q['y'], h - 23 - q['x'], 3, 10, 'guia da frente')
+        for l in (d, e):
+            for k in furos_corredica(corredica): l.furo(M + k, l.alt(H - y - h / 2), 3, 10, 'corrediça')
         ps.append(fr)
         fer[f'par corrediça telescópica {corredica}'] += 1
+        fer['parafuso 4,0x16'] += 4 * len(furos_corredica(corredica))
         y += h + topo
-    return Modulo(nome or f'Gaveteiro {num(W)}, {gavetas} gavetas', ps, fer,
-                  ['Frentes de gaveta por fora e furos da corrediça na lateral: deduzidos. O original só tinha gaveta interna; '
-                   'marque a corrediça pela linha indicada e pelo manual dela.'])
+    if corredica not in (400, 500): av.append(f'Furos da corrediça de {corredica}: deduzidos. Confira no manual dela antes de furar.')
+    if puxador == 'perfil': av.append('Vão para puxador perfil entre as gavetas: deduzido da porta.')
+    return Modulo(nome or f'Gaveteiro {num(W)}, {gavetas} gavetas', ps, fer, av)
 
 
 # saídas ---------------------------------------------------------------
@@ -264,7 +286,7 @@ def usinagem(p):
             c = {('C1', 1): 0, ('C1', 0): 1, ('C2', 0): 2, ('C2', 1): 3}[f['face'], int(cima)]
             hz.append(dict(corner=c, direction='YP', x=f['y'] if cima else r1(p.C - f['y']), y=0, z=p.esp / 2, depth=f['prof'], diameter=f['d'], face='i'))
         else:
-            vt.append(dict(corner=0 if cima else 1, bolthole=False, x=f['y'] if cima else r1(p.C - f['y']), y=f['x'], depth=f['prof'], diameter=f['d'], face='i' if f['face'] == 'int' else 'e'))
+            vt.append(dict(corner=0 if cima else 1, bolthole=f['tipo'] in ('parafuso passante', 'parafuso da frente'), x=f['y'] if cima else r1(p.C - f['y']), y=f['x'], depth=f['prof'], diameter=f['d'], face='i' if f['face'] == 'int' else 'e'))
     rg = None
     if p.rasgos:
         x0, lg, pr = p.rasgos[0]
@@ -326,9 +348,10 @@ if __name__ == '__main__':
     for k, v in dict(largura=900, altura=700, profundidade=550, rodape=0, fundo=15).items(): a.add_argument('--' + k, type=float, default=float(v))
     a.add_argument('--portas', type=int, default=2); a.add_argument('--prateleiras', type=int, default=1)
     a.add_argument('--gavetas', type=int, default=3); a.add_argument('--puxador', choices=['perfil', 'comum'], default='perfil')
+    a.add_argument('--fixacao', choices=['parafuso', 'cavilha'], default='parafuso'); a.add_argument('--fundo-gaveta', type=float, default=15.0)
     a.add_argument('--json'); a.add_argument('--csv'); a.add_argument('--svg'); a.add_argument('--colar', action='store_true')
     o = a.parse_args(); c = (o.largura, o.altura, o.profundidade, o.rodape)
-    m = balcao(*c, portas=o.portas, prateleiras=o.prateleiras, fundo=o.fundo, puxador=o.puxador) if o.tipo == 'balcao' else gaveteiro(*c, gavetas=o.gavetas, fundo=o.fundo, puxador=o.puxador)
+    m = balcao(*c, portas=o.portas, prateleiras=o.prateleiras, fundo=o.fundo, puxador=o.puxador, fix=o.fixacao) if o.tipo == 'balcao' else gaveteiro(*c, gavetas=o.gavetas, fundo=o.fundo, puxador=o.puxador, fix=o.fixacao, fundo_gaveta=o.fundo_gaveta)
     print(colar([m]) if o.colar else tabela(m))
     if o.json: grava_json([m], o.json)
     if o.csv: grava_csv([m], o.csv)

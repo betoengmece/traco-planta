@@ -1,12 +1,13 @@
-import {balcao,gaveteiro,etapas,totais,arquivo,nome} from './marcenaria-modulo.mjs?v=m1';
+import {balcao,gaveteiro,etapas,totais,arquivo,nome} from './marcenaria-modulo.mjs?v=m2';
 import {cpuView} from "./cpu-view.mjs";
 
 const CHAVE='traco-marcenaria-v1',menu=document.querySelector('.project-links');
 const CAMPOS={W:['Largura',300,1500],H:['Altura',500,900],D:['Profundidade',350,650],rodape:['Rodapé',0,150]};
 const TIPOS={ // rótulo, cor
  'cavilha':['Cavilha ø8','#b9702c'],'minifix haste':['Haste do minifix ø8, no topo','#2f6fb5'],'minifix tambor':['Tambor do minifix ø15','#2f6fb5'],
+ 'parafuso topo':['Furo guia do parafuso ø3','#2f6fb5'],'parafuso passante':['Parafuso, furo passante ø3','#7a4bb0'],'guia da frente':['Guia do parafuso da frente ø3','#555'],
  'minifix pino':['Pino do minifix ø5','#7a4bb0'],'dobradiça 35':['Caneco da dobradiça ø35','#c2323f'],'calço dobradiça':['Calço da dobradiça ø3','#c2323f'],
- 'cantoneira':['Cantoneira ø3','#178071'],'corrediça':['Corrediça ø3','#178071'],'parafuso da frente':['Parafuso da frente ø3','#555']};
+ 'cantoneira':['Cantoneira ø3','#178071'],'corrediça':['Corrediça ø3','#178071'],'parafuso da frente':['Parafuso da frente, passante ø3','#555']};
 const LADO={L1:'topo L1',L2:'topo L2',C1:'topo C1',C2:'topo C2',ext:'face de fora'};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const nomePeca=p=>p.funcao.replace('Prateleira conjunto prateleiras','Prateleira').replace('traseira v','traseira');
@@ -73,7 +74,7 @@ function setup(){
  const btn=document.createElement('button');btn.id='mShow';btn.textContent='Marcenaria';btn.onclick=()=>abrir();
  const por=()=>{if(!btn.isConnected)menu.prepend(btn)};por();new MutationObserver(por).observe(menu,{childList:true});
 
- let cfg={tipo:'balcao',W:900,H:700,D:550,rodape:80,portas:2,gavetas:3,prateleiras:1,puxador:'perfil',fundo:15};
+ let cfg={tipo:'balcao',W:900,H:700,D:550,rodape:80,portas:2,gavetas:3,prateleiras:1,puxador:'perfil',fundo:15,fix:'parafuso',fundoGaveta:15};
  try{cfg={...cfg,...JSON.parse(localStorage.getItem(CHAVE)||'{}')}}catch{}
  let tela,cena,m,ets,passo=0,separa=0,tocando=0,erro3d='';
  const $=s=>tela.querySelector(s);
@@ -99,7 +100,7 @@ function setup(){
   tela.onclick=e=>{
    const b=e.target.closest('button');if(!b)return;const d=b.dataset;
    if('x' in d)tela.close();
-   else if(d.t){cfg.tipo=d.t;if(d.t==='gaveteiro'&&cfg.W>700)cfg.W=450;else if(d.t==='balcao'&&cfg.W<500)cfg.W=900;$('.mg').innerHTML='';refaz(true)}
+   else if(d.t){cfg.tipo=d.t;if(d.t==='gaveteiro'&&cfg.W>700)cfg.W=500;else if(d.t==='balcao'&&cfg.W<500)cfg.W=900;$('.mg').innerHTML='';refaz(true)}
    else if(d.z)cena?.zoom(+d.z);
    else if('raio' in d){const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);b.classList.toggle('on',v);cena?.raio(v)}
    else if(d.p){para();vai(passo+ +d.p,+d.p>0)}
@@ -109,14 +110,15 @@ function setup(){
   };
   $('input[type=range]').oninput=e=>{para();separa=e.target.value/100;if(separa&&passo<ets.length)vai(ets.length,false);desenha()};
   $('.mg').addEventListener('input',e=>{
-   const k=e.target.name,v=e.target.value;cfg[k]=k==='puxador'?v:v===''?NaN:+v;refaz();
+   const k=e.target.name,v=e.target.value;cfg[k]=k==='puxador'||k==='fix'?v:v===''?NaN:+v;refaz();
   });
   new ResizeObserver(()=>desenha()).observe($('.mc'));
  }
  function campos(){
   const op=(k,t,os)=>`<label>${t}<select name="${k}">${os.map(([v,n])=>`<option value="${v}"${String(cfg[k])===String(v)?' selected':''}>${n}</option>`).join('')}</select></label>`;
   $('.mg').innerHTML=Object.entries(CAMPOS).map(([k,[t,a,b]])=>`<label>${t}<input name="${k}" type="number" inputmode="decimal" min="${a}" max="${b}" value="${cfg[k]}"></label>`).join('')+
-   (cfg.tipo==='balcao'?op('portas','Portas',[[2,'2 portas'],[1,'1 porta'],[0,'Sem porta']])+op('prateleiras','Prateleira',[[1,'1 prateleira'],[0,'Nenhuma']]):op('gavetas','Gavetas',[[2,'2 gavetas'],[3,'3 gavetas'],[4,'4 gavetas']]))+
+   (cfg.tipo==='balcao'?op('portas','Portas',[[2,'2 portas'],[1,'1 porta'],[0,'Sem porta']])+op('prateleiras','Prateleira',[[1,'1 prateleira'],[0,'Nenhuma']]):op('gavetas','Gavetas',[[2,'2 gavetas'],[3,'3 gavetas'],[4,'4 gavetas']])+op('fundoGaveta','Fundo da gaveta',[[15,'15 mm'],[6,'6 mm']]))+
+   op('fix','Montagem',[['parafuso','Parafuso'],['cavilha','Minifix e cavilha']])+
    op('puxador','Puxador',[['perfil','Perfil, vão de 38'],['comum','Comum, sem vão']])+op('fundo','Fundo',[[15,'15 mm'],[6,'6 mm'],[0,'Sem fundo']]);
  }
  function refaz(enquadra){
@@ -130,8 +132,7 @@ function setup(){
   }
   let novo;
   if(!erro)try{
-   const A=cfg.D-15-(cfg.fundo||0)-.7;
-   novo=cfg.tipo==='balcao'?balcao(cfg):gaveteiro({...cfg,corredica:Math.min(400,Math.floor((A-10)/50)*50)});
+   novo=cfg.tipo==='balcao'?balcao(cfg):gaveteiro(cfg);
   }catch(e){erro=e.message}
   if(erro){$('[data-out]').innerHTML=`<p class="maviso erro" role="alert">${esc(erro)} O desenho continua com a última medida válida.</p>`;if(m)return;novo=balcao({W:900,H:700,D:550,rodape:80})}
   else try{localStorage.setItem(CHAVE,JSON.stringify(cfg))}catch{}
@@ -148,7 +149,7 @@ function setup(){
   const mat={caixa:'MDF da caixa',frente:'MDF das portas',fundo:'MDF do fundo'};if(cfg.tipo!=='balcao')mat.frente='MDF das frentes';
   $('[data-out]').innerHTML=av.map(a=>`<p class="maviso">${esc(a)}</p>`).join('')+
   `<h3>Peças · ${m.pecas.length}</h3><p class="nota">Toque numa peça, aqui ou no 3D, para ver os furos.</p><ul class="ml">${m.pecas.map((p,i)=>`<li><button data-peca="${i}"><span>${esc(nomePeca(p))}</span><small>${medida(p)}</small></button></li>`).join('')}</ul>
-  <h3>Ferragens</h3><ul class="ml">${Object.entries(m.ferragens).map(([k,n])=>`<li><div><span>${esc(k)}</span><b>${n}</b></div></li>`).join('')}</ul>
+  <h3>Ferragens</h3><ul class="ml">${Object.entries(m.ferragens).map(([k,n])=>`<li><div><span>${esc(k)}</span><b>${n}</b></div></li>`).join('')}</ul>${cfg.fix==='parafuso'?'<p class="nota">A cabeça do parafuso aparece por fora das laterais. No lado que fica à vista, cubra com tapa-furo.</p>':''}
   <h3>Material</h3><ul class="ml">${Object.entries(t.area).map(([k,a])=>{const [q,e]=k.split(' ');return `<li><div><span>${mat[q]} ${e} mm</span><b>${a.toFixed(2).replace('.',',')} m²</b></div></li>`}).join('')}<li><div><span>Fita de borda</span><b>${t.fita.toFixed(2).replace('.',',')} m</b></div></li></ul>
   <h3>Corte Cloud</h3><button class="on ok" data-baixar>Baixar arquivo com os furos</button><p class="nota">No computador: serviço completo, Importar peças, Carregar arquivo Cortecloud. As ferragens não vão no arquivo, adicione na aba Componentes.</p>`;
  }
@@ -162,7 +163,7 @@ function setup(){
  function vai(n,mov,fim){
   cancelAnimationFrame(anima);passo=Math.max(1,Math.min(ets.length,n));const e=ets[passo-1],todo=passo===ets.length&&!mov;
   $('.passo b').textContent=todo?m.nome:`${passo} de ${ets.length} · ${e.titulo.replace('traseira v','traseira')}`;
-  $('.passo span').textContent=todo?'Toque em Montar para ver peça por peça. Separe para ver cavilhas e minifix.':e.texto;
+  $('.passo span').textContent=todo?'Toque em Montar para ver peça por peça. Separe para ver onde vai cada fixação.':e.texto;
   $('[data-p="-1"]').disabled=passo<=1;$('[data-p="1"]').disabled=passo>=ets.length;
   if(!mov||matchMedia('(prefers-reduced-motion:reduce)').matches){desenha();fim&&(anima=setTimeout(fim,1500));return}
   const t0=performance.now();
@@ -224,7 +225,7 @@ function criaCena(T,canvas,area,toque){
  cena.add(new T.HemisphereLight(0xffffff,0xb9b3a6,2.3));const sol=new T.DirectionalLight(0xffffff,1.5);sol.position.set(-.55,.8,.9);cena.add(sol);
  let giro=.55,alto=.38,esc=1,tam=1000,movel,grupos=[],cotas=[],ult,raioX=false;
  const cor=(c,o={})=>new T.MeshLambertMaterial({color:c,...o});
- const mats={caixa:cor(0xf4f1ea),frente:cor(0x7a5a43),fundo:cor(0xe3ddd0),furo:cor(0x3a352f),rasgo:cor(0xb5ab99),cavilha:cor(0xd08a45),metal:cor(0x5b86b8)};
+ const mats={caixa:cor(0xf4f1ea),frente:cor(0x7a5a43),fundo:cor(0xe3ddd0),furo:cor(0x3a352f),rasgo:cor(0xb5ab99),cavilha:cor(0xd08a45),aco:cor(0x8d8f94),metal:cor(0x5b86b8)};
  const traco=new T.LineBasicMaterial({color:0x8a8272}),seg=cpu?8:18;
  const geos=new Map(),cil=(d,h)=>{const k=d+'/'+h;if(!geos.has(k))geos.set(k,new T.CylinderGeometry(d/2,d/2,h,seg));return geos.get(k)};
  function pecaGrupo(p,i){
@@ -239,6 +240,7 @@ function criaCena(T,canvas,area,toque){
    const e=f.face;
    if(e==='int'||e==='ext'){
     const z=e==='int'?0:p.esp;pino(f.d,1.4,'z',[f.x,f.y,z],f.tipo==='minifix tambor'||f.tipo==='dobradiça 35'?mats.metal:mats.furo);
+    if(f.tipo==='parafuso passante'){const q=e==='int'?1:-1;pino(3.6,38,'z',[f.x,f.y,z-q*4],mats.aco);pino(8,2,'z',[f.x,f.y,e==='int'?p.esp:0],mats.aco)}
     if(f.tipo==='minifix pino')pino(6,24,'z',[f.x,f.y,-12],mats.metal);
    }else{
     const C=e[0]==='C',s=e==='L2'||e==='C1'?-1:1;pino(f.d+(f.tipo==='cavilha'?1:0),1.4,C?'x':'y',[f.x,f.y,p.esp/2],mats.furo);

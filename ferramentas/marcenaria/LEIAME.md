@@ -12,7 +12,7 @@ Carregar no Corte Cloud (navegador do computador): Novo serviço > Serviço comp
 Formato: https://apis.cortecloud.com.br/docs/en/guias/importacao-json/
 
 ## De onde vieram as regras
-Lidas em serviços do próprio usuário: 24462521 (balcão 900 com rodapé) e 24862289 (balcão 1000 e gaveta interna). `medidas_originais.json` guarda as marcas medidas nos desenhos (erro de leitura de até 1 mm).
+Lidas em serviços do próprio usuário: 24462521 (balcão 900 com rodapé, com minifix e cavilha; depois trocado por um gaveteiro de 500 com parafuso) e 24862289 (balcão 1000 e gaveta interna). `medidas_originais.json` guarda as marcas medidas nos desenhos (erro de leitura de até 1 mm).
 
 - Interno = largura − 30. Fundo 15 mm em rasgo de 15,7 × 7,5 a 15 mm da borda de trás.
 - Base: minifix e cavilha em 37/57 da frente, no meio (±10) e em 57/37 antes do rasgo. Altura do rodapé + 7,5.
@@ -20,10 +20,14 @@ Lidas em serviços do próprio usuário: 24462521 (balcão 900 com rodapé) e 24
 - Portas: folga 3; vão de 38 em cima para puxador perfil. Dobradiça a 100 das pontas; na porta esquerda, 10 mm mais alta. Calço na linha dos 37, ±16.
 - Prateleira recuada 70, 4 cantoneiras; lado esquerdo deslocado 10 mm.
 - Rodapé: frente recuada 20, o de trás a 40 do fundo da lateral, travessa no meio.
-- Gaveta: minifix em 22 e 61, fundo 6 mm em rasgo 6,7 a 10 mm de baixo.
+- Parafuso (`--fixacao parafuso`, padrão): base em 37, meio e 37 antes do rasgo; travessas em 22 e 68, e em 22 e 78; rodapé em 22 das bordas. Guia ø3 × 15 no topo e furo ø3 na lateral.
+- Gaveteiro: frentes iguais com folga 3; caixa da gaveta 36 mais baixa que a frente e centrada nela; profundidade para 15 mm antes do fundo; contra frente e contra fundo 5 mm abaixo do topo das laterais; 13,5 de cada lado para a corrediça.
+- Corrediça na linha do centro da frente: lateral em 37 + 0/64/128/320/448 da frente, gaveta em 34 + os mesmos.
+- Gaveta: fixação em 22 da borda de cima e 22 antes do rasgo; rasgo do fundo a 10 mm de baixo. Frente presa por 3 parafusos.
+- Travessa do rodapé: o de 500 veio sem, o de 900 veio com. O corte em 600 é escolha nossa.
 
 ## O que é suposição (o desenho não mostra)
-Profundidades (cavilha 11 na face e 20 no topo, tambor 12,5, dobradiça 12,5, parafusos 10), gaveteiro com frentes por fora, posição da corrediça na lateral, porta única, fundo de 6 mm e puxador comum em balcão.
+Profundidades (cavilha 11 na face e 20 no topo, tambor 12,5, dobradiça 12,5, parafusos 10), furo da lateral passante no parafuso, corrediça diferente de 400 e 500, vão de perfil entre gavetas, porta única, fundo de 6 mm e puxador comum em balcão.
 Ainda não faz: módulo com divisória interna (ex.: gavetas + portas na mesma caixa) nem canto.
 
 ## Tela Marcenaria no app
