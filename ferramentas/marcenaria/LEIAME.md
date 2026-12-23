@@ -1,0 +1,27 @@
+# Gerador de módulos (padrão Corte Cloud)
+
+Recria balcões do Corte Cloud a partir de largura, altura e profundidade: peças, fitas, ferragens e furação.
+
+    python3 modulos.py balcao --largura 900 --rodape 80 --json balcao.json
+    python3 modulos.py gaveteiro --largura 450 --gavetas 3
+    python3 teste.py      # confere com os originais
+
+Como biblioteca: `from modulos import balcao, gaveteiro, grava_json`; `grava_json([m1, m2, ...], 'cozinha.json')` junta vários módulos num arquivo só.
+
+Carregar no Corte Cloud (navegador do computador): Novo serviço > Serviço completo > Importar peças > **Carregar arquivo Cortecloud** > ligar cada material à chapa e à fita > Criar peças > conferir os furos no botão do olho.
+Formato: https://apis.cortecloud.com.br/docs/en/guias/importacao-json/
+
+## De onde vieram as regras
+Lidas em serviços do próprio usuário: 24462521 (balcão 900 com rodapé) e 24862289 (balcão 1000 e gaveta interna). `medidas_originais.json` guarda as marcas medidas nos desenhos (erro de leitura de até 1 mm).
+
+- Interno = largura − 30. Fundo 15 mm em rasgo de 15,7 × 7,5 a 15 mm da borda de trás.
+- Base: minifix e cavilha em 37/57 da frente, no meio (±10) e em 57/37 antes do rasgo. Altura do rodapé + 7,5.
+- Travessa da frente 90 deitada (22 minifix, 68 cavilha); a de trás 100 em pé (22 e 78 cavilha, 50 minifix).
+- Portas: folga 3; vão de 38 em cima para puxador perfil. Dobradiça a 100 das pontas; na porta esquerda, 10 mm mais alta. Calço na linha dos 37, ±16.
+- Prateleira recuada 70, 4 cantoneiras; lado esquerdo deslocado 10 mm.
+- Rodapé: frente recuada 20, o de trás a 40 do fundo da lateral, travessa no meio.
+- Gaveta: minifix em 22 e 61, fundo 6 mm em rasgo 6,7 a 10 mm de baixo.
+
+## O que é suposição (o desenho não mostra)
+Profundidades (cavilha 11 na face e 20 no topo, tambor 12,5, dobradiça 12,5, parafusos 10), gaveteiro com frentes por fora, posição da corrediça na lateral, porta única, fundo de 6 mm e puxador comum em balcão.
+Ainda não faz: módulo com divisória interna (ex.: gavetas + portas na mesma caixa) nem canto.
