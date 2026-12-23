@@ -36,7 +36,7 @@ function setup(menu){
  @media(max-width:800px){#uKitchen #uTabs button{flex:1 0 30%}#uKitchen .ulayout{display:block}#uKitchen .uview{height:min(95vw,48dvh)}#uKitchen .ubar{padding:8px;gap:4px}#uKitchen button{padding:8px;font-size:12px}#uKitchen h2{font-size:16px}}
  `;
  document.head.append(css);
- const btn=document.createElement('button');btn.id='uShow';btn.textContent='Cozinhas · 8';menu.prepend(btn);
+ const btn=document.createElement('button');btn.id='uShow';btn.textContent='Cozinhas · 9';menu.prepend(btn);
  new MutationObserver(()=>{if(!menu.contains(btn))menu.prepend(btn);}).observe(menu,{childList:true});
  const dialog=document.createElement('dialog');dialog.id='uKitchen';dialog.setAttribute('aria-label','Cozinha em U da Casa Adalberto');
  const list=[["1 × Canto Unna","95 × 50 × 86,2","https://www.leroymerlin.com.br/balcao-canto-reto-1-porta-unna-poliman_1571484682"],["2 × Balcão Unna","80 × 50 × 84","https://www.madeiramadeira.com.br/balcao-2-portas-80cm-sem-tampo-para-pia-ou-cooktop-unna-cor-branco-poliman-895751455.html?seller=8254"],["1 × Apoio Unna","41 × 50 × 86","https://www.magazineluiza.com.br/balcao-com-tampo-1-porta-41cm-unna-poliman/p/jgfd8c7h0g/mo/otmo/?seller_id=multiloja"],["2 × Aéreo Unna gris","80 × 31 × 76","https://www.leroymerlin.com.br/armario-aereo-unna-2-portas-80cm-poliman-moveis_1572687273"],["Fabrinox PSD800","80 × 52","https://fabrinox.com.br/produtos/pia-de-aco-inox-pdl2000-6/"],["Fischer 26342","55 × 46 × 11,8","https://www.fischer.com.br/media/amasty/amfile/attach/CZ4tAjgvLgh6LpXnPd3FNmId6qVl06wG.pdf#page=10"],["Panasonic BT41PD1","60 × 75,9 × 180","https://pt.scribd.com/document/855085706/NR-BT41PD1XA-240210-094520"]];
@@ -124,8 +124,17 @@ function setup(menu){
  <details><summary style="cursor:pointer;padding:8px 0"><b>Lista das 51 peças</b></summary><p>Em cm. Sem cor indicada: branco.</p><p style="margin-top:8px"><b>Canto</b></p><div class="uitem">2 laterais<span>70 × 55</span></div><div class="uitem">1 base<span>100 × 55</span></div><div class="uitem">2 travessas<span>100 × 8</span></div><div class="uitem">1 prateleira<span>100 × 45</span></div><div class="uitem">1 fundo 6 mm<span>93 × 69</span></div><div class="uitem">1 porta grafite<span>69,4 × 41,2</span></div><div class="uitem">1 montante grafite<span>69,4 × 10</span></div><p style="margin-top:8px"><b>Cooktop</b></p><div class="uitem">2 laterais<span>70 × 55</span></div><div class="uitem">1 base<span>177 × 55</span></div><div class="uitem">2 travessas<span>177 × 8</span></div><div class="uitem">2 divisórias<span>67 × 53,5</span></div><div class="uitem">1 prateleira<span>88,3 × 45</span></div><div class="uitem">1 prateleira<span>42,5 × 45</span></div><div class="uitem">1 fundo 6 mm<span>179 × 69</span></div><div class="uitem">3 portas grafite<span>69,4 × 44,7</span></div><div class="uitem">3 frentes de gaveta grafite<span>44,7 × 22,9</span></div><div class="uitem">3 fundos de gaveta grafite<span>42 × 37,1</span></div><div class="uitem">6 laterais de gaveta grafite<span>45 × 15</span></div><div class="uitem">3 frentes internas grafite<span>37,1 × 15</span></div><div class="uitem">3 traseiras de gaveta<span>37,1 × 15</span></div><p style="margin-top:8px"><b>Pia</b></p><div class="uitem">1 lateral<span>70 × 55</span></div><div class="uitem">1 lateral grafite<span>70 × 55</span></div><div class="uitem">1 base<span>87 × 55</span></div><div class="uitem">3 travessas<span>87 × 8</span></div><div class="uitem">2 portas grafite<span>69,4 × 44,7</span></div><div class="uitem">1 fechamento grafite<span>69,4 × 7</span></div><p style="margin-top:8px"><b>Rodapés</b></p><div class="uitem">1 grafite<span>231,5 × 14</span></div><div class="uitem">1 grafite<span>100,5 × 14</span></div></details>
  <b>Cômodo auxiliar</b><p>Ficam a torre quente e o apoio opcional de 80 cm.</p>
  <p class="unote"><b>Antes de autorizar</b><br>Medir as paredes de novo. Escolher cooktop e cuba: o recorte pode mudar a travessa da frente.<br><b>Medido na parede da pia</b> (do canto · do chão)<br>Água: 95 · 100 cm<br>Esgoto: 102 · 48 cm<br>Os dois caem dentro do módulo da pia, que não tem fundo. Resolver a umidade antes de montar.</p>`;
+ const info9=`<b>Allure em U · Linea Brasil</b><p>5 balcões • 100% MDF • Jequitibá / Gris Fosco<br>52 cm de profundidade e 89 cm de altura com tampo. Preços no Pix em 23/12/2026.</p>
+<div class="uitem"><a target="_blank" rel="noopener" href="https://www.lojasmm.com/balcao-linea-allure-canto-com-tampo/p">2 × canto 93 cm ↗</a><span>R$ 879,80</span></div>
+<div class="uitem"><a target="_blank" rel="noopener" href="https://www.lojasmm.com/balcao-linea-allure-80cm-c-tampo/p">2 × duas portas 80 cm ↗</a><span>R$ 839,80</span></div>
+<div class="uitem"><a target="_blank" rel="noopener" href="https://www.lojasmm.com/balcao-1-porta-1-gaveta-allure-linea-brasil-80cm-100--mdf/p">1 × porta e gaveta 80 cm ↗</a><span>R$ 519,90</span></div>
+<div class="uitem"><b>Total sem frete</b><b>R$ 2.239,50</b></div>
+<p><b>Entrega em Guaíra · Lojas MM</b><br>Por unidade, até 9 dias úteis para o canto e 6 para os demais após confirmação do pagamento. Compatível com janeiro de 2027 se comprar agora. Recalcular prazo e frete do conjunto.</p>
+<p><b>Encaixe</b><br>Fundo de 285 cm com 93 + 80 + vão de 19 + 93. Folgas previstas de 5 cm nas duas viradas. Restam 33 cm até a porta da lavanderia e 29 até a do apoio. Geladeira e fornos no apoio.</p>
+<p><b>Pia do lado da lavanderia</b><br>Entre 57 e 137 cm do canto, com centro em 97. Água a 95 cm e 100 cm do piso, acima do tampo. Esgoto a 102 cm e 48 cm do piso.</p>
+<p class="unote"><b>Simulação de encaixe</b><br>Os balcões de duas portas vêm com tampo e prateleira. Confirmar recortes, travessas, vedação, ventilação e abertura dos cantos com o montador. Cuba e cooktop ilustrativos. Frete, montagem, adaptações, fechamentos, eletros e móveis do apoio estão fora do total.</p>`;
  dialog.innerHTML=`<div class="utop"><h2>Casa Adalberto · Cozinha em U</h2><button id="uClose">Fechar ×</button></div>
- <div class="ubar" id="uTabs"><button id="uOne">1 · Unna</button><button id="uTwo">2 · Acordes</button><button id="uThree">3 · Acordes 120</button><button id="uFour">4 · Celeste</button><button id="uFive">5 · Com geladeira</button><button id="uSix">6 · Em L</button><button id="uSeven">7 · Henn em L</button><button id="uEight">8 · Sob medida</button></div><div class="ulayout"><div class="uleft"><div class="ubar"><button id="u3">3D</button><button id="u2">Planta</button><button id="uRoom">Cozinha</button><button id="uAux">Apoio</button><button id="uAll">Conjunto</button><button id="uAir">Aéreos</button><button id="uHeat">Cooktop</button><button id="uCota">Cotas</button><button id="uBack">Atrás da pia</button><button id="uReset">Recentrar</button></div>
+ <div class="ubar" id="uTabs"><button id="uOne">1 · Unna</button><button id="uTwo">2 · Acordes</button><button id="uThree">3 · Acordes 120</button><button id="uFour">4 · Celeste</button><button id="uFive">5 · Com geladeira</button><button id="uSix">6 · Em L</button><button id="uSeven">7 · Henn em L</button><button id="uEight">8 · Sob medida</button><button id="uNine">9 · Allure MM</button></div><div class="ulayout"><div class="uleft"><div class="ubar"><button id="u3">3D</button><button id="u2">Planta</button><button id="uRoom">Cozinha</button><button id="uAux">Apoio</button><button id="uAll">Conjunto</button><button id="uAir">Aéreos</button><button id="uHeat">Cooktop</button><button id="uCota">Cotas</button><button id="uBack">Atrás da pia</button><button id="uReset">Recentrar</button></div>
  <div class="uview" id="uView"><canvas id="uCanvas" hidden></canvas>
  <svg id="uPlan" viewBox="-34 -37 348 316" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Planta cotada, parede comprida em cima e pia à esquerda">
  <defs><pattern id="uTile" width="55" height="55" patternUnits="userSpaceOnUse"><rect width="55" height="55" fill="#fdfcf8" stroke="#dddcd5" stroke-width=".55"/></pattern></defs>
@@ -182,6 +191,24 @@ function setup(menu){
 <text x="27" y="102">Pia 80</text><text x="26" y="152" font-size="8">Temperos 20</text><text x="259" y="131">1 porta 60</text>
 <text transform="translate(-9 85)rotate(-90)">Lavanderia · 170</text><text transform="translate(290 128)rotate(90)" font-size="8">166</text>
 <text x="142" y="109">175 livres</text><path d="M55 115h175M55 111v8M230 111v8" stroke="#508579"/><text x="142" y="142" font-size="8" fill="#5f6668">Granito 55 cm</text>
+<text x="30" y="222">90 cm</text><text x="252" y="222">86 cm</text><text x="135" y="292">Entrada</text>
+<text x="350" y="38">Geladeira</text><text x="350" y="52">60</text><text x="435" y="23">Apoio</text><text x="435" y="37">80</text><text x="510" y="23">Torre</text><text x="510" y="37">70</text>
+<text x="537" y="243">95 cm</text><text x="438" y="145">Área livre</text><text x="352" y="215">← Cozinha</text></g></svg>
+<svg id="uAllure" hidden viewBox="-25 -39 335 350" role="img" aria-label="Planta da opção 9, Linea Allure, 285 no fundo, 170 e 166 nas laterais" xmlns="http://www.w3.org/2000/svg">
+<g stroke="#466456" stroke-width="4" fill="#fffdf8"><rect width="285" height="274"/><rect x="300" width="325" height="274"/></g>
+<path d="M0 170v90M285 166v86M300 166v86M85 274h100M493 274h95" stroke="#fffdf8" stroke-width="6"/>
+<path d="M0 260h90M285 252h-86M588 274v-95" stroke="#819690" fill="none"/>
+<path d="M0 170a90 90 0 0 1 90 90M285 166a86 86 0 0 0-86 86M493 274a95 95 0 0 1 95-95" stroke="#819690" fill="none" stroke-dasharray="4 3"/>
+<g fill="#cdb18d" stroke="#705337"><rect width="93" height="52"/><rect x="93" width="80" height="52"/><rect x="192" width="93" height="52"/><rect x="233" y="57" width="52" height="80"/><rect x="395" width="80" height="52"/></g>
+<path d="M173 0h19v52h-19zM0 52h52v5H0zM233 52h52v5h-52z" fill="#ffdb9b" stroke="#c57a20"/>
+<g fill="#c4d9db" stroke="#53747c"><rect y="57" width="52" height="80"/><rect x="9" y="72" width="36" height="50" rx="4" fill="#96b5bb"/><rect x="320" y="5" width="60" height="75.9"/><rect x="475" width="70" height="52" fill="#9ab4aa"/></g>
+<g stroke="#fff" stroke-width=".8"><circle cx="3.5" cy="95" r="3" fill="#1f6fb5"/><circle cx="3.5" cy="102" r="3" fill="#7a4a21"/></g><g id="uHob9" transform="translate(-55 0)"><rect x="160.5" y="3" width="55" height="46" fill="#263735" rx="3"/><g stroke="white" fill="none"><circle cx="174" cy="16" r="8"/><circle cx="202" cy="16" r="8"/><circle cx="174" cy="35" r="8"/><circle cx="202" cy="35" r="8"/></g></g>
+<g fill="#25463e" text-anchor="middle" font-family="system-ui" font-size="10" font-weight="600">
+<text x="142" y="-23" font-size="12">Cozinha · 285 cm</text><text x="462" y="-23" font-size="12">Apoio · 325 cm</text>
+<text x="46" y="29">Canto 93</text><text x="133" y="69">Cooktop 80</text><text x="183" y="28">19</text><text x="239" y="29">Canto 93</text>
+<text x="27" y="100">Pia 80</text><text x="259" y="96">Gaveta</text><text x="259" y="109">80</text><text x="26" y="156">33</text><text x="259" y="155">29</text>
+<text transform="translate(-9 85)rotate(-90)">Lavanderia · 170</text><text transform="translate(290 128)rotate(90)" font-size="8">166</text>
+<text x="142" y="109">181 livres</text><path d="M52 115h181M52 111v8M233 111v8" stroke="#508579"/><text x="142" y="143" font-size="8">Vãos em laranja</text>
 <text x="30" y="222">90 cm</text><text x="252" y="222">86 cm</text><text x="135" y="292">Entrada</text>
 <text x="350" y="38">Geladeira</text><text x="350" y="52">60</text><text x="435" y="23">Apoio</text><text x="435" y="37">80</text><text x="510" y="23">Torre</text><text x="510" y="37">70</text>
 <text x="537" y="243">95 cm</text><text x="438" y="145">Área livre</text><text x="352" y="215">← Cozinha</text></g></svg>
@@ -292,20 +319,20 @@ function setup(menu){
  document.body.append(dialog);
  const el=id=>dialog.querySelector('#u'+id);
  const panel=dialog.querySelector('.uright'),info1=panel.innerHTML;
- let opt={u:0,acordes:1,c3:2,c4:3,c5:4,c6:5,c7:6,c8:7}[params.get('cozinha')]??1,second=opt>0,view=0;
+ let opt={u:0,acordes:1,c3:2,c4:3,c5:4,c6:5,c7:6,c8:7,c9:8}[params.get('cozinha')]??1,second=opt>0,view=0;
  function choose(next){
  opt=next;second=opt>0;view=0;
- panel.innerHTML=[info1,info2,info3,info4,info5,info6,info7,info8][opt];
+ panel.innerHTML=[info1,info2,info3,info4,info5,info6,info7,info8,info9][opt];
  for(const id of ['Room','Aux','All'])el(id).hidden=!second;
  el('Air').hidden=second;
  model?.reset();flat={k:1,x:0,y:0};refresh();
  }
- el('One').onclick=()=>choose(0);el('Two').onclick=()=>choose(1);el('Three').onclick=()=>choose(2);el('Four').onclick=()=>choose(3);el('Five').onclick=()=>choose(4);el('Six').onclick=()=>choose(5);el('Seven').onclick=()=>choose(6);el('Eight').onclick=()=>choose(7);
+ el('One').onclick=()=>choose(0);el('Two').onclick=()=>choose(1);el('Three').onclick=()=>choose(2);el('Four').onclick=()=>choose(3);el('Five').onclick=()=>choose(4);el('Six').onclick=()=>choose(5);el('Seven').onclick=()=>choose(6);el('Eight').onclick=()=>choose(7);el('Nine').onclick=()=>choose(8);
  ['Room','Aux','All'].forEach((v,i)=>el(v).onclick=()=>{view=i;model?.reset();flat={k:1,x:0,y:0};refresh()});
  let model,air=true,heat=true,cota=true,mode=false,flat={k:1,x:0,y:0};
  const box=el('View');
  box.insertAdjacentHTML('beforeend','<svg id="uCotas" aria-hidden="true"></svg><div class="ufs"><button id="uFullCota" class="uonly">Cotas</button><button id="uFullReset" class="uonly">Recentrar</button><button id="uFull">⤢ Tela cheia</button></div><div class="uzoom"><button id="uMinus" aria-label="Diminuir zoom">−</button><button id="uPlus" aria-label="Aumentar zoom">+</button></div>');
- const plans=['Plan','New','Alt','Cel','Fri','Ele','Hen','Med'],baseBox={Plan:el('Plan').getAttribute('viewBox')};
+ const plans=['Plan','New','Alt','Cel','Fri','Ele','Hen','Med','Allure'],baseBox={Plan:el('Plan').getAttribute('viewBox')};
  const planBox=()=>baseBox[plans[opt]].split(' ').map(Number);
  function applyFlat(){
  const [x,y,w,h]=planBox(),k=flat.k,limit=1-1/k;
@@ -331,16 +358,16 @@ function setup(menu){
  el('Plus').onclick=()=>act.zoom(1.5,0,0);el('Minus').onclick=()=>act.zoom(1/1.5,0,0);
  const refresh=()=>{
  el('Canvas').hidden=!mode;el('Plan').toggleAttribute('hidden',mode||opt!==0);
- el('New').toggleAttribute('hidden',mode||opt!==1);el('Alt').toggleAttribute('hidden',mode||opt!==2);el('Cel').toggleAttribute('hidden',mode||opt!==3);el('Fri').toggleAttribute('hidden',mode||opt!==4);el('Ele').toggleAttribute('hidden',mode||opt!==5);el('Hen').toggleAttribute('hidden',mode||opt!==6);el('Med').toggleAttribute('hidden',mode||opt!==7);
- el('Hob').style.display=heat?'':'none';el('Hob3').style.display=heat?'':'none';el('Hob4').style.display=el('Hob5').style.display=el('Hob6').style.display=el('Hob7').style.display=el('Hob8').style.display=heat?'':'none';
+ el('New').toggleAttribute('hidden',mode||opt!==1);el('Alt').toggleAttribute('hidden',mode||opt!==2);el('Cel').toggleAttribute('hidden',mode||opt!==3);el('Fri').toggleAttribute('hidden',mode||opt!==4);el('Ele').toggleAttribute('hidden',mode||opt!==5);el('Hen').toggleAttribute('hidden',mode||opt!==6);el('Med').toggleAttribute('hidden',mode||opt!==7);el('Allure').toggleAttribute('hidden',mode||opt!==8);
+ el('Hob').style.display=heat?'':'none';el('Hob3').style.display=heat?'':'none';el('Hob4').style.display=el('Hob5').style.display=el('Hob6').style.display=el('Hob7').style.display=el('Hob8').style.display=heat?'':'none';el('Hob9').style.display=heat?'':'none';
  for(const svg of ['New','Alt'])baseBox[svg]=(['-25 -39 330 316','272 -39 372 316','-25 -39 665 316'][view]);
- for(const svg of ['Cel','Fri','Ele','Hen','Med'])baseBox[svg]=(['-25 -39 335 350','277 -39 372 350','-25 -39 670 350'][view]);
+ for(const svg of ['Cel','Fri','Ele','Hen','Med','Allure'])baseBox[svg]=(['-25 -39 335 350','277 -39 372 350','-25 -39 670 350'][view]);
  applyFlat();box.classList.toggle('uflat',!mode);
  el('Upper').style.display=air?'':'none';el('Burn').style.display=heat?'':'none';
- for(const [id,v] of [['One',opt===0],['Two',opt===1],['Three',opt===2],['Four',opt===3],['Five',opt===4],['Six',opt===5],['Seven',opt===6],['Eight',opt===7],['Room',view===0],['Aux',view===1],['All',view===2],['3',mode],['2',!mode],['Air',air],['Heat',heat],['Cota',cota]])el(id).setAttribute('aria-pressed',v);
+ for(const [id,v] of [['One',opt===0],['Two',opt===1],['Three',opt===2],['Four',opt===3],['Five',opt===4],['Six',opt===5],['Seven',opt===6],['Eight',opt===7],['Nine',opt===8],['Room',view===0],['Aux',view===1],['All',view===2],['3',mode],['2',!mode],['Air',air],['Heat',heat],['Cota',cota]])el(id).setAttribute('aria-pressed',v);
  el('Reset').hidden=!mode&&flat.k===1;el('Cota').hidden=el('FullCota').hidden=!mode;el('Back').hidden=!mode||opt<3||view===1;el('FullCota').setAttribute('aria-pressed',cota);el('Cotas').toggleAttribute('hidden',!mode||!cota);el('Heat').hidden=second&&view===1;
  el('Hint').textContent=mode?'Arraste para girar. Use dois dedos para dar zoom e mover. A pia fica à esquerda, na divisa com a lavanderia.':'Vista de cima · Os aéreos aparecem em tracejado verde quando ativados. Os arcos mostram o giro das portas do ambiente.';
- if(second)el('Hint').textContent=(mode?'Arraste para girar. Use dois dedos para dar zoom e mover. ':'Medidas em centímetros. '+(opt>2?'Na parede da pia: azul é a água (95 do canto) e marrom é o esgoto (102). ':''))+[opt===7?'Sob medida em L, corpo branco e frentes grafite. A parede de 166 fica livre para a geladeira: 108 cm. Com a de 70 do desenho, a última porta do fundo abre só em parte. Puxadores ilustrativos.':opt===6?'Henn Connect em L. A parede de 166 fica livre para a geladeira: 111 cm. Em laranja, painel fixo de 31 cm no canto. O canto de 84 fica a cerca de 10 cm da parede lateral.':opt===5?'Bancada em L. A parede de 166 fica livre para a geladeira: 111 cm entre a bancada e o batente. No desenho, geladeira de 70 cm, com 36 cm até a bancada. Em laranja, painel fixo de 27 cm no canto.':opt===4?'Geladeira na ponta da parede de 166, ao lado da porta do apoio, com 5 cm atrás. O vão tem 68 cm. Fundo e lado da pia iguais à opção 4. Há 149 cm livres na frente da geladeira.':opt===3?'Medidas da trena: fundo 285, lado da lavanderia 170 e lado do apoio 166 até o batente. Balcões encostados na parede e frentes alinhadas em 52 cm. Em laranja, a régua de 8 cm. Há 175 cm livres entre os braços.':opt===2?'A pia fica na divisa com a lavanderia. O cooktop fica no centro do balcão de 120 cm. O canto direito vira para a porta do apoio, com um balcão de 40 cm. Há 176 cm livres entre os braços.':'A pia fica na divisa com a lavanderia. O vão de 12 cm fica após o cooktop. Há 176 cm livres entre os braços.',opt>=4?'A geladeira foi para a cozinha. Aqui ficam o balcão de 80 cm e a torre quente.':'A geladeira fica perto da passagem. O balcão de 80 cm separa os eletros e serve de apoio.','A porta de 86 cm liga a cozinha ao apoio. Veja os giros das portas na planta.'][view];
+ if(second)el('Hint').textContent=(mode?'Arraste para girar. Use dois dedos para dar zoom e mover. ':'Medidas em centímetros. '+(opt>2?'Na parede da pia: azul é a água (95 do canto) e marrom é o esgoto (102). ':''))+[opt===8?'Allure • 181 cm entre os balcões. Vão de 19 cm no fundo e folgas de 5 cm nas viradas. Cuba e cooktop ilustrativos.':opt===7?'Sob medida em L, corpo branco e frentes grafite. A parede de 166 fica livre para a geladeira: 108 cm. Com a de 70 do desenho, a última porta do fundo abre só em parte. Puxadores ilustrativos.':opt===6?'Henn Connect em L. A parede de 166 fica livre para a geladeira: 111 cm. Em laranja, painel fixo de 31 cm no canto. O canto de 84 fica a cerca de 10 cm da parede lateral.':opt===5?'Bancada em L. A parede de 166 fica livre para a geladeira: 111 cm entre a bancada e o batente. No desenho, geladeira de 70 cm, com 36 cm até a bancada. Em laranja, painel fixo de 27 cm no canto.':opt===4?'Geladeira na ponta da parede de 166, ao lado da porta do apoio, com 5 cm atrás. O vão tem 68 cm. Fundo e lado da pia iguais à opção 4. Há 149 cm livres na frente da geladeira.':opt===3?'Medidas da trena: fundo 285, lado da lavanderia 170 e lado do apoio 166 até o batente. Balcões encostados na parede e frentes alinhadas em 52 cm. Em laranja, a régua de 8 cm. Há 175 cm livres entre os braços.':opt===2?'A pia fica na divisa com a lavanderia. O cooktop fica no centro do balcão de 120 cm. O canto direito vira para a porta do apoio, com um balcão de 40 cm. Há 176 cm livres entre os braços.':'A pia fica na divisa com a lavanderia. O vão de 12 cm fica após o cooktop. Há 176 cm livres entre os braços.',opt>=4&&opt!==8?'A geladeira foi para a cozinha. Aqui ficam o balcão de 80 cm e a torre quente.':'A geladeira fica perto da passagem. O balcão de 80 cm separa os eletros e serve de apoio.','A porta de 86 cm liga a cozinha ao apoio. Veja os giros das portas na planta.'][view];
  if(mode)model.draw(air,heat,opt,view,cota?el('Cotas'):null);
  };
  async function three(){
@@ -353,7 +380,7 @@ function setup(menu){
  el('Air').onclick=()=>{air=!air;refresh()};el('Heat').onclick=()=>{heat=!heat;refresh()};
  el('Reset').onclick=()=>{model?.reset();flat={k:1,x:0,y:0};refresh()};el('Cota').onclick=()=>{cota=!cota;refresh()};el('Back').onclick=()=>{cota=true;model.back();refresh()};
  new ResizeObserver(()=>{if(dialog.open&&mode)refresh()}).observe(el('Canvas').parentElement);
- if(['u','acordes','c3','c4','c5','c6','c7','c8'].includes(params.get('cozinha')))btn.click();
+ if(['u','acordes','c3','c4','c5','c6','c7','c8','c9'].includes(params.get('cozinha')))btn.click();
 }
 
 // Um dedo gira (ou move a planta ampliada); dois dedos ampliam e movem.
@@ -480,6 +507,23 @@ function makeScene(T,canvas,refresh){
  box(right4,218,50,13,8,2,68.5,white);
  k(0,0,84,285,55,2.5,stone);k(0,55,84,55,105,2.5,stone);box(right4,230,55,84,55,44,2.5,stone);box(arm4,230,99,84,55,61,2.5,stone);
  k(10,74,86.5,34,50,.25,0x657a83);k(0,94,94.5,5,2,2,steel);k(4,94,94.5,2,2,18,steel);k(4,94,112,18,2,2,steel);k(20,94,107,2,2,6,steel);}
+ const allure=new T.Group(),flame9=burner.clone();scene.add(allure,flame9);flame9.position.set(-2,4,1);
+ {const wood=0xbf9870,gris=0x99958c;
+ const mod=(x,z,r,w,faces)=>{
+ const g=new T.Group();allure.add(g);g.position.set(x,0,z);g.rotation.y=r;const p=(...v)=>box(g,...v);
+ for(const u of [3,w-6])for(const v of [3,45])p(u,v,0,3,3,13,iron);
+ p(0,0,13,w,50,73,wood);p(0,0,86,w,52,3,wood);
+ for(const [u,b,y=13,h=73,blind=false] of faces){
+ p(u+.2,50,y,b-.4,2,h-.4,blind?wood:gris);
+ if(!blind)p(u+.6,51.8,y+h-2.5,b-1.2,.25,1.6,iron)
+ }};
+ const pair=[[0,40],[40,40]];
+ mod(0,0,0,93,[[0,53,13,73,true],[53,40]]);
+ mod(93,0,0,80,pair);mod(192,0,0,93,[[0,40],[40,53,13,73,true]]);
+ mod(0,137,Math.PI/2,80,pair);mod(285,57,-Math.PI/2,80,[[0,80,13,53],[0,80,66,20]]);
+ const k=(...v)=>box(allure,...v);
+ k(9,72,89,36,50,.3,steel);k(11,74,89.3,32,46,.2,0x60767a);k(26,95,89.5,4,4,.2,steel);
+ k(0,94,99,5,2,2,steel);k(4,94,99,2,2,15,steel);k(4,94,113,18,2,2,steel);k(20,94,108,2,2,6,steel);}
  // Opção 7: Henn Connect, caixa Duna, frentes Cristal, pés aparentes e puxador bronze.
  const henn=new T.Group(),flame7=burner.clone();scene.add(henn,flame7);flame7.position.set(39,.5,1);
  {const duna=0x998d7e,cristal=0xd2c6b8,bronze=0x67583f;
@@ -558,12 +602,12 @@ function makeScene(T,canvas,refresh){
  if(view!==0){
  const shift=opt>2?5:0,y=218;
  for(const [from,w,name] of [[315,60,'Geladeira'],[390,80,'Apoio'],[470,70,'Torre']]){
- if(opt>=4&&name==='Geladeira')continue;
+ if(opt>=4&&opt!==8&&name==='Geladeira')continue;
  const u=from+shift;list.push({a:[u,y,1],b:[u+w,y,1],w,name,ticks:[[[u,y+5,1],[u,y-7,1]],[[u+w,y+5,1],[u+w,y-7,1]]]});
  }
  if(view===1)return list;
  }
- const top=opt===7?87.8:opt===6?84.8:opt>2?90.8:87,y=top+15,reach=opt===7?58:opt>2?55:51;
+ const top=opt===8?89:opt===7?87.8:opt===6?84.8:opt>2?90.8:87,y=top+15,reach=opt===8?52:opt===7?58:opt>2?55:51;
  const add=(a,b,d,w,name,free)=>{
  const tick=([x,z])=>free?[[x,y+4,z],[x,y-4,z]]:[[x,y+4,z],[x,top,z],[x+d[0]*reach,top,z+d[1]*reach]];
  list.push({a:[a[0],y,a[1]],b:[b[0],y,b[1]],w,name,free,ticks:[tick(a),tick(b)]});
@@ -572,6 +616,11 @@ function makeScene(T,canvas,refresh){
  const back=(a,b,name,free)=>add([a,.6],[b,.6],[0,1],b-a,name,free);
  const left=(a,b,name,free)=>add([.6,a],[.6,b],[1,0],b-a,name,free);
  const right=(a,b,name,free)=>add([284.4,a],[284.4,b],[-1,0],b-a,name,free);
+ if(opt===8){
+ back(0,93,'Canto');back(93,173,'Cooktop');back(173,192,'Vão',true);back(192,285,'Canto');
+ for(const fn of [left,right]){fn(0,52,'Canto');fn(52,57,'',true);fn(57,137,fn===left?'Pia':'Gaveta');fn(137,fn===left?170:166,'Livre',true)}
+ return list;
+ }
  if(opt===6){
  back(0,94,'Canto');back(94,134,'Gavetas');back(134,214,'Cooktop');back(214,254,'1 porta');back(254,285,'Painel');
  left(0,53.5,'Canto');left(53.5,133.5,'Pia');left(133.5,153.5,'Toalha');left(153.5,170,'Livre',true);
@@ -619,7 +668,7 @@ function makeScene(T,canvas,refresh){
  const behind=(opt,view)=>opt>2&&view!==1&&yaw<-.25;
  function plumbing(opt,view){
  const list=segments(opt,view).filter(m=>!(m.a[0]===.6&&m.b[0]===.6)),x=-.6;
- const parts=opt===7?[[0,56.5,'Canto'],[56.5,63.5,'Régua'],[63.5,153.5,'Pia'],[153.5,170,'Livre',true]]:opt===6?[[0,53.5,'Canto'],[53.5,133.5,'Pia'],[133.5,153.5,'Toalha'],[153.5,170,'Livre',true]]:[[0,59,'Canto'],[59,139,'Pia'],[139,159,'Temperos'],[159,170,'Livre',true]];
+ const parts=opt===8?[[0,52,'Canto'],[52,57,'',true],[57,137,'Pia'],[137,170,'Livre',true]]:opt===7?[[0,56.5,'Canto'],[56.5,63.5,'Régua'],[63.5,153.5,'Pia'],[153.5,170,'Livre',true]]:opt===6?[[0,53.5,'Canto'],[53.5,133.5,'Pia'],[133.5,153.5,'Toalha'],[153.5,170,'Livre',true]]:[[0,59,'Canto'],[59,139,'Pia'],[139,159,'Temperos'],[159,170,'Livre',true]];
  for(const [a,b,name,free] of parts)list.push({a:[x,-9,a],b:[x,-9,b],w:b-a,name,free,ticks:[a,b].map(t=>[[x,-13,t],[x,free&&t===b?-5:opt===7?85:opt===6?82:88,t]])});
  for(const [name,z,y,color,pos] of [['Água',95,100,'#1f6fb5',.78],['Esgoto',102,48,'#7a4a21',.5]]){
  list.push({a:[x,y,0],b:[x,y,z],w:z,name,color,first:true,dot:[x,y,z],ticks:[[[x,y-4,0],[x,y+4,0]]]});
@@ -669,11 +718,11 @@ function makeScene(T,canvas,refresh){
  reset(){yaw=0;pitch=.78;zoom=1;panX=panY=0},back(){yaw=-1.25;pitch=.3;zoom=1;panX=panY=0},draw(air,heat,opt,view,svg){
  const second=opt>0;
  const main=!second||view!==1;
- const m4=opt>=3;auxFridge.forEach(o=>o.visible=opt<4);shell.forEach(o=>o.visible=main&&!m4);shell4.visible=main&&m4;extra4.visible=m4&&view!==0;rooms.visible=!m4;extra.position.x=m4?5:0;old.forEach(o=>o.visible=!second);
+ const m4=opt>=3;auxFridge.forEach(o=>o.visible=opt<4||opt===8);shell.forEach(o=>o.visible=main&&!m4);shell4.visible=main&&m4;extra4.visible=m4&&view!==0;rooms.visible=!m4;extra.position.x=m4?5:0;old.forEach(o=>o.visible=!second);
  upper.visible=air&&!second;burner.visible=heat&&!second;
  kitchen.visible=opt===1&&main;flame.visible=kitchen.visible&&heat;
  kitchen3.visible=opt===2&&main;flame3.visible=kitchen3.visible&&heat;
- kitchen4.visible=m4&&main&&opt<6;med.visible=opt===7&&main;flame8.visible=med.visible&&heat;henn.visible=opt===6&&main;flame7.visible=henn.visible&&heat;arm4.visible=opt===3&&main;fridge5.visible=opt===4&&main;right4.visible=(opt===3||opt===4)&&main;end6.visible=opt===5&&main;fridge6.visible=opt>=5&&main;flame4.visible=kitchen4.visible&&heat;extra.visible=second&&view!==0;
+ kitchen4.visible=m4&&main&&opt<6;med.visible=opt===7&&main;flame8.visible=med.visible&&heat;henn.visible=opt===6&&main;flame7.visible=henn.visible&&heat;arm4.visible=opt===3&&main;fridge5.visible=opt===4&&main;right4.visible=(opt===3||opt===4)&&main;end6.visible=opt===5&&main;fridge6.visible=opt>=5&&opt!==8&&main;flame4.visible=kitchen4.visible&&heat;extra.visible=second&&view!==0;allure.visible=opt===8&&main;flame9.visible=allure.visible&&heat;
  end.visible=end4.visible=yaw<.05;mid4.forEach(o=>o.visible=view===2?Math.abs(yaw)<.3:yaw>-.05);
  rooms.children.filter(o=>o.position.x===287.5).forEach(o=>o.visible=view===2?Math.abs(yaw)<.3:yaw>-.05);
  const center=[140,457.5,310][view]+(m4?3:0),span=[290,335,630][view]+(m4?8:0),deep=m4?283:250,cz=m4?137:120;
