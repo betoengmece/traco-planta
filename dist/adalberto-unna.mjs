@@ -1,5 +1,5 @@
 import {cpuView} from './cpu-view.mjs';
-import {cria as criaRaio} from './raiox12.mjs';
+import {cria as criaRaio} from './raiox12.mjs?v=2';
 const home='09b5ff243bed4e4daeac84d3b9d22d34';
 const params=new URLSearchParams(location.search);
 const menu=document.querySelector('.project-links');
@@ -188,7 +188,8 @@ function setup(menu){
  <div class="uitem">Canto fechado e régua<span>63 cm</span></div><div class="uitem">Temperos<span>20 cm</span></div><div class="uitem">Livre para a geladeira de 63<span>83 cm</span></div>
  <p><b>Fundo · 285 cm</b><br>62 de canto fechado, 45 de gavetas, 80 de cooktop e 97,5 de canto. Sobra 0,5 cm.</p>
  <p><b>Pia</b><br>De 62 a 152 cm do canto, depois o porta-pano até 167. A água, a 1 m do chão, sai acima do granito. O esgoto passa por um furo de 10 cm no fundo: centro a 40 cm da lateral do lado do canto e a 33 da base.</p>
- <p class="unote"><b>Bom saber</b><br>A central não fura peças com menos de 20 cm. Nos módulos de 15 e 20, a base, as travessas, as cabeceiras das bandejas e a frente do temperos vêm cortadas e com fita, para furar na montagem. A porta do canto e o temperos não abrem juntos. O canto perto da pia fica fechado, sem uso.</p>`;
+ <p class="unote"><b>Bom saber</b><br>A central não fura peças com menos de 20 cm. Nos módulos de 15 e 20, a base, as travessas, as cabeceiras das bandejas e a frente do temperos vêm cortadas e com fita, para furar na montagem. A porta do canto e o temperos não abrem juntos. A porta da pia perto do canto e as gavetas também não abrem juntas. O canto perto da pia fica vazio, sem uso, e o granito precisa de apoio preso nas duas paredes.</p>
+ <p class="unote"><b>Cooktop e cuba</b><br>Entre a travessa da frente e o fundo sobram 42 cm. O recorte no granito tem de caber aí: escolha o cooktop pelo recorte, de até uns 38 cm de profundidade, e confira a cuba do mesmo jeito.</p>`;
  dialog.innerHTML=`<div class="utop"><h2>Casa Adalberto · Cozinha em U</h2><button id="uClose">Fechar ×</button></div>
  <div class="ubar" id="uTabs"><button id="uOne">1 · Unna</button><button id="uTwo">2 · Acordes</button><button id="uThree">3 · Acordes 120</button><button id="uFour">4 · Celeste</button><button id="uFive">5 · Com geladeira</button><button id="uSix">6 · Em L</button><button id="uSeven">7 · Henn em L</button><button id="uEight">8 · Sob medida</button><button id="uNine">9 · Allure MM</button><button id="uTen">10 · Allure + geladeira</button><button id="uEleven">11 · Planejada em U</button><button id="uTwelve">12 · U com temperos</button></div><div class="ulayout"><div class="uleft"><div class="ubar"><button id="u3">3D</button><button id="u2">Planta</button><button id="uRoom">Cozinha</button><button id="uAux">Apoio</button><button id="uAll">Conjunto</button><button id="uAir">Aéreos</button><button id="uHeat">Cooktop</button><button id="uCota">Cotas</button><button id="uBack">Atrás da pia</button><button id="uRaio">Raio-x</button><button id="uFrente">Frentes</button><button id="uReset">Recentrar</button></div>
  <div class="uview" id="uView"><canvas id="uCanvas" hidden></canvas>

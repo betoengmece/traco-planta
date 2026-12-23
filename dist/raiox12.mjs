@@ -21,9 +21,10 @@ export function modelo(){
   };
   const prateleira=(nome,u,L,y)=>{p(nome,L*10,443.3,u,y,3.67,L,E,44.33);
    for(const a of [u,u+L-1.5])for(const w of [8,42]){cx('cantoneira',a,y-1.5,w,1.5,1.5,1.2)}};
-  function caixa(comFundo){
-   const I=W-2*E,A=comFundo?51.33:55;
-   p('Lateral direita',700,550,0,CH,0,E,H,55);p('Lateral esquerda',700,550,W-E,CH,0,E,H,55);
+  function caixa(comFundo,espelho){
+   // No Corte Cloud, a lateral direita é a que fica à esquerda de quem olha o móvel de frente.
+   const [d,e]=espelho?['esquerda','direita']:['direita','esquerda'], I=W-2*E,A=comFundo?51.33:55;
+   p('Lateral '+d,700,550,0,CH,0,E,H,55);p('Lateral '+e,700,550,W-E,CH,0,E,H,55);
    p('Base',I*10,550,E,CH,0,I,E,55);p('Travessa dianteira',I*10,90,E,CH+H-E,46,I,E,9);p('Travessa traseira',I*10,100,E,CH+H-10,0,I,10,E);
    if(comFundo)p('Fundo',689.5,(I+1.5)*10,E-.75,CH+1.05,1.85,I+1.5,68.95,E);
    for(const [f,s] of [[0,1],[W,-1]]){
@@ -50,8 +51,8 @@ export function modelo(){
    m.p('Frente gaveta '+n,194.3,442.5,.3,y,55,44.25,19.433,E,'frente');m.cx('puxador',.3,y+19.433,55,44.25,3.4,E)}
   m.prateleira('Prateleira',45.6,77.6,CH+34);
   m.porta('Porta direita',39.775,44.9,'a');m.porta('Porta esquerda',39.775,84.925,'b')}
- {const m=modulo('Pia',esq(62),90);m.caixa(true);m.cil('furo',10,2.1,'w',40,48,2.75);m.porta('Porta esquerda',44.55,.3,'a');m.porta('Porta direita',44.55,45.15,'b')}
- {const m=modulo('Porta-pano',esq(152),15,['Base','Travessa dianteira','Travessa traseira'],'Lateral esquerda');m.caixa(false);m.porta('Porta direita',14.4,.3,'b');
+ {const m=modulo('Pia',esq(62),90);m.caixa(true,true);m.cil('furo',10,2.1,'w',40,48,2.75);m.porta('Porta esquerda',44.55,.3,'a');m.porta('Porta direita',44.55,45.15,'b')}
+ {const m=modulo('Porta-pano',esq(152),15,['Base','Travessa dianteira','Travessa traseira'],'Lateral direita');m.caixa(false,true);m.porta('Porta direita',14.4,.3,'b');
   m.cx('comprar',E,62,10,1.3,3.5,43.5);for(const [u,y] of [[4,60],[6.3,64],[8.6,60]])m.cil('comprar',.8,43,'w',u,y,32);m.cx('comprar',3.1,59,52.5,6.5,6,.6)}
  {const m=modulo('Canto',fundo(187),97.5);m.caixa(true);m.prateleira('Prateleira',E,93.9,CH+34);m.porta('Porta direita',35.6,.3,'a');
   m.p('Fechamento',700,613,36.2,CH,55,61.3,H,E,'frente');m.p('Vista do fechamento',700,60,41.2,CH,56.8,E,H,6,'frente');
