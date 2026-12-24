@@ -73,3 +73,5 @@ Regras e suposições
 - `cab` = parafuso posto na obra; `chao` = apertado antes de subir; `banca` = apertado na bancada.
 - A medir: teto 270 (foto), geladeira 180, depurador 80 × 14, micro-ondas 53,9 × 30 × 42,4.
 - Dois arquivos JSON, balcões e aéreos com moldura, sem a passagem do cabo; ainda não foram carregados no Corte Cloud.
+
+Orçamento dos balcões com canto e fundos: serviço 24896692 (Modullar, 24/12/2026), R$ 3.304,74, 77 peças, não autorizado. As peças com menos de 200 mm dos temperos e do porta-pano foram sem usinagem.
