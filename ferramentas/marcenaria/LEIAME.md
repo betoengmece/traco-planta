@@ -46,3 +46,10 @@ Ainda não faz: módulo com divisória interna (ex.: gavetas + portas na mesma c
 ## Ferragens com o nome do orçamento
 
 Parafusos chatos 4,0×16, 4,0×25 e 4,0×35 e cavilha 8×30 em pacote de 100. Puxador perfil 15-35 em barra de 3 m. Puxador alça 128 mm: o Corte Cloud não fura para ele. O formato dos puxadores no 3D é ilustrativo.
+
+## Cozinha completa (`dist/conjunto.mjs` e `dist/conjunto-modelo.mjs`)
+
+Abre com `?conjunto=1`. Junta os balcões do serviço 24891055 (`raiox12.mjs`) com aéreos e moldura (tamponamento) de projeto nosso. `node ferramentas/marcenaria/teste_conjunto.mjs` confere medidas, colisões e o par de cada furo.
+- Aéreos: 18 mm, fundo 6 em rasgo, 32 de profundidade (45 na coluna do micro-ondas e na geladeira). Portas 2 mm à frente da caixa; a moldura avança 20 mm e fica rente.
+- Suposições a medir: teto 250, geladeira 180, depurador 80 × 14, micro-ondas 52 × 30.
+- O arquivo JSON leva só aéreos e moldura; ainda não foi carregado no Corte Cloud.
