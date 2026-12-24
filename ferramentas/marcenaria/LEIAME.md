@@ -51,18 +51,25 @@ Parafusos chatos 4,0×16, 4,0×25 e 4,0×35 e cavilha 8×30 em pacote de 100. Pu
 
 Abre com `?conjunto=1`. Junta os balcões do serviço 24891055 (`raiox12.mjs`) com aéreos e moldura (tamponamento) de projeto nosso. O modelo guarda também a ordem de montagem (`JUNTO`), o que existe na parede da pia (`PONTOS`, `PROIBIDO`, medido em fotos) e os dados da aba Obra (`m.obra`).
 
-`node ferramentas/marcenaria/teste_conjunto.mjs` roda em 5 configurações e confere:
+Balcões: diferem do orçamento 24891055 (72 peças, R$ 3.066,15) em dois pontos, então o preço tem que ser refeito.
+- `canto:'movel'` (padrão): o balcão da pia vai até o canto, com 152 cm, montante para a porta, fechamento e prateleira. `canto:'vazio'` volta ao canto fechado do orçamento.
+- Fundo também nos temperos e no porta-pano. Com ele, a gaveta dos temperos tem 498 mm e corrediça de 45.
+- As peças escondidas (montante, fechamento, prateleira e os dois fundos) são em frapê: cabem na sobra da chapa, 273,5 × 46,8 e 68,8 × 65,9 cm.
+
+`node ferramentas/marcenaria/teste_conjunto.mjs` roda em 10 configurações e confere:
 - medidas, eixos, colisões e o par de cada furo;
-- nenhuma peça sem fixação, nenhum parafuso saindo do outro lado, batendo em outro ou embaixo do calço da dobradiça;
+- nenhuma peça sem fixação, nenhum balcão ou aéreo sem fundo;
+- nenhum parafuso saindo do outro lado, batendo em outro ou embaixo do calço da dobradiça;
 - parafusos de parede fora do cano, do fio e do rejunte;
 - cada grupo entrando pelo lado previsto (`f` frente, `c` cima, `b` baixo, `d` diagonal) sem bater no que já está no lugar;
 - espaço livre atrás de cada parafuso para a parafusadeira;
-- portas abrindo 95° ou mais.
+- portas abrindo 95° ou mais (90° na porta com `limite`, que leva limitador).
 
 Regras e suposições
-- Aéreos: 18 mm, fundo 6 em rasgo, 32 de profundidade (45 na coluna do micro-ondas e na geladeira). Portas 2 mm à frente da caixa; a moldura avança 20 mm e fica rente.
-- Parafuso de parede 6×90 com bucha 10: atravessa o fundo e a travessa. Todos a 208,2 cm do chão na medida padrão.
-- Vão do depurador 81 cm, para aparelho de 80. O armário dele tem uma porta que abre para cima, com pistão (tabela FGV).
+- Aéreos a 165 cm do chão, 18 mm, fundo 6 em rasgo, 32 de profundidade (45 na coluna do micro-ondas e na geladeira). Portas 2 mm à frente da caixa; a moldura avança 20 mm e fica rente.
+- Parafuso de parede 6×90 com bucha 10: atravessa o fundo e a travessa. Todos na mesma altura, 6,8 cm abaixo do topo das caixas.
+- Depurador de 80 × 14 num vão de 81, com a base alinhada à dos aéreos, entre 70 e 80 cm do granito. A porta dele só abre para cima se o topo ficar até 216 cm; acima disso são duas.
+- Micro-ondas com até 30 cm livres em cima. Armário da geladeira com 8 cm de folga sobre ela, de 25 a 45 de altura.
 - `cab` = parafuso posto na obra; `chao` = apertado antes de subir; `banca` = apertado na bancada.
 - A medir: teto 270 (foto), geladeira 180, depurador 80 × 14, micro-ondas 53,9 × 30 × 42,4.
-- O arquivo JSON leva só aéreos e moldura, sem a passagem do cabo; ainda não foi carregado no Corte Cloud.
+- Dois arquivos JSON, balcões e aéreos com moldura, sem a passagem do cabo; ainda não foram carregados no Corte Cloud.

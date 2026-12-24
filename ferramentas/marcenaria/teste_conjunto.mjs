@@ -6,7 +6,7 @@ const dentro=(b,p,f=0)=>[0,1,2].every(i=>p[i]>b[i]-f&&p[i]<b[i]+b[i+3]+f);
 const move=(b,d,k)=>b.map((v,i)=>i<3?v+d[i]*k:v),varre=(b,d,k)=>{const c=move(b,d,k);return [0,1,2].map(i=>Math.min(b[i],c[i])).concat([0,1,2].map(i=>b[i+3]+Math.abs(d[i]*k)))};
 const PAREDES=[{nome:'parede da pia',box:[-5,0,0,5,270,170]},{nome:'parede da geladeira',box:[285,0,0,5,270,166]},{nome:'parede do fundo',box:[-5,0,-5,295,270,5]},{nome:'chão',box:[0,-5,0,285,5,200]}];
 const GRANITO=[[0,85,0,285,2.5,58],[0,85,58,58,2.5,111],[226,85,58,59,2.5,27]].map(box=>({nome:'granito',box}));
-for(const cfg of [{},{t:36},{y0:150,H:80,t:36,teto:280},{H:60},{H:85,yn:140}]){
+for(const cfg of [{},{t:36},{canto:'vazio'},{y0:145},{y0:145,canto:'vazio',t:36},{y0:150,H:80,t:36,teto:280},{H:60},{H:85,yn:140,teto:300},{y0:180,H:60,teto:290},{y0:155,gel:170}]){
  const m=cozinha(cfg),{pecas}=m,mod=Object.fromEntries(m.mods.map(x=>[x.chave,x]));
  for(const p of pecas){
   const d=p.box.slice(3).map(v=>v*10).sort((a,b)=>b-a),e=[p.C,p.L,p.esp].sort((a,b)=>b-a);if(d.some((v,i)=>Math.abs(v-e[i])>.8)&&!p.aparar)erro('medida',nome(p),d,e);
@@ -77,9 +77,11 @@ for(const cfg of [{},{t:36},{y0:150,H:80,t:36,teto:280},{H:60},{H:85,yn:140}]){
    for(let i=0;i<=24&&!ate;i++)for(const q of [0,.9,1.8])for(const y of [b[io]+1,b[io]+b[io+3]/2,b[io]+b[io+3]-1]){
     const du=b[iu+3]*i/24,u=du*Math.cos(a)+q*Math.sin(a),w=du*Math.sin(a)-q*Math.cos(a),c=[0,0,0];c[io]=y;c[iu]=px+lu*u;c[iw]=pw+s*w;
     const h=pecas.find(o=>o!==p&&dentro(o.box,c,-.05)&&!(o.mod===p.mod&&!/^Porta|^Frente|Fechamento|Vista/.test(o.nome)))||el.find(o=>dentro(o.box,c,-.05));if(h){ate=[g,nome(h)];break}}}
-  if(ate){giros.push([nome(p),...ate]);if(ate[0]<95)erro('porta abre pouco',nome(p),ate)}
+  if(ate){giros.push([nome(p),...ate]);if(ate[0]<(p.limite||95))erro('porta abre pouco',nome(p),ate)}
  }
- // 6. eletros com folga e portas com vão
+ // 6. eletros com folga, portas com vão e fundo em todo balcão
+ for(const x of m.mods.filter(x=>x.grupo!=='moldura'&&x.nome!=='Réguas do balcão'))if(!pecas.some(p=>p.mod===x.chave&&p.nome==='Fundo'))erro('sem fundo',x.nome);
+ if(!m.avisos.length&&(m.med.yd-87.5<60||m.med.yd-87.5>90))erro('altura do depurador',m.med.yd);
  if(m.med.VAO-80<.5)erro('vão do depurador');if(m.eletros.micro[2]<2)erro('micro-ondas encosta na parede');
  for(const p of pecas.filter(p=>/^Porta/.test(p.nome)&&p.grupo==='aereo'))for(const o of pecas.filter(o=>o!==p&&(o.mat==='moldura'||/^Régua|^Porta/.test(o.nome)))){const iw=p.fr.findIndex(Boolean),iu=iw?0:2,s=sobra(p.box,o.box);if(s[iw]<.5||s[1]<1)continue;const g=-s[iu];if(g>-.01&&g<.25)erro('folga da porta',nome(p),'|',nome(o),(g*10).toFixed(1)+' mm')}
  console.log(JSON.stringify(cfg),pecas.length,'peças',m.ferr.length,'ferragens',pares,'pares','menor espaço para a parafusadeira',menor,'cm',m.avisos);
