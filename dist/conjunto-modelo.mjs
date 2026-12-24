@@ -3,130 +3,227 @@
 // Os aéreos são projeto nosso, com as regras de furação lidas nos balcões do Corte Cloud.
 import {modelo as balcoes} from './raiox12.mjs?v=3';
 const E=1.8,F6=.6,D=32,DC=45,X=[1,0,0],Y=[0,1,0],Z=[0,0,1],neg=v=>v.map(n=>-n||0);
-export const PADRAO={y0:145,H:70,t:18,cor:'frape',teto:250,gel:180};
-export const CAMPOS={y0:['Do chão até os aéreos',130,165],H:['Altura dos aéreos',60,85],teto:['Altura do teto',215,340],gel:['Altura da geladeira',140,200]};
+export const PADRAO={y0:145,H:70,yn:130,t:18,cor:'frape',teto:270,gel:180};
+export const CAMPOS={y0:['Do chão até os aéreos',130,165],H:['Altura dos aéreos',60,85],yn:['Do chão até o micro-ondas',115,150],gel:['Altura da geladeira',140,200],teto:['Do chão ao friso do teto',215,340]};
 const r1=v=>Math.round(v*10+1e-7)/10;
 export const num=v=>String(r1(v)).replace('.',',');
+// O que já existe na parede da pia. Medido nas fotos com a trena (erro de uns 2 cm). z = do canto, y = do chão.
+export const PONTOS=[ // l = lado do nome no desenho
+ {nome:'Torneira',z:96.5,y:99,cor:'#1f6fb5',l:1,nota:'A água costuma descer pela parede, bem em cima dela.'},
+ {nome:'Tomada e interruptor',z:109,y:111,cor:'#b3261e',l:-1,nota:'O fio do interruptor costuma subir reto até o teto.'},
+ {nome:'Ponto tampado',z:25.5,y:110.5,cor:'#1f6fb5',l:0,nota:'Tem um bujão quadrado. Descubra se é água, talvez de filtro, ou gás.'},
+ {nome:'Esgoto',z:103,y:48,cor:'#7a4a21',l:1,nota:'Passa pelo furo de 10 cm no fundo da pia.'},
+ {nome:'Bucha antiga',z:63.6,y:159.4,cor:'#6b6b6b',l:0,nota:'Fica escondida atrás do aéreo.'},
+ {nome:'Bucha antiga',z:127.5,y:159.4,cor:'#6b6b6b',l:0,nota:'Fica escondida atrás do aéreo.'}];
+export const USA={fundo:[283.5,282],pia:[167],geladeira:[165]}; // largura que os móveis ocupam em cada parede; no fundo, balcões e aéreos
+export const PROIBIDO=[[16,35.5,'ponto tampado'],[87,118,'torneira e tomada']]; // faixas em z, parede da pia, de cima a baixo
+export const RODAPE=[[53.5,52.3,178,1.2],[52.3,53.5,1.2,111.7],[0,164,52.3,1.2],[231.5,53.5,1.2,28],[232.7,80.3,52.3,1.2]]; // x, z, largura, fundo
+export const JUNTAS={z:[31.8,64.1,96.4,128.7,161],y:[48,103.7,159.4,215.1]}; // rejunte da parede da pia
+const MICRO=[53.9,30,42.4]; // 34 L, medidas do Electrolux MEO44
+export const GRANITO=87.5; // topo da bancada, do chão
 
 // Lugar de cada parede: u = largura, y = altura, w = distância da parede. frente = para onde o móvel olha.
-const fundo=(x0,y0=0)=>({b:(u,y,w,a,h,c)=>[x0+u,y0+y,w,a,h,c],eixo:{u:'x',y:'y',w:'z'},frente:Z,esp:false});
-const esq=(z0,y0=0)=>({b:(u,y,w,a,h,c)=>[w,y0+y,z0+u,c,h,a],eixo:{u:'z',y:'y',w:'x'},frente:X,esp:true});
-const dir=(z0,y0=0)=>({b:(u,y,w,a,h,c)=>[285-w-c,y0+y,z0+u,c,h,a],eixo:{u:'z',y:'y',w:'x'},frente:neg(X),esp:false});
+const fundo=(x0,y0=0)=>({b:(u,y,w,a,h,c)=>[x0+u,y0+y,w,a,h,c],v:(u,y,w)=>[u,y,w],eixo:{u:'x',y:'y',w:'z'},frente:Z,esp:false});
+const esq=(z0,y0=0)=>({b:(u,y,w,a,h,c)=>[w,y0+y,z0+u,c,h,a],v:(u,y,w)=>[w,y,u],eixo:{u:'z',y:'y',w:'x'},frente:X,esp:true});
+const dir=(z0,y0=0)=>({b:(u,y,w,a,h,c)=>[285-w-c,y0+y,z0+u,c,h,a],v:(u,y,w)=>[-w,y,u],eixo:{u:'z',y:'y',w:'x'},frente:neg(X),esp:false});
 
 export function cozinha(cfg={}){
- const c={...PADRAO,...cfg},{y0,H}=c,t=c.t/10,y1=y0+H,pecas=[],ferr=[],mods=[],Df=D+2,Dc=DC+2,R=39,avisos=[];
+ const c={...PADRAO,...cfg},{y0,H,yn}=c,t=c.t/10,y1=y0+H,pecas=[],ferr=[],mods=[],Df=D+2,Dc=DC+2,R=40,avisos=[];
  // ---- balcões, como já orçados
  const b=balcoes(),lado={'Pia':X,'Porta-pano':X,'Temperos':neg(X)};
+ // Parafuso posto na obra: cab = cabeça, dir = para onde entra. Os furos dele não vêm da central.
+ const obra=(mod,grupo,tipo,comp,cab,d,dd=.4)=>{const k=d.findIndex(Boolean);ferr.push({mod,grupo,tipo,d:dd,comp,eixo:'xyz'[k],c:cab.map((v,i)=>v+d[i]*comp/2),cab,dir:d})};
+ const canton=(mod,grupo,box)=>ferr.push({mod,grupo,tipo:'cantoneira',box,obra:true});
  const info={'Gavetas e cooktop':[125,70,55],'Pia':[90,70,55],'Porta-pano':[15,70,55],'Canto':[96.5,70,55],'Temperos':[20,70,55],'Réguas':[7,70,1.8]};
  for(const [n,m] of Object.entries(info))mods.push({nome:n==='Canto'?'Canto do balcão':n==='Réguas'?'Réguas do balcão':n,chave:n,grupo:'balcao',med:m,frente:lado[n]||Z});
  for(const p of b.pecas)pecas.push({...p,grupo:'balcao',esp:18,...(p.nome==='Régua 1'?{frente:X}:p.nome==='Vista do fechamento'?{frente:neg(X)}:{})});
  for(const f of b.ferr)ferr.push({...f,grupo:'balcao'});
+ // O que o pedido da central não prende: frentes de gaveta, fechamento do canto e réguas. banca = parafusado antes de ir para o lugar.
+ const solto=(mod,comp,cab,d,banca)=>{obra(mod,'balcao',comp>3?'longo':'moldura',comp,cab,d);if(banca)ferr.at(-1).banca=true};
+ for(const p of b.pecas.filter(p=>p.nome.startsWith('Contra frente gaveta'))){const [x,y,z,a,h,w]=p.box;
+  for(const u of [.22,.78])for(const v of [.42,.8])p.mod==='Temperos'?solto(p.mod,3,[x+a,y+h*v,z+w*u],neg(X),1):solto(p.mod,3,[x+a*u,y+h*v,z],Z,1)}
+ for(const [y,d] of [[15,Y],[85,neg(Y)]]){for(const w of [49.5,53.2])solto('Canto',3.5,[224.1,y,w],d,1);for(const u of [227,230.4])solto('Canto',3.5,[u,y,54.1],d,1)}
+ for(const y of [24,50,76]){solto('Canto',3.5,[223.2,y-4,54.1],X,1);solto('Canto',3,[228.4,y,53.2],Z);solto('Canto',3.5,[229.1,y+4,55],Z,1);solto('Réguas',3.5,[55.9,y,55],Z,1);
+  canton('Réguas','balcao',[60.5,y-1,53.8,1.5,1.5,1.2]);canton('Réguas','balcao',[53.8,y-1,60.5,1.2,1.5,1.5])}
+ for(const u of [244,272])for(const y of [16.8,81.7])canton('Canto','balcao',[u,y,53.8,1.5,1.5,1.2]);
  // ---- aéreos
- function movel(nome,loc,W,h,d=D){
+ function movel(nome,loc,W,h,d=D,paredeU=[8,W-8]){
   mods.push({nome,chave:nome,grupo:'aereo',med:[W,h,d],frente:loc.frente});const I=W-2*E;
   const p=(n,C,L,u,y,w,a,hh,cc,mat='caixa',esp=18)=>pecas.push({mod:nome,grupo:'aereo',nome:n,C:r1(C),L:r1(L),esp,box:loc.b(u,y,w,a,hh,cc),mat,manual:false});
   const cx=(tipo,u,y,w,a,hh,cc)=>ferr.push({mod:nome,grupo:'aereo',tipo,box:loc.b(u,y,w,a,hh,cc)});
-  const cil=(tipo,dd,comp,e,u,y,w)=>ferr.push({mod:nome,grupo:'aereo',tipo,d:dd,comp,eixo:loc.eixo[e],c:loc.b(u,y,w,0,0,0).slice(0,3)});
+  const pt=(u,y,w)=>loc.b(u,y,w,0,0,0).slice(0,3);
+  const cil=(tipo,dd,comp,e,u,y,w)=>ferr.push({mod:nome,grupo:'aereo',tipo,d:dd,comp,eixo:loc.eixo[e],c:pt(u,y,w)});
   const junta=(k,f,s,y,w)=>k==='S'?cil('parafuso',.4,3.5,'u',f+s*1.75,y,w):cil('cavilha',.8,3,'u',f+s*(E+.4),y,w);
   const [n1,n2]=loc.esp?['esquerda','direita']:['direita','esquerda'],A=d-2.45;
   p('Base',I*10,d*10,E,0,0,I,E,d);p('Lateral '+n1,h*10,d*10,0,0,0,E,h,d);p('Tampo',I*10,d*10,E,h-E,0,I,E,d);
   p('Travessa de fixação',I*10,100,E,h-E-10,0,I,10,E);
-  p('Fundo',(h-2.1)*10,(I+1.5)*10,E-.75,1.05,1.85,I+1.5,h-2.1,F6,'fundo',6);
+  // 0,5 mm de folga em cada rasgo, para a caixa fechar
+  p('Fundo',(h-2.2)*10,(I+1.4)*10,E-.7,1.1,1.85,I+1.4,h-2.2,F6,'fundo',6);
   p('Lateral '+n2,h*10,d*10,W-E,0,0,E,h,d);
   for(const [f,s] of [[0,1],[W,-1]]){
    for(const y of [E/2,h-E/2])for(const [w,k] of [[3.7,'S'],[5.7,'K'],[A/2+1,'K'],[A-5.7,'K'],[A-3.7,'S']])junta(k,f,s,y,d-w);
    for(const [e,k] of [[2.2,'K'],[7.8,'S']])junta(k,f,s,h-E-e,E/2);
   }
-  // fixação na parede: bucha 8 e parafuso 5×60, a até 8 cm de cada ponta e no meio dos largos
-  for(const u of W>70?[8,W/2,W-8]:W>25?[8,W-8]:[W/2])cil('parede',.5,6,'w',u,h-E-5,-1.2);
-  return {W,h,d,I,nome,loc,p,cx,cil,
+  for(const u of W>45?[W*.3,W*.7]:[W/2])cil('parafuso',.4,3.5,'y',u,h-1.75,E/2); // tampo na travessa
+  // Parede: parafuso 6×90 com bucha 10, por dentro do armário. Atravessa o fundo e a travessa.
+  for(const u of paredeU)obra(nome,'aereo','parede',9,pt(u,h-E-5,2.5),loc.v(0,0,-1),.6);
+  return {W,h,d,I,nome,loc,p,cx,cil,pt,
    porta(n,larg,u,ladoA){const C=h*10-41,y=h-.3-C/10;
     p('Porta '+n,C,larg*10,u,y,d+.2,larg,C/10,E,'frente');cx('puxador',u,y-3.4,d+.2,larg,3.4,E);
     const q=C>=350?10:6;for(const v of [y+q,h-.3-q])cil('dobradica',3.5,1.25,'w',ladoA?u+2.15:u+larg-2.15,v,d+.2+.625)},
+   basculante(){const C=h*10-41,y=h-.3-C/10,larg=W-.6;
+    p('Porta basculante',C,larg*10,.3,y,d+.2,larg,C/10,E,'frente');cx('puxador',.3,y-3.4,d+.2,larg,3.4,E);
+    for(const u of [10.3,W-10.3])cil('dobradica',3.5,1.25,'w',u,h-.3-2.15,d+.2+.625);
+    const kg=C*larg/1e5*KG[18];cx('pistao',E,h-25.6,d-9.5,1.2,18,1.2);ferr.at(-1).forca=[60,80,100,120,150,180].find(n=>n>=kg*9.81*(C/2000)/.098)||200},
    prateleira(y=h/2,recuo=1){const L=I,P=A-.6-recuo;p('Prateleira',L*10,P*10,E,y,2.65,L,E,P);
     for(const u of [E,W-E-1.5])for(const w of [6,A-3])cx('cantoneira',u,y-1.5,w,1.5,1.5,1.2)}};
  }
  const nome2=l=>l.esp?['esquerda','direita']:['direita','esquerda'];
  const duas=m=>{const w=m.W/2-.45,[a,z]=nome2(m.loc);m.porta(a,w,.3,true);m.porta(z,w,m.W/2+.15,false)};
  // peça solta: moldura e réguas. para = lado dos armários (face escondida).
- const solta=(mod,n,C,L,box,mat,para,frente)=>{pecas.push({mod,grupo:'moldura',nome:n,C:r1(C*10),L:r1(L*10),esp:18,box,mat,para,frente,manual:false})};
+ const solta=(mod,n,C,L,box,mat,para,frente,mais={})=>{pecas.push({mod,grupo:'moldura',nome:n,C:r1(C*10),L:r1(L*10),esp:18,box,mat,para,frente,manual:false,...mais})};
  const grupoM=(nome,frente,med)=>mods.push({nome,chave:nome,grupo:'moldura',med,frente});
  // chapa da moldura; em 36 mm entram as réguas de engrosso (ou outra chapa inteira, onde os dois lados aparecem)
  function chapa(mod,n,loc,[u,y,w,a,h,cc],eixo,fora,dupla){
-  const comp=eixo==='y'?a:h,cx=(du,dy,dw,aa,hh,c2)=>loc.b(u+du,y+dy,w+dw,aa,hh,c2),para=eixo==='y'?[0,-fora,0]:loc.esp||loc.eixo.u==='z'?[0,0,-fora]:[-fora,0,0];
+  const comp=eixo==='y'?a:h,cx=(du,dy,dw,aa,hh,c2)=>loc.b(u+du,y+dy,w+dw,aa,hh,c2),para=eixo==='y'?[0,-fora,0]:loc.eixo.u==='z'?[0,0,-fora]:[-fora,0,0];
   const poe=(nn,off,larg,dw)=>solta(mod,nn,comp,larg,eixo==='y'?cx(0,off,dw,a,E,larg):cx(off,0,dw,E,h,larg),'moldura',para,loc.frente);
   if(t<2){poe(n,0,cc,0);return}
   poe(n,fora>0?E:0,cc,0);const o=fora>0?0:E;
   if(dupla)poe(n+' · 2ª chapa',o,cc,0);else{poe(n+' · engrosso da frente',o,7,cc-7);poe(n+' · engrosso de trás',o,7,0)}
  }
- // 1. fundo: canto cego + 1 porta, até o depurador
- const n=(107-t-R)/2,A=[];
- {const m=movel('Aéreo do canto',fundo(0,y0),R+n,H);m.p('Batente',(H-2*E)*10,60,36,E,D-E,6,H-2*E,E);m.prateleira(H/2,1.6);m.porta('direita',n-.3,R+.15,false);A.push(m)}
- {const m=movel('Aéreo das gavetas',fundo(R+n,y0),n,H);m.prateleira();m.porta('direita',n-.3,.15,false);A.push(m)}
- const HC=H-26,yc=y1-HC;
- {const m=movel('Aéreo do depurador',fundo(107,yc),80,HC);duas(m);A.push(m)}
+ // 1. fundo: canto cego + 1 porta, até o vão do depurador (81 cm para um aparelho de 80)
+ const VAO=81,XD=107,XC=XD+VAO,WC=64,XP=XC+WC,WP=285-3-XP,n=(XD-t-R)/2;
+ const canto=movel('Aéreo do canto',fundo(0,y0),R+n,H,D,[8,(R+n)/2,R+n-8]);
+ canto.p('Batente',(H-2*E)*10,60,37,E,D-E,6,H-2*E,E);for(const u of [38.5,41.5]){canto.cil('parafuso',.4,3.5,'y',u,H-1.75,D-E/2);canto.cil('parafuso',.4,3.5,'y',u,1.75,D-E/2)}
+ canto.prateleira(H/2,1.6);canto.porta('direita',n-.45,R+.3,false);
+ const gav=movel('Aéreo das gavetas',fundo(R+n,y0),n,H,D,[7,n-7]);gav.prateleira();gav.porta('direita',n-.45,.15,false);
+ const HC=H-30,yc=y1-HC,dep=movel('Aéreo do depurador',fundo(XD,yc),VAO,HC,D,[8,VAO/2,VAO-8]);dep.basculante();
+ dep.cil('passagem',5,E,'y',VAO-12,E/2,8);
  // 2. coluna do micro-ondas, mais funda, com nicho de moldura
- const WC=64,Wi=WC-2*t,HN=36,HK=H-HN;
- {const m=movel('Coluna do micro-ondas',fundo(187+t,y0+HN),Wi,HK,DC);duas(m);A.push(m)}
- // 3. ponta direita do fundo, com 3 cm de régua na parede para a porta abrir
- {const m=movel('Aéreo da ponta',fundo(251,y0),31,H);m.prateleira();m.porta('esquerda',30.4,.3,false);A.push(m)}
- // 4. parede da pia
- const L=(167-t-R)/2;
- for(const i of [0,1]){const m=movel('Aéreo da pia '+(i+1),esq(R+i*L,y0),L,H);m.prateleira();duas(m);A.push(m)}
- // 5. em cima da geladeira
- const HG=25,yg=y1-HG;
- {const m=movel('Aéreo da geladeira',dir(83+t,yg),82-2*t,HG,DC);duas(m);A.push(m)}
+ const Wi=WC-2*t,HK=H-36,col=movel('Coluna do micro-ondas',fundo(XC+t,y1-HK),Wi,HK,DC,[8,Wi/2,Wi-8]);duas(col);
+ // 3. ponta direita do fundo, com 3 cm até a parede, fechados por uma régua aparada na obra
+ const pon=movel('Aéreo da ponta',fundo(XP,y0),WP,H,D,[7,WP-7]);pon.prateleira();pon.porta('esquerda',WP-.6,.3,false);
+ // 4. parede da pia: furos longe da torneira, da tomada e do rejunte
+ const L=(167-t-R)/2,furosPia=[[45,68,85],[120,140,157.5]],pia=[0,1].map(i=>{const z0=R+i*L,m=movel('Aéreo da pia '+(i+1),esq(z0,y0),L,H,D,furosPia[i].map(z=>z-z0));m.prateleira();duas(m);return m});
+ // 5. em cima da geladeira: baixo e fundo, por isso 4 buchas
+ const HG=25,yg=y1-HG,gel=movel('Aéreo da geladeira',dir(83+t,yg),82-2*t,HG,DC,[6,28,54,76-2*t+1.6]);duas(gel);
  // ---- réguas de canto e de parede
- grupoM('Réguas dos aéreos',Z,[6.8,H,1.8]);
- const rg='Réguas dos aéreos',f0=fundo(0,y0),e0=esq(0,y0);
- solta(rg,'Régua do canto, no fundo',H,6.8,f0.b(D+.2,0,D+.2,6.8,H,E),'frente',neg(Z),Z);
- solta(rg,'Régua do canto, na pia',H,5,e0.b(Df,0,D+.2,5,H,E),'frente',neg(X),X);
- solta(rg,'Apoio da régua da pia',H,6,e0.b(R-E,0,D-6,E,H,6),'caixa',Z,X);
- solta(rg,'Régua da parede',H,3,f0.b(282,0,D+.2,3,H,E),'frente',neg(Z),Z);
+ const rg='Réguas dos aéreos',f0=fundo(0,y0),e0=esq(0,y0),F=fundo(0),P=esq(0),G=dir(0),m35='longo';
+ grupoM(rg,Z,[R-D-.2,H,1.8]);
+ solta(rg,'Régua do canto, no fundo',H,R-D-.2,f0.b(D+.2,0,D+.2,R-D-.2,H,E),'frente',neg(Z),Z);
+ solta(rg,'Régua do canto, na pia',H,R-Df,e0.b(Df,0,D+.2,R-Df,H,E),'frente',neg(X),X);
+ solta(rg,'Régua da parede',H,7,f0.b(282,0,D+.2,3,H,E),'frente',neg(Z),Z,{aparar:'Vem com 70 mm para aparar na obra, no vão que sobrar até a parede (uns 30). Corte o lado da parede e cole no apoio.'});
  solta(rg,'Apoio da régua da parede',H,6,f0.b(282,0,D-6,E,H,6),'caixa',neg(X),Z);
+ for(const y of [8,H/2+4,H-8]){obra(rg,'moldura',m35,3.5,[D+.2+E/2,y0+y,D+.2],Z);obra(rg,'moldura',m35,3.5,[38.6,y0+y,D-E],Z)}
+ for(const y of [24,47])obra(rg,'moldura','moldura',3,[282-E,y0+H*y/70,D-3],X);
  // ---- moldura
- const mf='Moldura do fundo',mp='Moldura da pia',mc='Moldura da coluna',mg='Moldura da geladeira';
- grupoM(mf,Z,[285,H+2*t,Df]);grupoM(mp,X,[167-Df,H+2*t,Df]);grupoM(mc,Z,[WC,H+2*t,Dc]);grupoM(mg,neg(X),[82,HG+2*t,Dc]);
- const F=fundo(0),P=esq(0),G=dir(0);
- chapa(mf,'Chapa de cima',F,[0,y1,0,187,t,Df],'y',1);
- chapa(mf,'Chapa de baixo',F,[0,y0-t,0,107-t,t,Df],'y',-1);
- chapa(mf,'Lateral do depurador',F,[107-t,y0-t,0,t,H+t,Df],'u',1,true);
- chapa(mf,'Chapa em cima do depurador',F,[107,yc-t,0,80,t,Df],'y',-1);
- chapa(mf,'Chapa de cima da ponta',F,[251,y1,0,34,t,Df],'y',1);
- chapa(mf,'Chapa de baixo da ponta',F,[251,y0-t,0,34,t,Df],'y',-1);
- chapa(mc,'Lateral da coluna, lado do depurador',F,[187,y0-t,0,t,H+2*t,Dc],'u',-1,true);
- chapa(mc,'Lateral da coluna, lado da ponta',F,[251-t,y0-t,0,t,H+2*t,Dc],'u',1,true);
- chapa(mc,'Chapa de cima da coluna',F,[187+t,y1,0,Wi,t,Dc],'y',1);
- chapa(mc,'Piso do nicho',F,[187+t,y0-t,0,Wi,t,Dc],'y',-1,true);
- solta(mc,'Travessa do nicho',Wi,10,F.b(187+t,y0,0,Wi,10,E),'moldura',Z,Z);
+ const mf='Moldura do fundo',mp='Moldura da pia',mc='Moldura da coluna',mg='Moldura da geladeira',yb=y0-t,HL=y1+t-(yn-t);
+ grupoM(mf,Z,[285,H+2*t,Df]);grupoM(mp,X,[167-Df,H+2*t,Df]);grupoM(mc,Z,[WC,HL,Dc]);grupoM(mg,neg(X),[82,HG+2*t,Dc]);
+ chapa(mf,'Chapa de cima',F,[.3,y1,0,XC-.3,t,Df],'y',1); // 3 mm de folga na parede do canto, onde não se vê
+ chapa(mf,'Chapa de baixo',F,[.3,yb,0,XD-t-.3,t,Df],'y',-1);
+ chapa(mf,'Lateral do depurador',F,[XD-t,yb,0,t,H+t,Df],'u',1,true);
+ chapa(mf,'Chapa em cima do depurador',F,[XD,yc-t,0,VAO,t,Df],'y',-1);
+ ferr.push({mod:mf,grupo:'moldura',tipo:'passagem',d:5,comp:t,eixo:'y',c:[XD+VAO-12,yc-t/2,8]});
+ chapa(mf,'Chapa de cima da ponta',F,[XP,y1,0,285-XP,t,Df],'y',1);
+ chapa(mf,'Chapa de baixo da ponta',F,[XP,yb,0,285-XP,t,Df],'y',-1);
+ chapa(mc,'Lateral da coluna, lado do depurador',F,[XC,yn-t,0,t,HL,Dc],'u',-1,true);
+ chapa(mc,'Lateral da coluna, lado da ponta',F,[XP-t,yn-t,0,t,HL,Dc],'u',1,true);
+ chapa(mc,'Chapa de cima da coluna',F,[XC+t,y1,0,Wi,t,Dc],'y',1);
+ chapa(mc,'Piso do nicho',F,[XC+t,yn-t,0,Wi,t,Dc],'y',-1,true);
+ solta(mc,'Travessa do nicho',Wi,10,F.b(XC+t,yn,0,Wi,10,E),'moldura',Z,Z);
  chapa(mp,'Chapa de cima',P,[Df,y1,0,167-t-Df,t,Df],'y',1);
- chapa(mp,'Chapa de baixo',P,[Df,y0-t,0,167-t-Df,t,Df],'y',-1);
- chapa(mp,'Lateral da porta',P,[167-t,y0-t,0,t,H+2*t,Df],'u',1);
+ chapa(mp,'Chapa de baixo',P,[Df,yb,0,167-t-Df,t,Df],'y',-1);
+ chapa(mp,'Lateral da porta',P,[167-t,yb,0,t,H+2*t,Df],'u',1);
  chapa(mg,'Lateral do lado do canto',G,[83,yg-t,0,t,HG+2*t,Dc],'u',-1);
  chapa(mg,'Lateral do lado da porta',G,[165-t,yg-t,0,t,HG+2*t,Dc],'u',1);
  chapa(mg,'Chapa de cima',G,[83+t,y1,0,82-2*t,t,Dc],'y',1);
  chapa(mg,'Chapa de baixo',G,[83+t,yg-t,0,82-2*t,t,Dc],'y',-1);
- // parafusos da moldura: por dentro da caixa, 4,0×30
- const pm=(mod,eixo,p)=>ferr.push({mod,grupo:'moldura',tipo:'moldura',d:.4,comp:3,eixo,c:p});
- for(const m of A){
-  const fim=m.W,us=fim>70?[9,fim/2,fim-9]:[7,fim-7],mol=m.nome.includes('pia')?mp:m.nome.startsWith('Coluna')?mc:m.nome.includes('geladeira')?mg:mf;
-  for(const w of [4.5,m.d-5])for(const u of us){
-   pm(mol,'y',m.loc.b(u,m.h-.3,w,0,0,0).slice(0,3));if(!m.nome.startsWith('Coluna'))pm(mol,'y',m.loc.b(u,.3,w,0,0,0).slice(0,3))}
- }
- const lateral=(mod,m,ladoB)=>{for(const w of [4.5,m.d-5])for(const y of [6,m.h-6])pm(mod,m.loc.eixo.u,m.loc.b(ladoB?m.W-.3:.3,y,w,0,0,0).slice(0,3))};
- lateral(mf,A[1],true);lateral(mc,A[3],false);lateral(mc,A[3],true);lateral(mp,A[6],true);lateral(mg,A[7],false);lateral(mg,A[7],true);
- for(const u of [187+t,251-t])for(const w of [6,DC/2,DC-6])ferr.push({mod:mc,grupo:'moldura',tipo:'cavilha',d:.8,comp:3,eixo:'x',c:[u+(u<200?.4:-.4),y0-t/2,w]});
- for(const u of [12,WC/2,WC-12])ferr.push({mod:mc,grupo:'moldura',tipo:'moldura',d:.4,comp:3.5,eixo:'y',c:[187+u,y0+(t<2?0:-.6),.9]},{mod:mc,grupo:'moldura',tipo:'parede',d:.5,comp:6,eixo:'z',c:[187+u,y0+6,-1.2]});
+ // Chapas de cima: parafuso por cima, que ninguém vê. Chapas de baixo e laterais: por dentro da caixa.
+ const baixoY=neg(Y),comp=t<2?3:5,tipoC=t<2?'moldura':'m50';
+ const emCima=(mod,m,us=[m.W*.22,m.W*.78],wf=m.d-3)=>{for(const u of us)for(const w of [4,wf])obra(mod,'moldura',tipoC,comp,m.pt(u,m.h+t,w),baixoY)};
+ const emBaixo=(mod,m,us=[m.W*.22,m.W*.78],deFora)=>{for(const u of us)for(const w of [5,m.d-3])deFora?obra(mod,'moldura',tipoC,comp,m.pt(u,-t,w),Y):obra(mod,'moldura','moldura',3,m.pt(u,E,w),baixoY)};
+ emCima(mf,canto,[14,56]);emCima(mf,gav,[n/2]);emCima(mf,dep,[22,VAO-22]);emCima(mf,pon,[WP/2]);emCima(mc,col);emCima(mp,pia[0]);emCima(mp,pia[1]);emCima(mg,gel);
+ emBaixo(mf,canto,[14,56]);emBaixo(mf,gav,[n/2]);emBaixo(mf,dep,[22,VAO-26]);emBaixo(mf,pon,[WP/2]);emBaixo(mp,pia[0]);emBaixo(mp,pia[1]);emBaixo(mg,gel,undefined,true);
+ // laterais: longe do calço da dobradiça e da prateleira
+ const lateral=(mod,m,ladoB,ps)=>{for(const [y,w] of ps)obra(mod,'moldura','moldura',3,m.pt(ladoB?m.W-E:E,y,w),m.loc.v(ladoB?1:-1,0,0))};
+ const meio=m=>[[m.h*.34,5],[m.h*.68,5],[m.h*.34,m.d-3],[m.h*.68,m.d-3]],baixa=m=>[[6,5],[m.h-7,5],[m.h*.57,m.d-3]],hood=[[6,5],[HC-8,5],[6,D-3],[HC-9,D-3]];
+ lateral(mf,gav,true,meio(gav));lateral(mf,dep,false,hood);lateral(mc,dep,true,hood);lateral(mc,col,false,baixa(col));lateral(mc,col,true,baixa(col));
+ lateral(mc,pon,false,meio(pon));lateral(mp,pia[1],true,meio(pia[1]));lateral(mg,gel,false,baixa(gel));lateral(mg,gel,true,baixa(gel));
+ for(const u of [XC+t,XP-t])for(const w of [6,DC/2,DC-6])ferr.push({mod:mc,grupo:'moldura',tipo:'cavilha',d:.8,comp:3,eixo:'x',c:[u+(u<200+t?.4:-.4),yn-E/2,w]});
+ for(const u of [12,WC/2,WC-12]){obra(mc,'moldura',t<2?m35:'m50',t<2?3.5:5,[XC+u,yn-t,E/2],Y);obra(mc,'moldura','parede',9,[XC+u,yn+6,E],neg(Z),.6)}
  // união entre caixas vizinhas
- for(const [a,m] of [[0,A[1]],[1,A[6]]])for(const w of [6,D-6])for(const y of [8,H-8])ferr.push({mod:m.nome,grupo:'aereo',tipo:'uniao',d:.4,comp:3,eixo:m.loc.eixo.u,c:m.loc.b(0,y,w,0,0,0).slice(0,3)});
+ for(const [m,ps] of [[gav,meio(gav)],[pia[1],meio(pia[1])]])for(const [y,w] of ps)obra(m.nome,'aereo','uniao',3,m.pt(E,y,w),m.loc.v(-1,0,0));
  // ---- eletros e folgas
- const yd=yc-t-14,eletros={depurador:[107.2,yd,0,79.6,14,48],micro:[187+(WC-52)/2,y0,3,52,30,41],geladeira:[222,0,98,63,c.gel,63]};
- if(yd-87.5<65)avisos.push(`Do cooktop ao depurador ficam ${num(yd-87.5)} cm. O comum é pelo menos 65: suba os aéreos ou confira os manuais.`);
+ const yd=yc-t-14,eletros={depurador:[XD+(VAO-80)/2,yd,0,80,14,48],micro:[XC+(WC-MICRO[0])/2,yn,Dc-MICRO[2],...MICRO],geladeira:[222,0,98,63,c.gel,63]};
+ const lat=(Wi-MICRO[0])/2,sobe=y1-HK-yn-MICRO[1];
+ if(yd-GRANITO<60)avisos.push(`Do granito ao depurador ficam ${num(yd-GRANITO)} cm. O manual do Atlas pede de 60 a 90: suba os aéreos.`);
+ if(sobe<8)avisos.push(`Só ${num(sobe)} cm livres em cima do micro-ondas: baixe o piso dele ou aumente os aéreos.`);
+ if(yn-t-GRANITO<28)avisos.push(`Entre o granito e a coluna do micro-ondas ficam ${num(yn-t-GRANITO)} cm. Fica difícil usar a bancada ali.`);
  const fg=yg-t-c.gel;if(fg<5)avisos.push(`Só ${num(fg)} cm entre a geladeira e o armário de cima. Deixe a folga do manual, em geral 5 a 10 cm.`);
- const ft=c.teto-y1-t;if(ft<0)avisos.push(`A moldura passa do teto em ${num(-ft)} cm.`);else if(ft<8)avisos.push(`Só ${num(ft)} cm até o teto: confira o friso de gesso.`);
- if(y0-t-87.5<50)avisos.push(`Entre o granito e os aéreos ficam ${num(y0-t-87.5)} cm. O comum é de 50 a 60.`);
- const m={cfg:c,pecas,ferr,mods,eletros,avisos,med:{y0,y1,t,yc,yd,yg,Df,Dc,n,L,Wi,R,ft,fg,yn:y0-t}};
- detalha(m);return m;
+ const ft=c.teto-y1-t;if(ft<0)avisos.push(`A moldura passa do friso do teto em ${num(-ft)} cm.`);else if(ft<25)avisos.push(`Só ${num(ft)} cm até o friso: a parafusadeira não entra por cima. Prenda a chapa de cima por dentro das caixas.`);
+ if(yb-GRANITO<50)avisos.push(`Entre o granito e os aéreos ficam ${num(yb-GRANITO)} cm. O comum é de 50 a 60.`);
+ const m={cfg:c,pecas,ferr,mods,eletros,avisos,med:{y0,y1,t,yc,yd,yg,yn,Df,Dc,n,L,Wi,R,ft,fg,yb,XD,XC,XP,VAO,HK,lat,sobe}};
+ detalha(m);marcaPassos(m);m.obra=paraObra(m);return m;
+}
+
+// ---------- ordem de montagem. sel = peças que entram; vem = por onde entram (f frente, c cima, b baixo, d diagonal do canto)
+const deMod=(...n)=>p=>n.includes(p.mod),ePorta=p=>/^(Porta|Frente)/.test(p.nome),semPorta=f=>p=>f(p)&&!ePorta(p),nada=()=>false;
+const comeca=(mod,...ns)=>p=>p.mod===mod&&ns.some(n=>p.nome.startsWith(n));
+export const JUNTO=[
+ ['Confira a parede','Risque o nível nas três paredes. Marque o cano da torneira e o fio da tomada: ali não se fura.',[]],
+ ['Balcões do fundo','Gavetas e cooktop, depois o canto. Nivele nos pés e una, alinhados na frente. O de 125 cm leva 6 pés.',[[deMod('Gavetas e cooktop','Canto'),'f']]],
+ ['Balcões da pia e réguas','As réguas descem por cima, já juntas em L, e se prendem com cantoneiras por dentro do canto. Depois do granito não há acesso.',[[deMod('Pia','Porta-pano'),'f'],[deMod('Réguas'),'c']]],
+ ['Temperos','Na parede da geladeira, encostado na régua do canto.',[[deMod('Temperos'),'f']]],
+ ['Granito','Antes, prenda um sarrafo na parede do canto vazio, de 62 × 62 cm, para apoiar a pedra. Frontão até 6 cm, por causa da torneira.',[],'granito'],
+ ['Aéreo do canto','O resto se alinha por ele. Apoie em calços de {calco} cm sobre o granito e prenda pela travessa, por dentro.',[[semPorta(deMod('Aéreo do canto')),'f']]],
+ ['Aéreo das gavetas','Suba com a lateral do depurador já parafusada. Depois que o vizinho estiver no lugar, ela não entra.',[[p=>semPorta(deMod('Aéreo das gavetas'))(p)||comeca('Moldura do fundo','Lateral do depurador')(p),'f']]],
+ ['Aéreo do depurador','Suba com a chapa de baixo já parafusada e a passagem de 5 cm do cabo aberta com serra-copo.',[[p=>semPorta(deMod('Aéreo do depurador'))(p)||comeca('Moldura do fundo','Chapa em cima do depurador')(p),'f']]],
+ ['Coluna do micro-ondas','Monte inteira no chão, com a moldura. Suba em duas pessoas e prenda também por dentro do vizinho.',[[p=>semPorta(deMod('Coluna do micro-ondas'))(p)||p.mod==='Moldura da coluna','f']]],
+ ['Aéreo da ponta','Suba com o apoio da régua já parafusado. Prenda também na lateral da coluna, por dentro.',[[p=>semPorta(deMod('Aéreo da ponta'))(p)||p.nome==='Apoio da régua da parede','f']]],
+ ['Aéreos da pia','Primeiro o do canto. O segundo sobe com a lateral da moldura. Una os dois antes de apertar na parede.',[[semPorta(deMod('Aéreo da pia 1')),'f'],[p=>semPorta(deMod('Aéreo da pia 2'))(p)||comeca('Moldura da pia','Lateral da porta')(p),'f']]],
+ ['Aéreo da geladeira','Monte no chão, com a moldura. É fundo e baixo, puxa mais o parafuso: use as 4 buchas.',[[p=>semPorta(deMod('Aéreo da geladeira'))(p)||p.mod==='Moldura da geladeira','f']]],
+ ['Réguas dos aéreos','As duas do canto, juntas em L, se prendem pelo batente, por dentro. A da parede é aparada no vão e colada.',[[comeca('Réguas dos aéreos','Régua do canto'),'d'],[comeca('Réguas dos aéreos','Régua da parede'),'f']]],
+ ['Moldura','Chapas de cima parafusadas por cima, onde ninguém vê. As de baixo, por dentro, sem as prateleiras.',[[p=>/^Moldura d[oa] (fundo|pia)$/.test(p.mod)&&/^Chapa de cima/.test(p.nome),'c'],[p=>/^Moldura d[oa] (fundo|pia)$/.test(p.mod)&&/^Chapa de baixo/.test(p.nome),'b']]],
+ ['Portas','Coloque todas e só então regule a folga. O pistão da porta de cima vai por último.',[[p=>p.grupo==='aereo'&&ePorta(p),'f']]],
+ ['Rodapé','Encaixa nos pés com presilhas. Ponha depois de usar a pia por um dia: se pingar, você vê.',[],'rodape'],
+ ['Eletros','Depurador preso embaixo do armário dele, micro-ondas no nicho e geladeira com folga em volta.',[],'eletros']
+].map(([titulo,texto,grupos,extra])=>({titulo,texto,grupos,extra,sel:p=>grupos.some(([s])=>s(p))}));
+
+const pega=(f,p)=>{const k=EIX[f.eixo],a=f.c[k]-f.comp/2,z=f.c[k]+f.comp/2;return Math.min(z,p.box[k]+p.box[k+3])-Math.max(a,p.box[k])>.45&&[0,1,2].every(i=>i===k||f.c[i]>p.box[i]&&f.c[i]<p.box[i]+p.box[i+3])};
+function marcaPassos(m){ // passo = quando entra. chao = junta peças que sobem juntas, então se aperta antes de subir
+ const grupo=new Map();JUNTO.forEach((s,i)=>s.grupos.forEach(([f],g)=>m.pecas.forEach(p=>{if(!grupo.has(p)&&f(p))grupo.set(p,[i,g])})));
+ for(const f of m.ferr.filter(f=>f.cab)){const l=m.pecas.filter(p=>pega(f,p)).map(p=>grupo.get(p));f.passo=Math.max(...l.map(g=>g[0]));f.chao=!!f.banca||f.tipo!=='parede'&&l.every(g=>g[0]===l[0][0]&&g[1]===l[0][1])}
+}
+export function parafusos(m,i){ // resumo do passo i para a tela
+ const N=[['de 30 mm','moldura','uniao'],['de 35 mm','longo'],['de 50 mm','m50'],['na parede','parede']],bal=JUNTO[i].grupos.some(([f])=>m.pecas.some(p=>p.grupo==='balcao'&&f(p)));
+ const conta=chao=>N.map(([n,...t])=>[m.ferr.filter(f=>f.cab&&f.passo===i&&f.chao===chao&&t.includes(f.tipo)).length,n]).filter(([q])=>q).map(([q,n])=>q+' '+n).join(', ').replace(/, ([^,]*)$/,' e $1');
+ const a=conta(true),b=conta(false);return a||b?'Parafusos '+[a&&`${bal?'na bancada':'antes de subir'}: ${a}.`,b&&`${a?'No':'no'} lugar: ${b}.`].filter(Boolean).join(' '):'';
+}
+
+// ---------- dados para o dia da obra
+export const KG={18:13.2,6:4.8}; // kg por m² de MDF
+export const peso=ps=>ps.reduce((a,p)=>a+p.C*p.L/1e6*KG[p.esp],0);
+export function barras(cortes,tam=300,serra=.4){ // corte do puxador em barras de 3 m
+ const l=[];for(const c of [...cortes].sort((a,b)=>b.cm-a.cm)){let b=l.find(b=>b.sobra>=c.cm+serra);if(!b)l.push(b={cortes:[],sobra:tam});b.cortes.push(c);b.sobra-=c.cm+serra}return l;
+}
+function paraObra(m){
+ const {med}=m,mod=Object.fromEntries(m.mods.map(x=>[x.chave,x])),par={x:'Fundo',z:'Pia',g:'Geladeira'};
+ const furos=m.ferr.filter(f=>f.tipo==='parede').map(f=>{const fr=mod[f.mod].frente,k=fr[2]?'x':fr[0]>0?'z':'g';return {parede:par[k],mod:f.mod,canto:r1(k==='x'?f.cab[0]:f.cab[2]),chao:r1(f.cab[1])}});
+ const cj=[['Aéreo do canto'],['Aéreo das gavetas','Lateral do depurador'],['Aéreo do depurador','Chapa em cima do depurador'],['Coluna do micro-ondas','Moldura da coluna'],['Aéreo da ponta'],['Aéreo da pia 1'],['Aéreo da pia 2','Lateral da porta'],['Aéreo da geladeira','Moldura da geladeira']];
+ const pesos=cj.map(([a,...mais])=>{const ps=m.pecas.filter(p=>p.mod===a&&!ePorta(p)||mais.some(n=>p.mod===n||p.mod!==a&&p.nome.startsWith(n)&&/^Moldura/.test(p.mod))),[w,h,d]=mod[a].med,cheio=peso(m.pecas.filter(p=>p.mod===a||ps.includes(p)))+w*d/1e4*65*(h>50?3:h>30?2:1)+(a.startsWith('Coluna')?16:0),n=m.ferr.filter(f=>f.tipo==='parede'&&(f.mod===a||mais.includes(f.mod))).length;const base=Math.min(...m.pecas.filter(p=>p.mod===a).map(p=>p.box[1])),y=a==='Aéreo do depurador'?med.yc-med.t:a.startsWith('Coluna')?med.yn-med.t:a.endsWith('geladeira')?med.yg-med.t:base;
+  return {nome:a,sobe:peso(ps),cheio,n,calco:r1(a.endsWith('geladeira')?y:y-GRANITO),chao:a.endsWith('geladeira')}});
+ const eletrica=[
+  ['Depurador','Depurador','Fundo',med.XC-13,med.yc+12,'10 A, dentro do armário dele. O cabo desce pela passagem de 5 cm.'],
+  ['Micro-ondas','Micro-ondas','Fundo',med.XP-12,Math.min(med.yn+38,med.y1-med.HK-6),'20 A, só para ele. Fica acima do aparelho: atrás não cabe o plugue.'],
+  ['Bancada, lado das gavetas','Bancada','Fundo',84,110,'Dupla, 20 A.'],
+  ['Bancada, lado direito','Bancada','Fundo',206,110,'Dupla, 20 A. Fica embaixo da coluna.'],
+  ['Acendimento do cooktop','Cooktop','Fundo',178,60,'10 A, dentro do balcão. O fundo do móvel precisa de um furo aqui.'],
+  ['Geladeira','Geladeira','Geladeira',90,110,'No vão entre os temperos e ela, para alcançar sem arrastar.']
+ ].map(([nome,curto,parede,canto,chao,nota])=>({nome,curto,parede,canto:r1(canto),chao:r1(chao),nota}));
+ const nomeP=f=>{const p=m.pecas.filter(p=>p.mod===f.mod&&ePorta(p)).sort((a,b)=>{const d=q=>Math.hypot(...[0,1,2].map(i=>q.box[i]+q.box[i+3]/2-f.box[i]-f.box[i+3]/2));return d(a)-d(b)})[0];return p?p.nome:''};
+ const cortes=g=>m.ferr.filter(f=>f.tipo==='puxador'&&f.grupo===g).map(f=>({cm:r1(Math.max(f.box[3],f.box[5])),de:f.mod+' · '+nomeP(f)}));
+ const bal=barras(cortes('balcao')),todas=(()=>{const l=bal.map(b=>({cortes:[],sobra:b.sobra,usada:true}));for(const c of cortes('aereo').sort((a,b)=>b.cm-a.cm)){let b=l.find(b=>b.sobra>=c.cm+.4);if(!b)l.push(b={cortes:[],sobra:300});b.cortes.push(c);b.sobra-=c.cm+.4}return l})();
+ return {furos,pesos,eletrica,puxadores:{balcao:bal,aereo:todas}};
 }
 
 // ---------- desenho de cada peça: C1 na frente, L2 na outra borda, furos vistos por dentro (padrão Corte Cloud)
@@ -157,12 +254,14 @@ function detalha(m){
   else if(p.mat==='moldura')f.push(...(/engrosso|2ª/.test(p.nome)?[]:p.nome==='Travessa do nicho'?['C1','C2']:/^Lateral/.test(p.nome)?['C1','L1','L2']:['C1']));
   else if(/^Lateral/.test(p.nome))f.push('C1','L1','L2');
   else if(/^(Base|Tampo|Prateleira|Divisória|Travessa d|Contra|Batente)/.test(p.nome))f.push('C1');
+  // em 36 mm a borda à vista leva uma fita só, de 45 mm, colada depois do engrosso
+  if(p.mat==='moldura'&&m.cfg.t===36&&p.nome!=='Travessa do nicho'){if(!/engrosso|2ª/.test(p.nome))p.larga=f.join(' ');f.length=0}
   p.fita=f.join(' ');
  }
  const furo=(p,x,y,d,prof,tipo,face)=>{x=r1(x);y=r1(y);if(!p.furos.some(f=>f.tipo===tipo&&f.face===face&&Math.hypot(f.x-x,f.y-y)<.3))p.furos.push({x,y,d,prof,tipo,face})};
  const por={};for(const p of m.pecas)(por[p.mod]??=[]).push(p);
  for(const f of m.ferr){
-  if(['moldura','uniao','parede','comprar','puxador','furo'].includes(f.tipo)&&f.tipo!=='furo')continue;
+  if(['moldura','longo','m50','uniao','parede','comprar','puxador','pistao'].includes(f.tipo)||f.obra)continue;
   for(const p of por[f.mod]||[]){
    if(f.comp){
     const k=EIX[f.eixo],a=f.c[k]-f.comp/2,z=f.c[k]+f.comp/2,b0=p.box[k],b1=b0+p.box[k+3],ov=Math.min(z,b1)-Math.max(a,b0);
@@ -174,6 +273,7 @@ function detalha(m){
      else if(f.tipo==='cavilha')furo(p,x,y,8,11,'cavilha',lado);
      else if(f.tipo==='dobradica')/^Porta/.test(p.nome)&&furo(p,x,y,35,12.5,'dobradiça 35','int');
      else if(f.tipo==='furo')furo(p,x,y,100,18,'esgoto','int');
+     else if(f.tipo==='passagem')furo(p,x,y,50,p.esp,'passagem','int');
     }else if(dirU){const c1=x<p.L/2;f.tipo==='parafuso'?furo(p,c1?0:p.L,y,3,15,'parafuso topo',c1?'C1':'C2'):f.tipo==='cavilha'&&furo(p,c1?0:p.L,y,8,20,'cavilha',c1?'C1':'C2')}
     else if(dirV){const l2=y<p.C/2;f.tipo==='parafuso'?furo(p,x,l2?0:p.C,3,15,'parafuso topo',l2?'L2':'L1'):f.tipo==='cavilha'&&furo(p,x,l2?0:p.C,8,20,'cavilha',l2?'L2':'L1')}
    }else if(f.tipo==='cantoneira'||f.tipo==='trilho'){
@@ -189,6 +289,9 @@ function detalha(m){
   // calço da dobradiça: 37 mm da frente, ±16
   if(f.tipo==='dobradica'&&f.comp){
    const door=(por[f.mod]||[]).find(p=>/^Porta/.test(p.nome)&&p.furos.some(q=>{const w=p.loc(f.c);return q.tipo==='dobradiça 35'&&Math.hypot(q.x-w[0],q.y-w[1])<1}));if(!door)continue;
+   if(door.nome==='Porta basculante'){ // calço no tampo, a 37 mm da frente
+    const tp=por[f.mod].find(p=>p.nome==='Tampo'),iu=door.fr[2]?0:2;for(const k of [1.6,-1.6]){const q=[...f.c];q[iu]+=k;furo(tp,37,tp.loc(q)[1],3,10,'calço dobradiça','int')}
+    door.sobe=true;continue}
    const iu=door.pos.U.findIndex(Boolean),alvo=(por[f.mod]||[]).filter(p=>/^(Lateral (d|e)\w+$|Divisória)/.test(p.nome)).map(p=>({p,d:Math.abs(centro(p.box)[iu]-f.c[iu])})).sort((a,b)=>a.d-b.d)[0];
    if(alvo&&alvo.d<4)for(const k of [1.6,-1.6]){const q=[...f.c];q[1]+=k;const [,y,z]=alvo.p.loc(q);furo(alvo.p,37,y,3,10,'calço dobradiça',z<9?'int':'ext')}
    door.dob=(f.c[iu]<centro(door.box)[iu])?-1:1;
@@ -218,14 +321,15 @@ export function chapas(ps){ // encaixe em faixas, 2750 × 1850, serra de 4 mm: s
  const cheio=ch.length;return {n:cheio?cheio-1+Math.min(1,Math.ceil(ch[cheio-1]/H*2)/2):0,area:ps.reduce((a,p)=>a+p.C*p.L/1e6,0)};
 }
 export function totais(m,grupos){
- const ps=m.pecas.filter(p=>grupos.includes(p.grupo)),mat={},fer={},fita={};
- for(const p of ps){const k=material(p,m.cfg);(mat[k]??=[]).push(p);for(const b of p.fita.split(' ').filter(Boolean)){const q=k.replace(/ \d+ mm/,'');fita[q]=(fita[q]||0)+(b[0]==='C'?p.C:p.L)/1000}}
- const N={parafuso:'Parafuso 4,0×35 das caixas',cavilha:'Cavilha 8×30',cantoneira:'Cantoneira 2 furos',moldura:'Parafuso 4,0×30 da moldura',uniao:'Parafuso 4,0×30 para unir caixas',parede:'Parafuso 5×60 com bucha 8'};
+ const ps=m.pecas.filter(p=>grupos.includes(p.grupo)),mat={},fer={},fita={};let larga=0;
+ for(const p of ps){const k=material(p,m.cfg);(mat[k]??=[]).push(p);const q=k.replace(/ \d+ mm/,''),borda=b=>(b[0]==='C'?p.C:p.L)/1000;
+  for(const b of p.fita.split(' ').filter(Boolean))fita[q]=(fita[q]||0)+borda(b);for(const b of (p.larga||'').split(' ').filter(Boolean))larga+=borda(b)}
+ const N={parafuso:'Parafuso 4,0×35',longo:'Parafuso 4,0×35',cavilha:'Cavilha 8×30',cantoneira:'Cantoneira 2 furos',moldura:'Parafuso 4,0×30, moldura e união',uniao:'Parafuso 4,0×30, moldura e união',m50:'Parafuso 4,0×50, moldura de 36',parede:'Parafuso 6×90 com bucha 10',pistao:'Pistão a gás'};
  for(const f of m.ferr.filter(f=>grupos.includes(f.grupo))){
   if(f.tipo==='dobradica'&&f.comp)fer['Dobradiça 35 mm']=(fer['Dobradiça 35 mm']||0)+1;
   else if(f.tipo==='puxador')fer['Puxador perfil, metros']=(fer['Puxador perfil, metros']||0)+Math.max(f.box[3],f.box[5])/100;
   else if(f.tipo==='trilho')fer['Corrediça, par']=(fer['Corrediça, par']||0)+.5;
-  else if(N[f.tipo])fer[N[f.tipo]]=(fer[N[f.tipo]]||0)+1;
+  else if(N[f.tipo]){const n=N[f.tipo]+(f.forca?` ${f.forca} N`:'');fer[n]=(fer[n]||0)+1}
  }
- return {n:ps.length,mat:Object.fromEntries(Object.entries(mat).map(([k,v])=>[k,chapas(v)])),fer,fita};
+ return {n:ps.length,mat:Object.fromEntries(Object.entries(mat).map(([k,v])=>[k,chapas(v)])),fer,fita,larga};
 }

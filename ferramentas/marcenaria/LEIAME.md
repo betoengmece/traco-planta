@@ -49,7 +49,20 @@ Parafusos chatos 4,0×16, 4,0×25 e 4,0×35 e cavilha 8×30 em pacote de 100. Pu
 
 ## Cozinha completa (`dist/conjunto.mjs` e `dist/conjunto-modelo.mjs`)
 
-Abre com `?conjunto=1`. Junta os balcões do serviço 24891055 (`raiox12.mjs`) com aéreos e moldura (tamponamento) de projeto nosso. `node ferramentas/marcenaria/teste_conjunto.mjs` confere medidas, colisões e o par de cada furo.
+Abre com `?conjunto=1`. Junta os balcões do serviço 24891055 (`raiox12.mjs`) com aéreos e moldura (tamponamento) de projeto nosso. O modelo guarda também a ordem de montagem (`JUNTO`), o que existe na parede da pia (`PONTOS`, `PROIBIDO`, medido em fotos) e os dados da aba Obra (`m.obra`).
+
+`node ferramentas/marcenaria/teste_conjunto.mjs` roda em 5 configurações e confere:
+- medidas, eixos, colisões e o par de cada furo;
+- nenhuma peça sem fixação, nenhum parafuso saindo do outro lado, batendo em outro ou embaixo do calço da dobradiça;
+- parafusos de parede fora do cano, do fio e do rejunte;
+- cada grupo entrando pelo lado previsto (`f` frente, `c` cima, `b` baixo, `d` diagonal) sem bater no que já está no lugar;
+- espaço livre atrás de cada parafuso para a parafusadeira;
+- portas abrindo 95° ou mais.
+
+Regras e suposições
 - Aéreos: 18 mm, fundo 6 em rasgo, 32 de profundidade (45 na coluna do micro-ondas e na geladeira). Portas 2 mm à frente da caixa; a moldura avança 20 mm e fica rente.
-- Suposições a medir: teto 250, geladeira 180, depurador 80 × 14, micro-ondas 52 × 30.
-- O arquivo JSON leva só aéreos e moldura; ainda não foi carregado no Corte Cloud.
+- Parafuso de parede 6×90 com bucha 10: atravessa o fundo e a travessa. Todos a 208,2 cm do chão na medida padrão.
+- Vão do depurador 81 cm, para aparelho de 80. O armário dele tem uma porta que abre para cima, com pistão (tabela FGV).
+- `cab` = parafuso posto na obra; `chao` = apertado antes de subir; `banca` = apertado na bancada.
+- A medir: teto 270 (foto), geladeira 180, depurador 80 × 14, micro-ondas 53,9 × 30 × 42,4.
+- O arquivo JSON leva só aéreos e moldura, sem a passagem do cabo; ainda não foi carregado no Corte Cloud.
