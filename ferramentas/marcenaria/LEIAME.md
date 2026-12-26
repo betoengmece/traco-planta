@@ -75,3 +75,12 @@ Regras e suposições
 - Dois arquivos JSON, balcões e aéreos com moldura, sem a passagem do cabo; ainda não foram carregados no Corte Cloud.
 
 Orçamento dos balcões com canto e fundos: serviço 24896692 (Modullar, 24/12/2026), R$ 3.304,74, 77 peças, não autorizado. As peças com menos de 200 mm dos temperos e do porta-pano foram sem usinagem.
+
+## Depois do orçamento 24896692 (26/12/2026)
+
+`modelo({folgas:true})`, usado na Cozinha completa. São 78 peças; o preço ainda não foi refeito.
+- Montante central na pia, 664 × 100, a 106,1 cm do canto, com pé embaixo; os pés do meio foram para baixo do outro montante. Conta de resistência no 3D Builds: com pedra de 20 mm passa 50 kg na borda e reprova 100 kg.
+- Prateleiras com 2 mm a menos: a lista do Corte Cloud traz a prateleira do tamanho exato do vão (776 e 929).
+- Fundos das caixas com 2 mm a menos na largura. O rasgo da gaveta tem 8 mm e o fundo dela entra 7,5, então a gaveta já tem 1 mm de folga e ficou igual. A profundidade do rasgo das caixas não aparece nas preferências.
+- Canto da geladeira com 95 cm: sobram 3 cm na parede do fundo.
+- Rascunho no Corte Cloud: serviço 24899062, cópia ainda sem as mudanças. O editor de módulos precisa de WebGL.

@@ -1,15 +1,17 @@
 // Raio-x da opção 12: as 72 peças do serviço 24891055 do Corte Cloud, em cm, no lugar de cada módulo.
 // Medidas das peças: lista do serviço. Posição dos furos: regra dos módulos lidos na Marcenaria.
+// folgas: montante no meio da pia, 2 mm a menos em prateleira e fundo, e canto da geladeira com 95 cm em vez de 96,5.
 // canto: o balcão da pia vai até o canto. fundos: fundo também no porta-pano e nos temperos. Sem os dois, é o serviço como foi orçado.
 const E=1.8,CH=15,H=70;
-export function modelo({canto=false,fundos=false}={}){
+export function modelo({canto=false,fundos=false,folgas=false}={}){
+ const J=folgas?.2:0,WC=folgas?95:96.5; // J = folga total na largura
  const pecas=[],ferr=[];
  // Local de cada módulo: u = largura, y = altura, w = profundidade a partir da parede.
  const fundo=x0=>({b:(u,y,w,a,h,c)=>[x0+u,y,w,a,h,c],eixo:{u:'x',w:'z',y:'y'}});
  const esq=z0=>({b:(u,y,w,a,h,c)=>[w,y,z0+u,c,h,a],eixo:{u:'z',w:'x',y:'y'}});
  const dir=z0=>({b:(u,y,w,a,h,c)=>[285-w-c,y,z0+u,c,h,a],eixo:{u:'z',w:'x',y:'y'}});
  function modulo(mod,loc,W,manual=[],frape=''){
-  const p=(nome,C,L,u,y,w,a,h,c,mat='caixa')=>{pecas.push({mod,nome,C,L,box:loc.b(u,y,w,a,h,c),mat:nome===frape?'frente':mat,manual:manual.includes(nome.replace(/ \d$/,''))})};
+  const r=v=>Math.round(v*100)/100,p=(nome,C,L,u,y,w,a,h,c,mat='caixa')=>{pecas.push({mod,nome,C:r(C),L:r(L),box:loc.b(u,y,w,a,h,c),mat:nome===frape?'frente':mat,manual:manual.includes(nome.replace(/ \d$/,''))})};
   const cx=(tipo,u,y,w,a,h,c)=>ferr.push({mod,tipo,box:loc.b(u,y,w,a,h,c)});
   const cil=(tipo,d,comp,eixo,u,y,w)=>{const c=loc.b(u,y,w,0,0,0);ferr.push({mod,tipo,d,comp,eixo:loc.eixo[eixo],c:c.slice(0,3)})};
   // Junta em u: s=1 a lateral fica antes da peça, s=-1 depois. face = face de fora da lateral.
@@ -20,14 +22,14 @@ export function modelo({canto=false,fundos=false}={}){
    for(const y of [CH+.3+10,CH+.3+C/10-10]){cil('dobradica',3.5,1.3,'w',lado==='a'?u+2.15:u+larg-2.15,y,55.65);
     cx('dobradica',lado==='a'?u+1.6:u+larg-2.8,y-.6,48.5,1.2,1.2,6.5)}
   };
-  const prateleira=(nome,u,L,y)=>{p(nome,L*10,443.3,u,y,3.67,L,E,44.33);
+  const prateleira=(nome,u,L,y)=>{p(nome,(L-J)*10,443.3,u+J/2,y,3.67,L-J,E,44.33);
    for(const a of [u,u+L-1.5])for(const w of [8,42]){cx('cantoneira',a,y-1.5,w,1.5,1.5,1.2)}};
   function caixa(comFundo,espelho,cor='caixa'){
    // No Corte Cloud, a lateral direita é a que fica à esquerda de quem olha o móvel de frente.
    const [d,e]=espelho?['esquerda','direita']:['direita','esquerda'], I=W-2*E,A=comFundo?51.33:55;
    p('Lateral '+d,700,550,0,CH,0,E,H,55);p('Lateral '+e,700,550,W-E,CH,0,E,H,55);
    p('Base',I*10,550,E,CH,0,I,E,55);p('Travessa dianteira',I*10,90,E,CH+H-E,46,I,E,9);p('Travessa traseira',I*10,100,E,CH+H-10,0,I,10,E);
-   if(comFundo)p('Fundo',689.5,(I+1.5)*10,E-.75,CH+1.05,1.85,I+1.5,68.95,E,cor);
+   if(comFundo)p('Fundo',689.5,(I+1.5-J)*10,E-.75+J/2,CH+1.05,1.85,I+1.5-J,68.95,E,cor);
    for(const [f,s] of [[0,1],[W,-1]]){
     for(const [w,t] of [[3.7,'S'],[5.7,'K'],[A/2-1,'S'],[A/2+1,'K'],[A-5.7,'K'],[A-3.7,'S']])junta(t,f,s,CH+E/2,55-w);
     junta('S',f,s,CH+H-E/2,52.8);junta('K',f,s,CH+H-E/2,48.2);
@@ -54,13 +56,14 @@ export function modelo({canto=false,fundos=false}={}){
   m.porta('Porta direita',39.775,44.9,'a');m.porta('Porta esquerda',39.775,84.925,'b')}
  {const k=canto?62:0,m=modulo('Pia',esq(62-k),90+k);m.caixa(true,true);m.cil('furo',10,2.1,'w',40+k,48,2.75);m.porta('Porta esquerda',44.55,k+.3,'a');m.porta('Porta direita',44.55,k+45.15,'b');
   if(canto){ // montante segura a porta; fechamento tapa a frente que fica atrás das gavetas. Em frapê: cabem na sobra da chapa
-   m.p('Montante',664,100,k,CH+E,45,E,66.4,10,'frente');m.p('Fechamento do canto',664,602,E,CH+E,53.2,k-E,66.4,E,'frente');m.p('Prateleira do canto',602,443.3,E,CH+34,3.67,k-E,E,44.33,'frente');
+   m.p('Montante',664,100,k,CH+E,45,E,66.4,10,'frente');m.p('Fechamento do canto',664,602,E,CH+E,53.2,k-E,66.4,E,'frente');m.p('Prateleira do canto',602-J*10,443.3,E+J/2,CH+34,3.67,k-E-J,E,44.33,'frente');
+   if(folgas){m.p('Montante central',664,100,106.1,CH+E,45,E,66.4,10,'frente');for(const y of [CH+1.75,CH+H-1.75])for(const w of [47.5,52.5])m.cil('parafuso',.4,3.5,'y',107,y,w)}
    for(const y of [CH+1.75,CH+H-1.75]){for(const w of [47.5,52.5])m.cil('parafuso',.4,3.5,'y',k+E/2,y,w);for(const u of [10,32,54])m.cil('parafuso',.4,3.5,'y',u,y,54.1)}
    for(const [u,w] of [[E,8],[E,42],[k-1.5,46],[50,3.67]])m.cx('cantoneira',u,CH+32.5,w,1.5,1.5,1.2)}}
  {const m=modulo('Porta-pano',esq(152),15,['Base','Travessa dianteira','Travessa traseira'],'Lateral direita');m.caixa(fundos,true,'frente');m.porta('Porta direita',14.4,.3,'b');
   m.cx('comprar',E,62,10,1.3,3.5,43.5);for(const [u,y] of [[4,60],[6.3,64],[8.6,60]])m.cil('comprar',.8,43,'w',u,y,32);m.cx('comprar',3.1,59,52.5,6.5,6,.6)}
- {const m=modulo('Canto',fundo(187),96.5);m.caixa(true);m.prateleira('Prateleira',E,92.9,CH+34);m.porta('Porta direita',35.6,.3,'a');
-  m.p('Fechamento',700,603,36.2,CH,55,60.3,H,E,'frente');m.p('Vista do fechamento',700,60,41.2,CH,56.8,E,H,6,'frente');
+ {const m=modulo('Canto',fundo(187),WC);m.caixa(true);m.prateleira('Prateleira',E,WC-2*E,CH+34);m.porta('Porta direita',35.6,.3,'a');
+  m.p('Fechamento',700,(WC-36.2)*10,36.2,CH,55,WC-36.2,H,E,'frente');m.p('Vista do fechamento',700,60,41.2,CH,56.8,E,H,6,'frente');
   m.p('Batente',664,70,36.2,CH+E,48,E,66.4,7);m.p('Apoio do batente',664,70,38,CH+E,53.2,7,66.4,E)}
  {const m=modulo('Temperos',dir(63),20,['Base','Travessa dianteira','Travessa traseira','Contra frente gaveta','Contra fundo gaveta','Frente do temperos'],'Lateral esquerda'),g=fundos?[49.83,9.5,11.6,47.73,45]:[53.5,9.5,11.6,51.4,50];m.caixa(fundos,false,'frente'); // com fundo, a gaveta encurta e usa corrediça de 45
   m.gaveta(1,E,18.2,48,10,...g);m.gaveta(2,E,18.2,18.5,10,...g);
