@@ -2,8 +2,9 @@
 // Medidas das peças: lista do serviço. Posição dos furos: regra dos módulos lidos na Marcenaria.
 // folgas: montante no meio da pia, 2 mm a menos em prateleira e fundo, e canto da geladeira com 95 cm em vez de 96,5.
 // canto: o balcão da pia vai até o canto. fundos: fundo também no porta-pano e nos temperos. Sem os dois, é o serviço como foi orçado.
+// emL: sem os temperos; o armário do canto ganha duas portas de 39,5 (cabem abertas antes da geladeira) e um fechamento até a parede.
 const E=1.8,CH=15,H=70;
-export function modelo({canto=false,fundos=false,folgas=false}={}){
+export function modelo({canto=false,fundos=false,folgas=false,emL=false}={}){
  const J=folgas?.2:0,WC=folgas?95:96.5; // J = folga total na largura
  const pecas=[],ferr=[];
  // Local de cada módulo: u = largura, y = altura, w = profundidade a partir da parede.
@@ -66,13 +67,19 @@ export function modelo({canto=false,fundos=false,folgas=false}={}){
    for(const [u,w] of [[E,8],[E,42],[k-1.5,46],[50,3.67]])m.cx('cantoneira',u,CH+32.5,w,1.5,1.5,1.2)}}
  {const m=modulo('Porta-pano',esq(152),15,['Base','Travessa dianteira','Travessa traseira'],'Lateral direita');m.caixa(fundos,true,'frente');m.porta('Porta direita',14.4,.3,'b');
   m.cx('comprar',E,62,10,1.3,3.5,43.5);for(const [u,y] of [[4,60],[6.3,64],[8.6,60]])m.cil('comprar',.8,43,'w',u,y,32);m.cx('comprar',3.1,59,52.5,6.5,6,.6)}
- {const m=modulo('Canto',fundo(187),WC);m.caixa(true);m.prateleira('Prateleira',E,WC-2*E,CH+34);m.porta('Porta direita',35.6,.3,'a');
+ {const m=modulo('Canto',fundo(187),WC);m.caixa(true);m.prateleira('Prateleira',E,WC-2*E,CH+34);
+  if(emL){m.porta('Porta direita',39.5,.3,'a');m.porta('Porta esquerda',39.5,40.1,'b');
+   m.p('Fechamento',700,190,79.9,CH,55,98-79.9,H,E,'frente');pecas.at(-1).aparar='Vem com 190 mm para aparar na obra, no vão que sobrar até a parede (uns 181).';
+   m.p('Montante',664,70,78.1,CH+E,48,E,66.4,7);m.p('Apoio do fechamento',664,70,79.9,CH+E,53.2,7,66.4,E)}
+  else{m.porta('Porta direita',35.6,.3,'a');
   m.p('Fechamento',700,(WC-36.2)*10,36.2,CH,55,WC-36.2,H,E,'frente');m.p('Vista do fechamento',700,60,41.2,CH,56.8,E,H,6,'frente');
-  m.p('Batente',664,70,36.2,CH+E,48,E,66.4,7);m.p('Apoio do batente',664,70,38,CH+E,53.2,7,66.4,E)}
- {const m=modulo('Temperos',dir(63),20,['Base','Travessa dianteira','Travessa traseira','Contra frente gaveta','Contra fundo gaveta','Frente do temperos'],'Lateral esquerda'),g=fundos?[49.83,9.5,11.6,47.73,45]:[53.5,9.5,11.6,51.4,50];m.caixa(fundos,false,'frente'); // com fundo, a gaveta encurta e usa corrediça de 45
+  m.p('Batente',664,70,36.2,CH+E,48,E,66.4,7);m.p('Apoio do batente',664,70,38,CH+E,53.2,7,66.4,E)}}
+ if(!emL){const m=modulo('Temperos',dir(63),20,['Base','Travessa dianteira','Travessa traseira','Contra frente gaveta','Contra fundo gaveta','Frente do temperos'],'Lateral esquerda'),g=fundos?[49.83,9.5,11.6,47.73,45]:[53.5,9.5,11.6,51.4,50];m.caixa(fundos,false,'frente'); // com fundo, a gaveta encurta e usa corrediça de 45
   m.gaveta(1,E,18.2,48,10,...g);m.gaveta(2,E,18.2,18.5,10,...g);
   m.porta('Frente do temperos',19.4,.3)}
  pecas.push({mod:'Réguas',nome:'Régua 1',C:700,L:52,box:[55,CH,56.8,E,H,5.2],mat:'frente'},{mod:'Réguas',nome:'Régua 2',C:700,L:70,box:[55,CH,55,7,H,E],mat:'frente'});
+ // Calço em pé no fundo do vão de 7 cm: liga o gaveteiro ao balcão da pia. 1 mm a menos para o móvel deslizar.
+ if(emL&&canto)pecas.push({mod:'Réguas',nome:'Calço do vão',C:700,L:69,box:[55.1,CH,5,6.9,H,E],mat:'caixa'});
  return {pecas,ferr};
 }
 

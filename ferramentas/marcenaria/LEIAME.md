@@ -69,7 +69,7 @@ Regras e suposições
 - Aéreos a 165 cm do chão, 18 mm, fundo 6 em rasgo, 32 de profundidade (45 na coluna do micro-ondas e na geladeira). Portas 2 mm à frente da caixa; a moldura avança 20 mm e fica rente.
 - Parafuso de parede 6×90 com bucha 10: atravessa o fundo e a travessa. Todos na mesma altura, 6,8 cm abaixo do topo das caixas.
 - Depurador de 80 × 14 num vão de 81, com a base alinhada à dos aéreos, entre 70 e 80 cm do granito. A porta dele só abre para cima se o topo ficar até 216 cm; acima disso são duas.
-- Micro-ondas com até 30 cm livres em cima. Armário da geladeira com 8 cm de folga sobre ela, de 25 a 45 de altura.
+- Micro-ondas a 118 cm do chão, com 30 cm livres em cima; acima deles, prateleira aberta de 20 cm. Armário da geladeira com 8 cm de folga sobre ela, de 25 a 45 de altura.
 - `cab` = parafuso posto na obra; `chao` = apertado antes de subir; `banca` = apertado na bancada.
 - A medir: teto 270 (foto), geladeira 180, depurador 80 × 14, micro-ondas 53,9 × 30 × 42,4.
 - Dois arquivos JSON, balcões e aéreos com moldura, sem a passagem do cabo; ainda não foram carregados no Corte Cloud.
@@ -86,3 +86,10 @@ Orçamento dos balcões com canto e fundos: serviço 24896692 (Modullar, 24/12/2
 - Rascunho no Corte Cloud: serviço 24899062, cópia ainda sem as mudanças. O editor de módulos precisa de WebGL.
 
 Janela no fundo da pia: abertura de 30 × 30 cm em volta do esgoto (medido com trena: 102 cm do canto, 48 cm do chão), cortada em casa. Tampa de 36 × 36 cm por dentro, com 4 parafusos e furo de 6 cm para o cano. O fundo é pedido inteiro; a tampa é uma peça a mais (79 no total dos balcões).
+
+Bancada em L (26/12/2026), `modelo({emL:true})`, sempre ligado na Cozinha completa. Balcões: 63 peças.
+- Saiu o porta-tempero e o braço de pedra de 59 × 27 cm. O armário do canto tem duas portas de 39,5 cm e um fechamento de uns 18 cm até a parede, pedido com 19 para aparar.
+- A porta aberta chega a 96,3 cm da parede do fundo e a geladeira começa a 98: sobra 1,7 cm. Depende da geladeira de 63 × 63, ainda não medida.
+- Calço do vão, 700 × 69: em pé no fundo do vão de 7 cm entre a pia e o gaveteiro, com 3 parafusos por dentro de cada móvel.
+- Nicho do micro-ondas com piso a 118 cm (28,7 livres sobre o granito), prateleira a 178 e armário de 35 cm de altura em cima, em vez de 45.
+- Forno elétrico: fora do projeto.

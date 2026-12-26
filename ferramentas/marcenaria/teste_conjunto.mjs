@@ -1,11 +1,11 @@
 // Confere a Cozinha completa: medidas, colisões, furos, giro das portas, ordem de montagem e parafusos. Uso: node ferramentas/marcenaria/teste_conjunto.mjs [-v]
-import {cozinha,totais,JUNTO,PROIBIDO,JUNTAS} from '../../dist/conjunto-modelo.mjs';
+import {cozinha,PEDRA,totais,JUNTO,PROIBIDO,JUNTAS} from '../../dist/conjunto-modelo.mjs';
 let erros=0;const erro=(...a)=>{erros++;console.log(...a)},V=process.argv.includes('-v'),EIX={x:0,y:1,z:2};
 const nome=p=>p.mod+' · '+p.nome,sobra=(a,b)=>[0,1,2].map(k=>Math.min(a[k]+a[k+3],b[k]+b[k+3])-Math.max(a[k],b[k]));
 const dentro=(b,p,f=0)=>[0,1,2].every(i=>p[i]>b[i]-f&&p[i]<b[i]+b[i+3]+f);
 const move=(b,d,k)=>b.map((v,i)=>i<3?v+d[i]*k:v),varre=(b,d,k)=>{const c=move(b,d,k);return [0,1,2].map(i=>Math.min(b[i],c[i])).concat([0,1,2].map(i=>b[i+3]+Math.abs(d[i]*k)))};
 const PAREDES=[{nome:'parede da pia',box:[-5,0,0,5,270,170]},{nome:'parede da geladeira',box:[285,0,0,5,270,166]},{nome:'parede do fundo',box:[-5,0,-5,295,270,5]},{nome:'chão',box:[0,-5,0,285,5,200]}];
-const GRANITO=[[0,85,0,285,2.5,58],[0,85,58,58,2.5,111],[226,85,58,59,2.5,27]].map(box=>({nome:'granito',box}));
+const GRANITO=PEDRA.map(box=>({nome:'granito',box}));
 for(const cfg of [{},{t:36},{canto:'vazio'},{y0:145},{y0:145,canto:'vazio',t:36},{y0:150,H:80,t:36,teto:280},{H:60},{H:85,yn:140,teto:300},{y0:180,H:60,teto:290},{y0:155,gel:170}]){
  const m=cozinha(cfg),{pecas}=m,mod=Object.fromEntries(m.mods.map(x=>[x.chave,x]));
  for(const p of pecas){
@@ -63,7 +63,8 @@ for(const cfg of [{},{t:36},{canto:'vazio'},{y0:145},{y0:145,canto:'vazio',t:36}
   for(const f of ob.filter(f=>!f.feito&&f.mod&&passo.some(p=>p.mod===f.mod||pega(f,p)))){
    const l=pecas.filter(p=>pega(f,p));if(l.some(p=>!vi.has(p)))continue;f.feito=true;if(f.banca)continue;
    const junto=f.tipo!=='parede'&&grupos.find(g=>l.every(p=>g.includes(p))); // montado no chão, antes de subir
-   const lim=junto?junto.map(p=>({n:nome(p),b:p.box})).filter(o=>!/· (Prateleira|Porta)/.test(o.n)):[...ja.filter(o=>!/· (Prateleira|Porta)/.test(o.n)),...PAREDES.map(w=>({n:w.nome,b:w.box}))];let livre=60,quem='';
+   const lim=junto?junto.map(p=>({n:nome(p),b:p.box})).filter(o=>!/· (Prateleira|Porta)/.test(o.n)):[...ja.filter(o=>!/· (Prateleira|Porta)/.test(o.n)&&!(f.mod==='Réguas'&&/gaveta \d/.test(o.n))) // o calço do vão se prende sem as gavetas
+   ,...PAREDES.map(w=>({n:w.nome,b:w.box}))];let livre=60,quem='';
    for(const o of lim){for(let k=1;k<livre;k++)if(pt(f,-k).every((v,i)=>{const r=f.dir[i]?0:1.2;return v>o.b[i]-r&&v<o.b[i]+o.b[i+3]+r})){livre=k;quem=o.n;break}}
    f.livre=livre;f.passo=s.titulo;menor=Math.min(menor,livre);if(livre<24)curtos.push([livre,f,quem]);if(livre<9)erro('parafusadeira não entra',s.titulo,f.mod,f.tipo,f.cab.map(v=>v.toFixed(1)),livre,quem)}
  }
