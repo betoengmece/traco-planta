@@ -87,9 +87,15 @@ Orçamento dos balcões com canto e fundos: serviço 24896692 (Modullar, 24/12/2
 
 Janela no fundo da pia: abertura de 30 × 30 cm em volta do esgoto (medido com trena: 102 cm do canto, 48 cm do chão), cortada em casa. Tampa de 36 × 36 cm por dentro, com 4 parafusos e furo de 6 cm para o cano. O fundo é pedido inteiro; a tampa é uma peça a mais (79 no total dos balcões).
 
-Bancada em L (26/12/2026), `modelo({emL:true})`, sempre ligado na Cozinha completa. Balcões: 63 peças.
+Bancada em L (26/12/2026), `modelo({emL:true})`, sempre ligado na Cozinha completa. Balcões: 63 peças na época.
 - Saiu o porta-tempero e o braço de pedra de 59 × 27 cm. O armário do canto tem duas portas de 39,5 cm e um fechamento de uns 18 cm até a parede, pedido com 19 para aparar.
 - A porta aberta chega a 96,3 cm da parede do fundo e a geladeira começa a 98: sobra 1,7 cm. Depende da geladeira de 63 × 63, ainda não medida.
 - Calço do vão, 700 × 69: em pé no fundo do vão de 7 cm entre a pia e o gaveteiro, com 3 parafusos por dentro de cada móvel.
 - Nicho do micro-ondas com piso a 118 cm (28,7 livres sobre o granito), prateleira a 158 (37 de fundo, a 10 da parede) e armário de 56 cm de altura em cima, fechado embaixo por chapa de moldura na linha do armário do depurador (177,2 a 179).
 - Forno elétrico: fora do projeto.
+
+Temperos na ponta da pia e 4 gavetas (26/12/2026), ainda no `emL`. Balcões: 79 peças.
+- O porta-pano de 15 deu lugar ao módulo de temperos de 20 (147 a 167 cm do canto), o mesmo de antes, virado para o corredor. O balcão da pia passou de 152 para 147 cm: duas portas de 42,05 cm e o montante central a 104,5 cm do canto, com o pé embaixo. A janela do esgoto e a cuba não mudaram.
+- Bandejas dos temperos por dentro: 10,1 × 46,2 cm. Cabem 26 cm de altura na de baixo e 32 na de cima.
+- Quatro gavetas iguais, frente de 13,6 cm. Por dentro: 35,7 × 46,2 cm, laterais com 9,6 cm úteis.
+- `LUGAR(comCanto)` diz onde começa cada balcão; os pés saem dela.
