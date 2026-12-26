@@ -54,7 +54,11 @@ export function modelo({canto=false,fundos=false,folgas=false}={}){
    m.p('Frente gaveta '+n,194.3,442.5,.3,y,55,44.25,19.433,E,'frente');m.cx('puxador',.3,y+19.433,55,44.25,3.4,E)}
   m.prateleira('Prateleira',45.6,77.6,CH+34);
   m.porta('Porta direita',39.775,44.9,'a');m.porta('Porta esquerda',39.775,84.925,'b')}
- {const k=canto?62:0,m=modulo('Pia',esq(62-k),90+k);m.caixa(true,true);m.cil('furo',10,2.1,'w',40+k,48,2.75);m.porta('Porta esquerda',44.55,k+.3,'a');m.porta('Porta direita',44.55,k+45.15,'b');
+ {const k=canto?62:0,m=modulo('Pia',esq(62-k),90+k);m.caixa(true,true);
+  if(folgas){ // janela de 30 × 30 no fundo, em volta do esgoto (102 do canto, 48 do chão, medido com trena), com tampa parafusada por dentro
+   pecas.find(p=>p.mod==='Pia'&&p.nome==='Fundo').janela=[1.85,33,87,E,30,30];m.p('Tampa da janela',360,360,22+k,30,3.65,36,36,E);pecas.at(-1).cano=[48,102,3];m.cil('furo',6,1.8,'w',40+k,48,4.55)}
+  else m.cil('furo',10,2.1,'w',40+k,48,2.75);
+  m.porta('Porta esquerda',44.55,k+.3,'a');m.porta('Porta direita',44.55,k+45.15,'b');
   if(canto){ // montante segura a porta; fechamento tapa a frente que fica atrás das gavetas. Em frapê: cabem na sobra da chapa
    m.p('Montante',664,100,k,CH+E,45,E,66.4,10,'frente');m.p('Fechamento do canto',664,602,E,CH+E,53.2,k-E,66.4,E,'frente');m.p('Prateleira do canto',602-J*10,443.3,E+J/2,CH+34,3.67,k-E-J,E,44.33,'frente');
    if(folgas){m.p('Montante central',664,100,106.1,CH+E,45,E,66.4,10,'frente');for(const y of [CH+1.75,CH+H-1.75])for(const w of [47.5,52.5])m.cil('parafuso',.4,3.5,'y',107,y,w)}

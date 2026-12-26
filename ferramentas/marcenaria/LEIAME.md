@@ -84,3 +84,5 @@ Orçamento dos balcões com canto e fundos: serviço 24896692 (Modullar, 24/12/2
 - Fundos das caixas com 2 mm a menos na largura. O rasgo da gaveta tem 8 mm e o fundo dela entra 7,5, então a gaveta já tem 1 mm de folga e ficou igual. A profundidade do rasgo das caixas não aparece nas preferências.
 - Canto da geladeira com 95 cm: sobram 3 cm na parede do fundo.
 - Rascunho no Corte Cloud: serviço 24899062, cópia ainda sem as mudanças. O editor de módulos precisa de WebGL.
+
+Janela no fundo da pia: abertura de 30 × 30 cm em volta do esgoto (medido com trena: 102 cm do canto, 48 cm do chão), cortada em casa. Tampa de 36 × 36 cm por dentro, com 4 parafusos e furo de 6 cm para o cano. O fundo é pedido inteiro; a tampa é uma peça a mais (79 no total dos balcões).

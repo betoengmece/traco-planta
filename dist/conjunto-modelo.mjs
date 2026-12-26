@@ -1,7 +1,7 @@
 // Cozinha completa da Casa Adalberto: balcões do serviço 24891055, com o da pia esticado até o canto, + aéreos com moldura (tamponamento).
 // Medidas em cm no ambiente (x = parede do fundo, z = laterais, y = altura) e em mm nas peças.
 // Os aéreos são projeto nosso, com as regras de furação lidas nos balcões do Corte Cloud.
-import {modelo as balcoes} from './raiox12.mjs?v=5';
+import {modelo as balcoes} from './raiox12.mjs?v=6';
 const E=1.8,F6=.6,D=32,DC=45,X=[1,0,0],Y=[0,1,0],Z=[0,0,1],neg=v=>v.map(n=>-n||0);
 export const PADRAO={y0:165,H:70,yn:130,t:18,cor:'frape',teto:270,gel:180,canto:'movel'};
 export const CAMPOS={y0:['Do chão até os aéreos',130,180],H:['Altura dos aéreos',60,85],yn:['Do chão até o micro-ondas',115,150],gel:['Altura da geladeira',140,200],teto:['Do chão ao friso do teto',215,340]};
@@ -12,7 +12,7 @@ export const PONTOS=[ // l = lado do nome no desenho
  {nome:'Torneira',z:96.5,y:99,cor:'#1f6fb5',l:1,nota:'A água costuma descer pela parede, bem em cima dela.'},
  {nome:'Tomada e interruptor',z:109,y:111,cor:'#b3261e',l:-1,nota:'O fio do interruptor costuma subir reto até o teto.'},
  {nome:'Ponto tampado',z:25.5,y:110.5,cor:'#1f6fb5',l:0,nota:'Tem um bujão quadrado. Descubra se é água, talvez de filtro, ou gás.'},
- {nome:'Esgoto',z:103,y:48,cor:'#7a4a21',l:1,nota:'Passa pelo furo de 10 cm no fundo da pia.'},
+ {nome:'Esgoto',z:102,y:48,cor:'#7a4a21',l:1,nota:'Medido com trena. Fica no meio da janela de 30 × 30 cm do fundo da pia.'},
  {nome:'Bucha antiga',z:63.6,y:159.4,cor:'#6b6b6b',l:0,nota:''},
  {nome:'Bucha antiga',z:127.5,y:159.4,cor:'#6b6b6b',l:0,nota:''}];
 export const USA={fundo:[282,282],pia:[167],geladeira:[165]}; // largura que os móveis ocupam em cada parede; no fundo, balcões e aéreos
@@ -48,6 +48,7 @@ export function cozinha(cfg={}){
  for(const [y,d] of [[15,Y],[85,neg(Y)]]){for(const w of [49.5,53.2])solto('Canto',3.5,[224.1,y,w],d,1);for(const u of [227,230.4])solto('Canto',3.5,[u,y,54.1],d,1)}
  for(const y of [24,50,76]){solto('Canto',3.5,[223.2,y-4,54.1],X,1);solto('Canto',3,[228.4,y,53.2],Z);solto('Canto',3.5,[229.1,y+4,55],Z,1);solto('Réguas',3.5,[55.9,y,55],Z,1);
   if(comCanto)solto('Réguas',3,[53.2,y,59.4],X);else{canton('Réguas','balcao',[60.5,y-1,53.8,1.5,1.5,1.2]);canton('Réguas','balcao',[53.8,y-1,60.5,1.2,1.5,1.5])}}
+ for(const y of [31.5,64.5])for(const z of [85.5,118.5])solto('Pia',3,[5.45,y,z],neg(X),1); // tampa da janela do esgoto
  for(const u of [244,272])for(const y of [16.8,81.7])canton('Canto','balcao',[u,y,53.8,1.5,1.5,1.2]);
  // ---- aéreos
  function movel(nome,loc,W,h,d=D,paredeU=[8,W-8]){
@@ -251,12 +252,12 @@ function detalha(m){
   else N=unit(it).map(v=>v*(ct[it]<meio[it]?-1:1));
   let U=unit(il);if(il===iw)U=neg(fr);const V=vet(N,U);
   const O=[0,1,2].map(i=>{const k=U[i]+V[i]+N[i];return k>0?p.box[i]:p.box[i]+s[i]});
-  p.pos={O,U,V,N};p.furos=[];p.rasgos=[];p.fr=fr;
+  p.pos={O,U,V,N};p.furos=[];p.rasgoL=undefined;p.rasgos=[];p.fr=fr;
   p.loc=q=>{const d=[0,1,2].map(i=>q[i]-O[i]);return [dot(d,U)*10,dot(d,V)*10,dot(d,N)*10]};
   // fita: bordas à vista
   const f=[],vert=V.findIndex(v=>v)===1,baixo=V[1]>0?'L2':'L1',alto=V[1]>0?'L1':'L2';
   if(/^(Porta|Frente)/.test(p.nome)){f.push('C1','C2');const sem=p.grupo==='aereo'?baixo:alto;for(const k of ['L1','L2'])if(k!==sem)f.push(k);p.livre=sem}
-  else if(/^(Fechamento$|Vista|Régua)/.test(p.nome)&&p.mat==='frente')f.push('C1','C2','L1','L2');
+  else if(p.nome==='Tampa da janela'||/^(Fechamento$|Vista|Régua)/.test(p.nome)&&p.mat==='frente')f.push('C1','C2','L1','L2');
   else if(p.mat==='moldura')f.push(...(/engrosso|2ª/.test(p.nome)?[]:p.nome==='Travessa do nicho'?['C1','C2']:/^Lateral/.test(p.nome)?['C1','L1','L2']:['C1']));
   else if(/^Lateral/.test(p.nome))f.push('C1','L1','L2');
   else if(/^(Base|Tampo|Prateleira|Divisória|Montante|Travessa d|Contra|Batente)/.test(p.nome))f.push('C1');
@@ -278,7 +279,7 @@ function detalha(m){
      if(f.tipo==='parafuso')passa?furo(p,x,y,3,p.esp,'parafuso passante','int'):0;
      else if(f.tipo==='cavilha')furo(p,x,y,8,11,'cavilha',lado);
      else if(f.tipo==='dobradica')/^Porta/.test(p.nome)&&furo(p,x,y,35,12.5,'dobradiça 35','int');
-     else if(f.tipo==='furo')furo(p,x,y,100,18,'esgoto','int');
+     else if(f.tipo==='furo')furo(p,x,y,f.d*10,18,'esgoto','int');
      else if(f.tipo==='passagem')furo(p,x,y,50,p.esp,'passagem','int');
     }else if(dirU){const c1=x<p.L/2;f.tipo==='parafuso'?furo(p,c1?0:p.L,y,3,15,'parafuso topo',c1?'C1':'C2'):f.tipo==='cavilha'&&furo(p,c1?0:p.L,y,8,20,'cavilha',c1?'C1':'C2')}
     else if(dirV){const l2=y<p.C/2;f.tipo==='parafuso'?furo(p,x,l2?0:p.C,3,15,'parafuso topo',l2?'L2':'L1'):f.tipo==='cavilha'&&furo(p,x,l2?0:p.C,8,20,'cavilha',l2?'L2':'L1')}
