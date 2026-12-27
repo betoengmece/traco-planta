@@ -1,8 +1,8 @@
 // Tela "Cozinha completa": a cozinha da Casa Adalberto inteira, balcões + aéreos + moldura, peça por peça.
-import {cozinha,totais,material,corFita,EXTRAS,paraCentral,num,parafusos,PADRAO,YN,Y0,HOOD,CAMPOS,JUNTO,PONTOS,TOMADAS,PROIBIDO,PROIBIDOF,PROIBIDOG,RODAPE,GRANITO,PEDRA,LUGAR,USA,pes,pesDe} from './conjunto-modelo.mjs?v=35';
+import {cozinha,totais,material,EXTRAS,paraCentral,num,parafusos,PADRAO,YN,Y0,HOOD,CAMPOS,JUNTO,PONTOS,TOMADAS,PROIBIDO,PROIBIDOF,PROIBIDOG,RODAPE,GRANITO,PEDRA,LUGAR,USA,pes,pesDe} from './conjunto-modelo.mjs?v=36';
 import {cpuView} from './cpu-view.mjs';
 
-const CHAVE='traco-conjunto-v4',OBRA='traco-obra-v1',menu=document.querySelector('.project-links');
+const CHAVE='traco-conjunto-v5',OBRA='traco-obra-v1',menu=document.querySelector('.project-links');
 const TIPOS={'cavilha':['Cavilha ø8','#b9702c'],'parafuso passante':['Parafuso, furo passante ø3','#7a4bb0'],'parafuso topo':['Furo guia do parafuso ø3','#2f6fb5'],
  'dobradiça 35':['Caneco da dobradiça ø35','#c2323f'],'calço dobradiça':['Calço da dobradiça ø3','#c2323f'],'cantoneira':['Cantoneira ø3','#178071'],'corrediça':['Corrediça ø3','#178071'],'minifix pino':['Pino do minifix ø5','#0f7a8a'],'minifix haste':['Haste do minifix ø8','#0f7a8a'],'minifix tambor':['Tambor do minifix ø15','#0f7a8a'],'esgoto':['Passagem do esgoto','#7a4a21'],'passagem':['Passagem do cabo ø50, serra-copo','#7a4a21']};
 const BORDA={L1:'topo L1',L2:'topo L2',C1:'topo C1',C2:'topo C2',ext:'face de fora'};
@@ -16,7 +16,7 @@ const calmo=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const porta=p=>/^(Porta|Frente)/.test(p.nome);
 const ORDEM=[[/^Base$/,'A face com o rasgo fica para cima e o rasgo atrás.'],[/^Lateral (direita|esquerda)$/,'Cavilhas com cola e parafusos 4,0×35 de fora para dentro.',1],[/^Tampo/,'Igual à base, com o rasgo para baixo.'],[/^(Base|Tampo) y$/,'Emenda no canto, de topo com a outra, por minifix. Confira se as faces ficaram no mesmo plano.'],[/^Travessa de fixação/,'Em pé atrás, encostada no tampo. É ela que pousa no sarrafo e segura o armário na parede.'],
  [/^Travessa/,'Presa nas duas laterais.'],[/^Divisória/,'Divide o armário em dois vãos e segura a dobradiça de uma porta. Três parafusos 4,0×35 por baixo da base e dois por cima da travessa.'],[/^Fundo$/,'Entra nos rasgos antes de fechar a última lateral. Deixa o móvel no esquadro.'],[/^Reforço/,'Em pé atrás do fundo, entre a base e o tampo. O da emenda pega as duas metades de cada um.'],[/^Fundo do canto/,'Sem rasgo: preguinhos ou pinos nos dois reforços.'],[/^Fundo do lado/,'Corre no rasgo pela ponta aberta, por dentro dos reforços, até encostar no do canto.'],[/^Lateral (direita|esquerda)$/,'Fecha a caixa. Confira as duas diagonais antes de apertar tudo.',2],
- [/^Tampa da janela/,'Quatro parafusos 4,0×30, sem cola: é por ela que se chega ao esgoto.'],[/^Montante central/,'Em pé entre a base e a travessa, no encontro das portas. Segura a frente da pedra.'],[/^Montante/,'Em pé entre a base e a travessa. A porta da esquerda gira nele.'],[/^Fechamento do canto/,'Tapa a frente que fica atrás das gavetas. Ninguém vê.'],[/^(Batente|Apoio)/,'Preso por dentro. Dá encosto para a porta e segura a régua.'],[/^Prateleira do nicho/,'Fica 10 cm acima do micro-ondas e a 10 cm da parede, para o ar quente subir por trás. Não encha o espaço de trás. Dois parafusos de cada lado, por fora: os vizinhos escondem.'],[/^Calço do vão/,'Em pé no fundo do vão. Prende o gaveteiro no balcão da pia.'],[/^Ripa da frente/,'Em pé, embaixo da borda da frente da prateleira, com a fita para baixo. Dois parafusos 4,0×35 por fora de cada lateral. Cole na prateleira e aperte 4 parafusos 4,0×35 por cima, com furo guia de 3 mm.'],[/^Ripa da prateleira/,'Em pé, embaixo da emenda das duas prateleiras, com a fita para baixo. Dois parafusos 4,0×35 por fora da lateral e dois 4,0×50 por trás do reforço da emenda. Cole na prateleira comprida e aperte 4 parafusos 4,0×35 por cima, com furo guia de 3 mm.'],[/^Prateleira y$/,'Encosta na outra prateleira, no mesmo nível, com minifix, e apoia em cantoneiras. As de trás pegam nos reforços: use ali parafuso de 25 mm, que atravessa o fundo.'],[/^Prateleira/,'Apoia nas cantoneiras.'],[/^Sarrafo/,'Na parede, no nível, antes dos armários. Cole uma tira na outra na véspera.'],[/^Régua de cima/,'Rente com a frente, parafusada por dentro da caixa.'],[/gaveta/,'Monte a caixa com o fundo no rasgo e encaixe nas corrediças.'],[/^(Fechamento|Vista|Régua)/,'Peça fixa, à vista.'],[/^Lateral/,'Parafusada por dentro da caixa.'],[/^Piso/,'Vai entre as duas laterais, com 3 cavilhas e cola de cada lado.'],[/^Chapa/,'Parafusada por dentro da caixa, rente com as portas.'],[/^(Porta|Frente)/,'Regule até sobrar 3 mm em volta.']];
+ [/^Prateleira da cuba/,'Deixe-a solta sobre a base antes do granito e do sifão: com o sifão montado ela não vira lá dentro. Depois suba até uns 3 cm abaixo dele e prenda por baixo com sete cantoneiras, furadas na hora: três no fundo, duas nos montantes e duas na lateral. Leva fita em toda a volta, por causa da água.'],[/^Tampa da janela/,'Quatro parafusos 4,0×30, sem cola: é por ela que se chega ao esgoto.'],[/^Montante central/,'Em pé entre a base e a travessa, no encontro das portas. Segura a frente da pedra.'],[/^Montante/,'Em pé entre a base e a travessa. A porta da esquerda gira nele.'],[/^Fechamento do canto/,'Tapa a frente que fica atrás das gavetas. Ninguém vê.'],[/^(Batente|Apoio)/,'Preso por dentro. Dá encosto para a porta e segura a régua.'],[/^Prateleira do nicho/,'Fica 10 cm acima do micro-ondas e a 10 cm da parede, para o ar quente subir por trás. Não encha o espaço de trás. Dois parafusos de cada lado, por fora: os vizinhos escondem.'],[/^Calço do vão/,'Em pé no fundo do vão. Prende o gaveteiro no balcão da pia.'],[/^Ripa da frente/,'Em pé, embaixo da borda da frente da prateleira, com a fita para baixo. Dois parafusos 4,0×35 por fora de cada lateral. Cole na prateleira e aperte 4 parafusos 4,0×35 por cima, com furo guia de 3 mm.'],[/^Ripa da prateleira/,'Em pé, embaixo da emenda das duas prateleiras, com a fita para baixo. Dois parafusos 4,0×35 por fora da lateral e dois 4,0×50 por trás do reforço da emenda. Cole na prateleira comprida e aperte 4 parafusos 4,0×35 por cima, com furo guia de 3 mm.'],[/^Prateleira y$/,'Encosta na outra prateleira, no mesmo nível, com minifix, e apoia em cantoneiras. As de trás pegam nos reforços: use ali parafuso de 25 mm, que atravessa o fundo.'],[/^Prateleira/,'Apoia nas cantoneiras.'],[/^Sarrafo/,'Na parede, no nível, antes dos armários. Cole uma tira na outra na véspera.'],[/^Régua de cima/,'Rente com a frente, parafusada por dentro da caixa.'],[/gaveta/,'Monte a caixa com o fundo no rasgo e encaixe nas corrediças.'],[/^(Fechamento|Vista|Régua)/,'Peça fixa, à vista.'],[/^Lateral/,'Parafusada por dentro da caixa.'],[/^Piso/,'Vai entre as duas laterais, com 3 cavilhas e cola de cada lado.'],[/^Chapa/,'Parafusada por dentro da caixa, rente com as portas.'],[/^(Porta|Frente)/,'Regule até sobrar 3 mm em volta.']];
 function passosDe(ps){
  const vi=new Set(),out=[];let lat=0;
  for(const [re,texto,q] of ORDEM){
@@ -30,6 +30,7 @@ function passosDe(ps){
 function setup(){
  const css=document.createElement('style');
  css.textContent=`
+ .project-links #uShow{display:none}
  .project-links #cShow{margin:0;background:#205d50;color:#fff;order:-2}
  #cTela{box-sizing:border-box;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:#faf9f6;color:#203e38;font:15px/1.4 "DM Sans",system-ui,sans-serif;overflow:hidden}
  #cTela[open]{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 390px}
@@ -42,7 +43,8 @@ function setup(){
  .cc{position:relative;flex:1;min-height:0;overflow:hidden}
  .cc canvas,.cc .cot{position:absolute;inset:0;width:100%;height:100%}.cc canvas{touch-action:none;cursor:grab}.cc .cot{pointer-events:none}
  .cz{position:absolute;right:8px;top:8px;display:grid;gap:6px}.cz button{width:44px;padding:0!important;font-size:19px!important}
- .ck2{position:absolute;left:8px;bottom:8px;display:flex;gap:6px;align-items:center;font-size:13px;font-weight:700}#cTela .ck2 button{min-height:36px;padding:0 10px;font-size:13px}.ck2[hidden]{display:none}
+ .ck2{position:absolute;left:8px;bottom:8px;display:flex;gap:8px;align-items:center;font-size:13px;font-weight:700;background:#fff3cf;border:1px solid #e0c36a;border-radius:10px;padding:5px 5px 5px 10px}
+ .chi{position:absolute;inset:0;z-index:5;background:#16211d80;display:flex;align-items:center;justify-content:center;padding:16px}.chi>div{background:#fff;border-radius:14px;padding:16px;width:min(420px,100%);max-height:100%;overflow:auto;display:grid;gap:8px}.chi h3{margin:0 0 4px;font-size:18px}#cTela .chi button{text-align:left;padding:10px 12px}.chi small{display:block;font-weight:400;font-size:13px;opacity:.85;margin-top:2px}#cTela .chi [data-fecha]{text-align:center}#cTela .ck2 button{min-height:36px;padding:0 10px;font-size:13px}.ck2[hidden]{display:none}
  .cf{position:absolute;left:8px;top:8px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 68px)}
  #cTela .cf button{min-height:36px;padding:0 10px;font-size:13px}
  .cp{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#fff;border:1px solid #cfd6cf;border-radius:10px;padding:8px 10px}
@@ -90,26 +92,26 @@ function setup(){
  const por=()=>{if(!btn.isConnected)menu.prepend(btn)};por();new MutationObserver(por).observe(menu,{childList:true});
 
  const le=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},grava=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
- // Medida salva por uma versão antiga só vale se ele tiver mudado o valor de fábrica dela.
- const ANTIGAS={'traco-conjunto-v3':{y0:165,H:70,yn:130,t:18,cor:'frape',teto:270,gel:180,canto:'movel'},'traco-conjunto-v2':{y0:145,H:70,yn:130,t:18,cor:'frape',teto:270,gel:180},'traco-conjunto-v1':{y0:145,H:70,t:18,cor:'frape',teto:250,gel:180}};
- const velha=Object.keys(ANTIGAS).find(k=>le(k)),dele=velha?Object.entries(le(velha)).filter(([k,v])=>k in ANTIGAS[velha]&&v!==ANTIGAS[velha][k]):[];
- let cfg={...PADRAO,...Object.fromEntries(dele),...le(CHAVE,{})},obra={ok:[],med:{},...le(OBRA,{})};if(cfg.cook==='esq'&&cfg.yn===118&&!cfg.yn2){cfg.yn=145}cfg.yn2=1;if(cfg.cook==='esq'&&cfg.y0===165&&!cfg.y02)cfg.y0=170;cfg.y02=1; // quem já tinha aberto a opção à esquerda antes da nova altura
+ // O modelo em que estamos trabalhando. O app abre sempre nele; os anteriores ficam no botão Histórico.
+ const ATUAL={...PADRAO,cook:'esq',y0:Y0.esq,yn:YN.esq},V4={...PADRAO,...le('traco-conjunto-v4',{})},dele=le(CHAVE)?{}:Object.fromEntries(['H','t','cor','teto','gel'].filter(k=>V4[k]!==PADRAO[k]).map(k=>[k,V4[k]]));
+ const VELHOS={dir:{nome:'Cooktop à direita',nota:'Orçamento 24904184, de 27/12/2026. Não autorize: a divisória das gavetas está sem parafusos.',cfg:{...PADRAO}}};
+ let guardada={...ATUAL,...dele,...le(CHAVE,{})},cfg=guardada,velho='',obra={ok:[],med:{},...le(OBRA,{})};
  let tela,cena,m,ets=JUNTO,passo=JUNTO.length,separa=0,aberto=0,tocando=0,espera=0,anima=0,iso='',sel=null,modo='3d',erro3d='';
- const ver={raio:false,portas:true,moldura:true,aereos:true,balcoes:true,cotas:false,furos:false,tomadas:true};
+ const ver={raio:false,portas:true,moldura:true,aereos:true,balcoes:true,cotas:false,furos:false,tomadas:true,granito:true};
  const $=s=>tela.querySelector(s);
 
  async function abrir(){
-  if(!tela)monta();tela.showModal();refaz();
+  if(!tela)monta();tela.showModal();if(velho)muda('');else refaz();
   if(!cena)try{cena=criaCena(await import('three'),$('canvas'),$('.cc'),$('.cot'),toque);cena.mostra(m);desenha()}
   catch(e){console.error(e);erro3d='O 3D não abriu neste aparelho. As vistas, peças e medidas continuam funcionando.';refaz()}
   else desenha();
  }
  function monta(){
   tela=document.createElement('dialog');tela.id='cTela';tela.setAttribute('aria-label','Cozinha completa');
-  tela.innerHTML=`<header><h2>Cozinha completa</h2><button data-v="3d">3D</button><button data-v="vistas">Vistas</button><button data-v="obra">Obra</button><button data-x aria-label="Fechar">✕</button></header>
+  tela.innerHTML=`<header><h2>Cozinha completa</h2><button data-v="3d">3D</button><button data-v="vistas">Vistas</button><button data-v="obra">Obra</button><button data-hist aria-haspopup="dialog">Histórico</button><button data-x aria-label="Fechar">✕</button></header>
   <section class="cv"><div class="cc"><canvas aria-label="Cozinha em 3D. Arraste para girar, toque numa peça para ver o que é."></canvas><svg class="cot" aria-hidden="true"></svg><div class="cvi" hidden></div><div class="cob" hidden></div>
-  <div class="cf"><button data-iso="" hidden>‹ Cozinha toda</button><button data-k="raio">Raio-x</button><button data-k="portas">Portas</button><button data-k="moldura">Moldura</button><button data-k="aereos">Aéreos</button><button data-k="balcoes">Balcões</button><button data-k="cotas">Cotas</button><button data-k="tomadas">Tomadas</button><button data-k="furos">Furos e canos</button></div>
-  <div class="ck2" role="group" aria-label="Posição do cooktop"><span>Cooktop</span><button data-cook="dir">Como orçado</button><button data-cook="esq">À esquerda</button></div>
+  <div class="cf"><button data-iso="" hidden>‹ Cozinha toda</button><button data-k="raio">Raio-x</button><button data-k="portas">Portas</button><button data-k="moldura">Moldura</button><button data-k="aereos">Aéreos</button><button data-k="balcoes">Balcões</button><button data-k="granito">Granito</button><button data-k="cotas">Cotas</button><button data-k="tomadas">Tomadas</button><button data-k="furos">Furos e canos</button></div>
+  <div class="ck2" role="status" hidden><span></span><button data-modelo="">Voltar ao atual</button></div>
   <div class="cz"><button data-z="1.3" aria-label="Aproximar">+</button><button data-z=".77" aria-label="Afastar">−</button><button data-centro aria-label="Recentrar">⌂</button></div>
   <div class="cp" hidden></div></div>
   <div class="cb"><div class="passo"><button data-p="-1" aria-label="Passo anterior">‹</button><div aria-live="polite"><b></b><span></span><i></i></div><button data-p="1" aria-label="Próximo passo">›</button></div>
@@ -120,7 +122,7 @@ function setup(){
    if(d.med){const v=parseFloat(e.target.value);if(v>0)obra.med[d.med]=v;else delete obra.med[d.med];diz(d.med.slice(0,-1))}
    if(d.ok){obra.ok=obra.ok.filter(k=>k!==d.ok).concat(e.target.checked?d.ok:[]);$('[data-s=antes] summary small').textContent=`${obra.ok.length} de ${ANTES().length}`}
    grava(OBRA,obra)});
-  tela.addEventListener('cancel',e=>{const p=$('.cpc');if(p){e.preventDefault();p.remove()}});
+  tela.addEventListener('cancel',e=>{const p=$('.cpc')||$('.chi');if(p){e.preventDefault();p.remove()}});
   $('.cg').innerHTML=Object.entries(CAMPOS).map(([k,[t,a,b]])=>`<label>${t}<input name="${k}" type="number" inputmode="decimal" min="${a}" max="${b}" value="${cfg[k]}"></label>`).join('')+
    `<label>Espessura da moldura<select name="t"><option value="18">18 mm, uma chapa</option><option value="36">36 mm, com engrosso</option></select></label><label>Cor da moldura<select name="cor">${Object.entries(CORM).map(([k,[n]])=>`<option value="${k}">${n}</option>`).join('')}</select></label><label>Canto da pia<select name="canto"><option value="movel">Com armário</option><option value="vazio">Fechado, sem uso</option></select></label>`;
   for(const k of ['t','cor','canto'])$(`[name=${k}]`).value=cfg[k];
@@ -130,7 +132,10 @@ function setup(){
    const b=e.target.closest('button');if(!b)return;const d=b.dataset;
    if('x' in d)tela.close();
    else if(d.v){modo=d.v;para();botoes();modo==='vistas'?desenhaVistas():modo==='obra'?desenhaObra():desenha()}
-   else if(d.cook){if(cfg.yn===YN[cfg.cook])cfg.yn=YN[d.cook];if(cfg.y0===Y0[cfg.cook||'dir'])cfg.y0=Y0[d.cook];cfg.cook=d.cook;$('[name=yn]').value=cfg.yn;$('[name=y0]').value=cfg.y0;sel=null;refaz();botoes()}
+   else if('hist' in d)historico();
+   else if('modelo' in d){$('.chi')?.remove();muda(d.modelo)}
+   else if('propostas' in d){tela.close();document.querySelector('#uShow')?.click()}
+   else if('fecha' in d)$('.chi').remove();
    else if(d.k){ver[d.k]=!ver[d.k];if(d.k==='portas')aberto=0;botoes();modo==='vistas'?desenhaVistas():desenha()}
    else if(d.z)cena?.zoom(+d.z);
    else if('centro' in d)cena?.centra();
@@ -144,15 +149,22 @@ function setup(){
   };
   new ResizeObserver(()=>desenha()).observe($('.cc'));
  }
+ // Troca entre o modelo atual e um do histórico. O que ele mexer num modelo antigo não é gravado.
+ function muda(k){velho=k;cfg=k?{...VELHOS[k].cfg}:guardada;for(const n of [...Object.keys(CAMPOS),'t','cor','canto'])$(`[name=${n}]`).value=cfg[n];separa=0;aberto=0;$('input[type=range]').value=0;sel=null;iso='';refaz();if(modo==='obra')desenhaObra()}
+ function historico(){
+  $('.chi')?.remove();const h=document.createElement('div');h.className='chi';h.setAttribute('role','dialog');h.setAttribute('aria-label','Histórico');
+  h.innerHTML=`<div><h3>Histórico</h3><button data-modelo="" class="${velho?'':'on'}"><b>Modelo atual</b><small>Cooktop à esquerda</small></button>${Object.entries(VELHOS).map(([k,v])=>`<button data-modelo="${k}" class="${velho===k?'on':''}"><b>${v.nome}</b><small>${v.nota}</small></button>`).join('')}<button data-propostas><b>As 12 propostas de cozinha</b><small>Do começo, com móveis prontos de loja e as primeiras versões em L e em U.</small></button><button data-fecha>Fechar</button></div>`;
+  tela.append(h);h.querySelector('button').focus();
+ }
  const botoes=()=>{
-  tela.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k;b.classList.toggle('on',ver[k]);b.setAttribute('aria-pressed',ver[k]);b.hidden=modo==='vistas'?!['portas','tomadas','furos'].includes(k):k==='furos'||!!iso&&!['raio','portas','cotas'].includes(k)});
+  tela.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k;b.classList.toggle('on',ver[k]);b.setAttribute('aria-pressed',ver[k]);b.hidden=modo==='vistas'?!['portas','granito','tomadas','furos'].includes(k):k==='furos'||!!iso&&!['raio','portas','cotas'].includes(k)});
   tela.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===modo));tela.classList.toggle('obra',modo==='obra');const fora=modo!=='3d';
-  $('.cvi').hidden=modo!=='vistas';$('.cob').hidden=modo!=='obra';$('.cf').hidden=modo==='obra';$('.cz').hidden=$('.cb').hidden=fora;$('.ck2').hidden=modo==='obra';tela.querySelectorAll('[data-cook]').forEach(b=>{b.classList.toggle('on',b.dataset.cook===(cfg.cook||'dir'));b.setAttribute('aria-pressed',b.dataset.cook===(cfg.cook||'dir'))});$('.cf [data-iso]').hidden=!iso||fora;if(fora)$('.cp').hidden=true;else chip();
+  $('.cvi').hidden=modo!=='vistas';$('.cob').hidden=modo!=='obra';$('.cf').hidden=modo==='obra';$('.cz').hidden=$('.cb').hidden=fora;$('.ck2').hidden=!velho;$('.ck2 span').textContent=velho?`Modelo antigo: ${VELHOS[velho].nome.toLowerCase()}`:'';$('.cf [data-iso]').hidden=!iso||fora;if(fora)$('.cp').hidden=true;else chip();
  };
  function refaz(){
   let erro='';for(const [k,[t,a,b]] of Object.entries(CAMPOS)){const ruim=!(cfg[k]>=a&&cfg[k]<=b);$(`[name=${k}]`).setAttribute('aria-invalid',ruim);if(ruim)erro=`${t}: use de ${a} a ${b} cm.`}
   if(erro){if(!m)m=cozinha();painel(erro);return}
-  m=cozinha(cfg);grava(CHAVE,cfg);
+  m=cozinha(cfg);if(!velho)grava(CHAVE,guardada=cfg);
   sel=null;para();if(iso&&!m.mods.some(x=>x.chave===iso))iso='';ets=iso?passosDe(daIso()):JUNTO;passo=ets.length;
   painel();botoes();cena?.mostra(m);vai(passo);if(modo==='vistas')desenhaVistas();
  }
@@ -163,11 +175,11 @@ function setup(){
   const av=erro?[`<p class="cav erro" role="alert">${esc(erro)} O desenho continua com a última medida válida.</p>`]:m.avisos.map(a=>`<p class="cav">${esc(a)}</p>`);if(erro3d)av.unshift(`<p class="cav">${erro3d}</p>`);
   if(iso){
    const x=m.mods.find(x=>x.chave===iso),ps=daIso();
-   $('[data-out]').innerHTML=av.join('')+`<h3>${esc(x.nome)}</h3><p class="nota">${x.med.map(num).join(' × ')} cm, largura × altura × profundidade. ${x.grupo==='balcao'?(x.mudou?'Mudou depois do último orçamento (folgas'+(x.chave==='Pia'&&m.med.comCanto?', montante central, janela no fundo e 5 cm a menos de largura':x.chave==='Temperos'?', agora na ponta da pia':x.chave==='Gavetas e cooktop'?', 4 gavetas':x.chave==='Canto'?', 1,5 cm a menos de largura e duas portas':'')+'): precisa de preço novo.':'Igual ao do orçamento 24891055, com a furação da central.'):x.grupo==='aereo'?'Portas à parte: somam 2 cm na profundidade.':x.chave==='Sarrafos dos aéreos'?'Duas tiras de MDF 6 mm coladas, tiradas da sobra da chapa. Vão na parede antes dos armários e ficam escondidas atrás deles. Embuta a cabeça dos parafusos.':'Peças soltas, sem furo de fábrica. Parafuse por dentro das caixas.'}</p><h3>Peças · ${ps.length}</h3><p class="nota">Em mm. Toque para ver o desenho e os furos.</p>${li(ps)}<button class="ok" data-iso="">Voltar para a cozinha toda</button>`;return;
+   $('[data-out]').innerHTML=av.join('')+`<h3>${esc(x.nome)}</h3><p class="nota">${x.med.map(num).join(' × ')} cm, largura × altura × profundidade. ${x.grupo==='balcao'?'Furação pela regra da central.':x.grupo==='aereo'?'Portas à parte: somam 2 cm na profundidade.':x.chave==='Sarrafos dos aéreos'?'Duas tiras de MDF 6 mm coladas, tiradas da sobra da chapa. Vão na parede antes dos armários e ficam escondidas atrás deles. Embuta a cabeça dos parafusos.':'Peças soltas, sem furo de fábrica. Parafuse por dentro das caixas.'}</p><h3>Peças · ${ps.length}</h3><p class="nota">Em mm. Toque para ver o desenho e os furos.</p>${li(ps)}<button class="ok" data-iso="">Voltar para a cozinha toda</button>`;return;
   }
   const t=totais(m,['aereo','moldura']),f=v=>num(v),lista=o=>`<ul class="cl">${o.map(([a,b])=>`<li><div><span>${esc(a)}</span><b>${b}</b></div></li>`).join('')}</ul>`;
   $('[data-out]').innerHTML=av.join('')+
-  Object.entries(GRUPO).map(([g,n])=>`<h3>${n}</h3>${g==='aereo'?'<p class="nota">O preço da cozinha inteira está em Balcões. <b>Fora dele:</b> 12 minifix de haste dupla, que a central não vende, e os parafusos e buchas de parede.</p><p class="nota">Toque num móvel para ver só ele, com peças, furos e montagem.</p>':g==='balcao'?`<p class="nota">${m.med.cookE?'Cooktop à esquerda, orçamento 24905139, da Modullar, 27/12/2026: <b>R$ 7.396,91</b> (material R$ 4.138,70; serviço R$ 3.258,21), sem frete e embalagem. Foi feito com fita branca nas caixas. Agora a borda da frente das caixas leva fita frapê, da cor da porta: baixe o arquivo de novo antes de pedir.':m.med.comCanto?'Orçamento 24904184, da Modullar, 27/12/2026, da cozinha inteira: <b>R$ 7.565,95</b> (material R$ 4.340,40; corte, fita e furação R$ 3.225,55), com 207 peças e as ferragens. Frete, embalagem, minifix de haste dupla, buchas, pés e rodapé ficam fora. Vêm sem furo as peças dos temperos com menos de 20 cm e os dois fundos maiores. <b>Antes de autorizar:</b> confirme os preços com o vendedor, que são de 12/11, e meça a largura da geladeira, desenhada com 63 cm.':'O orçamento 24891055, de R$ 3.066,15, é com os temperos e sem fundo no porta-pano. Com o L, os fundos e as folgas, o preço muda.'}</p>`:''}<ul class="cl">${m.mods.filter(x=>x.grupo===g).map(x=>`<li><button data-iso="${esc(x.chave)}"><span>${esc(x.nome)}</span><small>${x.grupo==='moldura'?m.pecas.filter(p=>p.mod===x.chave).length+' peças':x.med.map(f).join(' × ')}</small></button></li>`).join('')}</ul>`).join('')+
+  Object.entries(GRUPO).map(([g,n])=>`<h3>${n}</h3>${g==='aereo'?'<p class="nota"><b>Fora do preço da central:</b> 12 minifix de haste dupla, que a central não vende, e os parafusos e buchas de parede.</p><p class="nota">Toque num móvel para ver só ele, com peças, furos e montagem.</p>':g==='balcao'?`<p class="nota">${velho?VELHOS[velho].nota+' R$ 7.565,95, sem frete e embalagem.':'Último orçamento, 24905139, da Modullar, 27/12/2026: <b>R$ 7.396,91</b>, sem frete, embalagem, minifix de haste dupla, buchas, pés e rodapé. Falta somar a prateleira da cuba, que entrou depois.'}</p>`:''}<ul class="cl">${m.mods.filter(x=>x.grupo===g).map(x=>`<li><button data-iso="${esc(x.chave)}"><span>${esc(x.nome)}</span><small>${x.grupo==='moldura'?m.pecas.filter(p=>p.mod===x.chave).length+' peças':x.med.map(f).join(' × ')}</small></button></li>`).join('')}</ul>`).join('')+
   `<h3>Material dos aéreos e da moldura</h3>${lista(Object.entries(t.mat).map(([k,v])=>[k,`${f(v.area)} m² · ≈ ${String(v.n).replace('.',',')} chapa${v.n>1?'s':''}`]))}<p class="nota">Já com as peças extras da sobra: ${EXTRAS.map(e=>`${e.q} × ${e.nome.toLowerCase()}, ${e.C} × ${e.L} (${e.uso})`).join('; ')}.</p><p class="nota">Chapas estimadas por um encaixe simples. Quem define é o plano de corte da central.</p>
   ${lista(Object.entries(t.fer).map(([k,n])=>k.startsWith('Puxador')?['Puxador perfil 18-35',f(n)+' m']:[k,Math.ceil(n)]).concat(t.larga?[['Fita de 45 mm, metros',f(t.larga)+' m']]:[]))}
   <p class="nota">O que comprar à parte, os pesos e o gabarito dos furos estão em Obra.</p><h3>Levar para o Corte Cloud</h3><button class="on ok" data-json="tudo">Baixar a cozinha toda com os furos</button><p class="nota">Um arquivo só, com balcões, aéreos, moldura, sarrafos e peças extras: ${paraCentral(m,'tudo').parts.reduce((a,p)=>a+p.quantity,0)} peças. No Corte Cloud, os materiais e as fitas se ligam uma vez só. As peças pequenas dos temperos e os dois fundos maiores vêm sem furo; a janela do esgoto e os furos de serra-copo são feitos na obra.</p><button class="ok" data-json="balcoes">Só os balcões</button><button class="ok" data-json="aereos">Só os aéreos e a moldura</button><button class="ok" data-csv>Baixar lista de peças (planilha)</button>
@@ -176,11 +188,11 @@ function setup(){
  const salva=(nome,txt,tipo)=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([txt],{type:tipo}));a.href=u;a.download=nome;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),9e3)};
  const carimbo=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}-${z(d.getMonth()+1)}-${z(d.getHours())}h${z(d.getMinutes())}`}; // no nome do arquivo, para não confundir com um download antigo
  function baixaJson(q){ // a cozinha toda num arquivo, ou balcões e aéreos em separado
-  salva(`cozinha-adalberto-${m.med.cookE?'cooktop-esquerda-':''}${q==='tudo'?'completa':q}-${carimbo()}.json`,JSON.stringify(paraCentral(m,q),null,1),'application/json');
+  salva(`cozinha-adalberto-${m.med.cookE?'':'modelo-antigo-'}${q==='tudo'?'completa':q}-${carimbo()}.json`,JSON.stringify(paraCentral(m,q),null,1),'application/json');
  }
  function baixaCsv(){
-  const l=[['Grupo','Móvel','Peça','C (mm)','L (mm)','Espessura','Material','Fita','Cor da fita','Furos'],...m.pecas.map(p=>[GRUPO[p.grupo],p.mod,p.nome,num(p.C),num(p.L),p.esp,material(p,m.cfg),p.fita||(p.larga?`${p.larga} (45 mm, na obra)`:''),p.fita?corFita(p,m.cfg):'',p.furos.length])];
-  salva(`cozinha-adalberto-${m.med.cookE?'cooktop-esquerda-':'como-orcado-'}${m.pecas.length}-pecas-${carimbo()}.csv`,'\ufeff'+l.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\r\n'),'text/csv');
+  const l=[['Grupo','Móvel','Peça','C (mm)','L (mm)','Espessura','Material','Fita','Furos'],...m.pecas.map(p=>[GRUPO[p.grupo],p.mod,p.nome,num(p.C),num(p.L),p.esp,material(p,m.cfg),p.fita||(p.larga?`${p.larga} (45 mm, na obra)`:''),p.furos.length])];
+  salva(`cozinha-adalberto-${m.med.cookE?'':'modelo-antigo-'}${m.pecas.length}-pecas-${carimbo()}.csv`,'\ufeff'+l.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\r\n'),'text/csv');
  }
 
  // ---------- passo a passo
@@ -217,7 +229,7 @@ function setup(){
   ${txt(p.L/2,-9*u,`L2 · ${num(p.L)}`)}${txt(p.L/2,p.C+17*u,'L1')}${txt(-10*u,p.C/2,`C1 · ${num(p.C)}`,gira(-10*u))}${txt(p.L+17*u,p.C/2,'C2',gira(p.L+17*u))}<g data-guia></g>
   ${fs.map(f=>{const c=TIPOS[f.tipo][1],fora=f.face==='ext';if(f.face in B){const v=f.face[0]==='L',s=f.face==='L2'||f.face==='C1';return `<rect x="${v?f.x-4:s?f.x:f.x-f.prof}" y="${v?(s?0:p.C-f.prof):f.y-4}" width="${v?8:f.prof}" height="${v?f.prof:8}" fill="${c}" fill-opacity=".45"/>`}
    return `<circle cx="${f.x}" cy="${f.y}" r="${Math.max(f.d/2,2.6*u)}" fill="${c}" fill-opacity="${fora?0:f.d>40?.25:.85}" stroke="${c}" stroke-width="${1.3*u}"${fora?` stroke-dasharray="${2*u}"`:''}/>`}).join('')}</svg></div><div>
-  <p class="nota">${esc(p.mod)} · ${medida(p)} mm · ${material(p,m.cfg)}. Visto pela face de dentro. Fita, em laranja: ${p.fita?p.fita.split(' ').join(', ')+', '+corFita(p,m.cfg).toLowerCase():'nenhuma'}.${p.larga?` Depois de colar o engrosso, passe fita de 45 mm em ${p.larga.split(' ').join(', ')}.`:''}${p.aparar?' '+p.aparar:''}${p.livre?' O lado do puxador fica sem fita.':''}${p.janela?' '+(p.grupo==='aereo'?'A janela é a passagem para o armário do canto. Corte em casa, com serra tico-tico, antes de montar: um furo em cada canto primeiro, para não trincar. Depois passe fita branca nas bordas.':'A janela é cortada em casa, com serra tico-tico, depois de conferir o esgoto com o móvel no lugar. Sele as bordas do corte.'):''}${p.rasgos.length?` Rasgo de ${num(p.rasgos[0][1])} mm a ${num(p.rasgos[0][0])} de C1, com 7,5 de fundo.`:''} ${onde}</p>
+  <p class="nota">${esc(p.mod)} · ${medida(p)} mm · ${material(p,m.cfg)}. Visto pela face de dentro. Fita, em laranja: ${p.fita?p.fita.split(' ').join(', '):'nenhuma'}.${p.larga?` Depois de colar o engrosso, passe fita de 45 mm em ${p.larga.split(' ').join(', ')}.`:''}${p.aparar?' '+p.aparar:''}${p.livre?' O lado do puxador fica sem fita.':''}${p.janela?' '+(p.grupo==='aereo'?'A janela é a passagem para o armário do canto. Corte em casa, com serra tico-tico, antes de montar: um furo em cada canto primeiro, para não trincar. Depois passe fita branca nas bordas.':'A janela é cortada em casa, com serra tico-tico, depois de conferir o esgoto com o móvel no lugar. Sele as bordas do corte.'):''}${p.rasgos.length?` Rasgo de ${num(p.rasgos[0][1])} mm a ${num(p.rasgos[0][0])} de C1, com 7,5 de fundo.`:''} ${onde}</p>
   ${p.grupo==='balcao'?'<p class="nota">Furos calculados pela regra dos módulos lidos. No pedido, valem os da central.</p>':p.manual?'<p class="cav">Peça pequena: a central pode não furar. Fure na montagem.</p>':''}${p.mod==='Réguas dos aéreos'?'<p class="nota">Peça estreita: confirme a largura mínima de corte e fita da central.</p>':''}
   ${fs.length?`<p class="nota">Toque num furo para ver a medida no desenho.</p><table class="cfu"><thead><tr><th>Furo</th><th>De C1</th><th>De L2</th><th>Fundo</th></tr></thead><tbody>${fs.map(f=>`<tr data-f="${f.k}"><td><i style="background:${TIPOS[f.tipo][1]}"></i>${TIPOS[f.tipo][0]}${BORDA[f.face]?`<small>${BORDA[f.face]}</small>`:''}</td><td>${num(f.x)}</td><td>${num(f.y)}</td><td>${num(f.prof)}</td></tr>`).join('')}</tbody></table>`:`<p>Sem furo de fábrica.${p.mat==='moldura'||p.mod.startsWith('Réguas')?' O parafuso 4,0×30 vem de dentro da caixa, na montagem.':''}</p>`}</div></div>`;
   tela.append(d);d.querySelector('[data-volta]').onclick=()=>d.remove();d.querySelectorAll('[data-irma]').forEach(b=>b.onclick=()=>abrePeca(irmas[+b.dataset.irma]));
@@ -278,7 +290,7 @@ function setup(){
   const li=l=>`<ul class="cl">${l.map(([a,b,c])=>`<li><div><span>${a}${c?`<small>${c}</small>`:''}</span><b>${b}</b></div></li>`).join('')}</ul>`;
   const alto=Math.max(...o.furos.map(f=>f.chao)),de=par=>{const l=[];for(const f of o.furos.filter(f=>f.parede===par)){let q=l.find(q=>q.m===f.mod);if(!q)l.push(q={m:f.mod,c:f.chao,v:[]});q.v.push(num(f.canto))}return li(l.map(q=>[q.m==='Moldura da coluna'?'Nicho do micro-ondas':q.m,q.v.join(' · '),q.c===alto?'':`a ${num(q.c)} do chão`]))};
   const T=totais(m,['aereo','moldura']),ex={};for(const f of m.ferr)if(f.grupo==='balcao'&&(f.cab||f.obra))ex[f.tipo]=(ex[f.tipo]||0)+1;
-  const fer=Object.entries(T.fer).filter(([k])=>!k.startsWith('Puxador')).map(([k,n])=>{const mais=k.startsWith('Parafuso 4,0×30')?ex.moldura:k==='Parafuso 4,0×35'?ex.longo:k.startsWith('Cantoneira')?ex.cantoneira:0;return [k.replace(', moldura e união','').replace(', moldura de 36',''),Math.ceil(n+mais),k.startsWith('Parafuso 6')?'Bucha própria para tijolo furado, se for o caso. Use arruela.':mais?`${mais} são dos balcões: frentes de gaveta, fechamento e réguas do canto, que vêm sem furo.`:k.includes('155°')?'Só para as duas portas do aéreo do canto. O orçamento 24904184 já traz 4 de 165°. Se comprar de outra marca, confira a furação da porta e do calço.':k.startsWith('Minifix')?'Para emendar chapa de topo com chapa: canto em L e moldura. Furo de 8 mm com 34 de fundo e tambor de 15 dos dois lados. A haste comum, de um lado só, não serve.':k.startsWith('Pistão')?'Para a porta que abre para cima, no armário do depurador.':'']}).concat(m.med.sobeDep?[]:[['Limitador de abertura','2',`Um por dobradiça, da mesma marca, na porta ${m.med.cookE?'do aéreo das gavetas':'do depurador'} que fica ao lado da coluna. Sem ele, ela bate a 92°.`]]).sort((a,b)=>{const k=x=>['Parafuso 6','Parafuso 4','Cavilha','Cantoneira','Dobradiça'].findIndex(n=>x[0].startsWith(n));return (k(a)+9)%9-(k(b)+9)%9}),bar=o.puxadores,nb=bar.balcao.length+bar.aereo.filter(b=>!b.usada).length;
+  const fer=Object.entries(T.fer).filter(([k])=>!k.startsWith('Puxador')).map(([k,n])=>{const mais=k.startsWith('Parafuso 4,0×30')?ex.moldura:k==='Parafuso 4,0×35'?ex.longo:k.startsWith('Cantoneira')?ex.cantoneira:0;return [k.replace(', moldura e união','').replace(', moldura de 36',''),Math.ceil(n+mais),k.startsWith('Parafuso 6')?'Bucha própria para tijolo furado, se for o caso. Use arruela.':mais?`${mais} são dos balcões: frentes de gaveta, fechamento e réguas do canto, que vêm sem furo.`:k.includes('155°')?'Só para as duas portas do aéreo do canto. O orçamento já traz 4 de 165°. Se comprar de outra marca, confira a furação da porta e do calço.':k.startsWith('Minifix')?'Para emendar chapa de topo com chapa: canto em L e moldura. Furo de 8 mm com 34 de fundo e tambor de 15 dos dois lados. A haste comum, de um lado só, não serve.':k.startsWith('Pistão')?'Para a porta que abre para cima, no armário do depurador.':'']}).concat(m.med.sobeDep?[]:[['Limitador de abertura','2',`Um por dobradiça, da mesma marca, na porta ${m.med.cookE?'do aéreo das gavetas':'do depurador'} que fica ao lado da coluna. Sem ele, ela bate a 92°.`]]).sort((a,b)=>{const k=x=>['Parafuso 6','Parafuso 4','Cavilha','Cantoneira','Dobradiça'].findIndex(n=>x[0].startsWith(n));return (k(a)+9)%9-(k(b)+9)%9}),bar=o.puxadores,nb=bar.balcao.length+bar.aereo.filter(b=>!b.usada).length;
   const rod=RODAPE.reduce((a,r)=>a+Math.max(r[2],r[3]),0)/100,comprar=[...fer,
    ['Puxador perfil, barra de 3 m',nb,'Para balcões e aéreos. Comprando junto, a sobra de um serve no outro. Sobra pouco: um corte errado pede mais uma barra.'],
    ['Rodapé de 15 cm, barra de 3 m',Math.ceil(rod/3),`${num(rod)} m à vista, com presilhas para os pés. Sem ele, os pés aparecem.`],
@@ -314,7 +326,7 @@ function setup(){
   const alvo=m.pecas.filter(p=>daqui(p)&&(ver.portas||!porta(p))).map(p=>[dist(p.box),ret(p.box,cor[p.mat])]);
   const pux=ver.portas?m.ferr.filter(f=>f.tipo==='puxador'&&daqui(m.mods.find(x=>x.chave===f.mod))).map(f=>[dist(f.box)+.01,ret(f.box,'#c3c7cb')]):[];
   const el=m.eletros,ex=[];
-  if(prof==='z')ex.push([60,ret([m.med.cookX,87.5,0,55,1.5,46],'#263735')],[49,ret(el.depurador,'#f7f7f5')],[48,ret(el.micro,'#e9ecee')+ret([el.micro[0]+3,el.micro[1]+4,0,36,22,1],'#5a656a')]);
+  if(prof==='z')ex.push(...(ver.granito?[[60,ret([m.med.cookX,87.5,0,55,1.5,46],'#263735')]]:[]),[49,ret(el.depurador,'#f7f7f5')],[48,ret(el.micro,'#e9ecee')+ret([el.micro[0]+3,el.micro[1]+4,0,36,22,1],'#5a656a')]);
   else if(fundoP)ex.push([80,ret(el.geladeira,'#dfe5e7')]);
   // perfil dos móveis das outras paredes, em cinza
   const perf=[],risca=(a,b,y,h,so)=>perf.push(`<rect x="${Math.min(X(a),X(b))}" y="${Yv(y+h)}" width="${Math.abs(b-a)}" height="${h}" fill="${so?'none':'url(#cRis)'}" stroke="#8b938f" stroke-width="${so?.6:.35}"${so?' stroke-dasharray="3 2"':''}/>`);
@@ -328,7 +340,7 @@ function setup(){
    [y0,y1].map(y=>`<text x="${W+31}" y="${Yv(y)+1.8}" font-size="5" fill="#a4570c">▸ ${num(y)} do chão</text>`).join('');
   return `<svg viewBox="-8 -30 ${W+80} ${T+58}" role="img" aria-label="${titulo}, vista de frente com medidas"><defs><pattern id="cRis" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#e9ebe5"/><path d="M0 0V5" stroke="#c3c9c2" stroke-width="1"/></pattern></defs>
   <rect width="${W}" height="${T}" fill="#fffefb" stroke="#465952" stroke-width="1.2"/>${m.mods.filter(x=>x.grupo==='balcao'&&daqui(x)&&x.med[2]>5).map(x=>{const b=m.pecas.find(p=>p.mod===x.chave&&p.nome==='Base').box,a=b[i],w=b[i+3];return (x.chave==='Pia'?[...new Set(pesDe('Pia',a-1.8,w+3.6,0,55).map(q=>q[0]))]:pes(a-1,w+2)).map(u=>ret([i===0?u:0,0,i===2?u:0,4,15,4],'#4a5557')).join('')}).join('')}${pecas}${perf.join('')}
-  <rect y="${Yv(87.5)}" width="${W===285?285:fundoP?85:169}" ${W===285?'':`x="${sentido>0?0:W-169}"`} height="2.5" fill="#6d7471"/>
+  ${ver.granito?`<rect y="${Yv(87.5)}" width="${W===285?285:fundoP?85:169}" ${W===285?'':`x="${sentido>0?0:W-169}"`} height="2.5" fill="#6d7471"/>`:''}
   ${ver.furos||ver.tomadas?camada(fundoP?'Geladeira':prof==='z'?'Fundo':'Pia',X,Yv,88,T,!ver.furos):''}${fila(mods('aereo'),-14)}<text x="0" y="-23" font-size="6" font-weight="700" fill="#203e38">Aéreos</text>${fila(mods('balcao'),T+11)}<text x="0" y="${T+22}" font-size="6" font-weight="700" fill="#203e38">Balcões · total ${W}</text>${altura}</svg>`;
  }
  if(new URLSearchParams(location.search).has('conjunto'))abrir();
@@ -356,8 +368,8 @@ function criaCena(T,canvas,area,cot,toque){
   const f=g('fundo');poe(f,[0,0,-5,285,TT,5],0xe1ded6);for(let x=0;x<285;x+=33)for(let y=0;y<TT-6;y+=50)poe(f,[x+.2,y+.2,-.05,Math.min(32.6,284.8-x),Math.min(49.6,TT-6-y),.1],0xf5f4ed);
   poe(g('esq'),[-5,0,0,5,TT,170],0xe9e7df);poe(g('dir'),[285,0,0,5,TT,166],0xe9e7df);
   const pe=g('pes');for(const [mod,x,z,w,d] of LUGAR(M.med.comCanto)){const lado=mod==='Pia';for(const [p,q] of lado?pesDe(mod,z,d,x,w):pesDe(mod,x,w,z,d,M.med.cookE))poe(pe,[lado?q:p,0,lado?p:q,4,15,4],0x354043).userData.mod=mod}
-  const gr=g('granito'),st=0x5d6663;for(const b of PEDRA)poe(gr,b,st);
-  poe(gr,[11,87.5,76.5,34,.25,50],0x9aabb0);poe(gr,[14,87.6,79.5,28,.3,44],0x657a83);for(const b of [[0,98,95.5,5,2,2],[4,98,95.5,2,19,2],[4,116,95.5,18,2,2],[20,111,95.5,2,6,2]])poe(gr,b,0xaab9bf);
+  const gr=g('granito'),to=g('torneira'),st=0x5d6663;for(const b of PEDRA)poe(gr,b,st);
+  poe(gr,[11,87.5,76.5,34,.25,50],0x9aabb0);poe(gr,[14,87.6,79.5,28,.3,44],0x657a83);for(const b of [[0,98,95.5,5,2,2],[4,98,95.5,2,19,2],[4,116,95.5,18,2,2],[20,111,95.5,2,6,2]])poe(to,b,0xaab9bf);
   const cx=M.med.cookX;poe(gr,[cx,87.5,4,55,1.2,46],0x202626);for(const [x,z] of [[13.5,16],[41.5,16],[13.5,37],[41.5,37]])poe(gr,[cx+x-6,88.7,z-6,12,1.4,12],0x4a5557);
   const ro=g('rodape');for(const [x,z,w,d] of RODAPE)poe(ro,[x,.4,z,w,14.4,d],0xa9afb1);
   const po=g('pontos');for(const p of PONTOS.filter(p=>p.z))poe(po,[.1,p.y-2.5,p.z-2.5,.8,5,5],parseInt(p.cor.slice(1),16));for(const [a,b] of PROIBIDO)poe(po,[.05,88,a,.3,TT-88,b-a],0xffffff).material=vid(0xb3261e,.24);
@@ -378,7 +390,6 @@ function criaCena(T,canvas,area,cot,toque){
   M=m;din.clear();ambiente();liso.moldura.color.set({frape:0x7d766f,branco:0xf1eee6,madeira:0xa8927a}[m.cfg.cor]);liso.moldura.emissive.set({frape:0x7d766f,branco:0,madeira:0x4a3c2c}[m.cfg.cor]);
   pecas=m.pecas.map(p=>{
    const g=new T.Group();g.matrixAutoUpdate=false;const o=p.janela||p.cano?vazada(g,p):poe(g,p.box,liso[p.mat]);o.userData.p=p;if(!cpu){const l=new T.LineSegments(p.janela||p.cano?new T.EdgesGeometry(o.geometry,30):arestas,traco);l.position.copy(o.position);l.scale.copy(o.scale);g.add(l);g.l=l}
-   if(p.frenteFrape){const iw=p.fr.findIndex(Boolean),t=p.box.slice();t[iw]=p.fr[iw]>0?p.box[iw]+p.box[iw+3]-.05:p.box[iw]-.02;t[iw+3]=.07;poe(g,t,liso.frente)} // fita da cor da porta na borda da frente
    din.add(g);const b=p.box,c=V([b[0]+b[3]/2,b[1]+b[4]/2,b[2]+b[5]/2]);let abre=V(p.fr);
    if(porta(p))abre.multiplyScalar(26);else if(p.mat==='moldura'||p.mod==='Réguas dos aéreos'){abre.multiplyScalar(13);if(p.para)abre.addScaledVector(V(p.para),-13)}else abre.set(0,0,0);if(p.mat==='tira')abre.set(0,0,0);
    let eixo=null;if(p.sobe){const a=V([0,1,2].map(k=>Math.abs(p.pos.U[k]))),iw=p.fr.findIndex(Boolean),q=[c.x,b[1]+b[4],c.z];q[iw]=p.fr[iw]>0?b[iw]+b[iw+3]:b[iw];eixo={c:V(q),a,s:a.clone().cross(V([0,-1,0])).dot(V(p.fr))>0?1:-1}}
@@ -426,7 +437,7 @@ function criaCena(T,canvas,area,cot,toque){
    o.visible=!!v;o.matrix.copy(m0);o.matrixWorldNeedsUpdate=true;
   }
   const at=k=>{const i=u.ets.findIndex(e=>e.extra===k);return i<0||i<u.passo};
-  amb.granito.visible=toda&&ver.balcoes&&!raioX&&at('granito');amb.eletros.visible=toda&&!raioX&&at('eletros');amb.pes.visible=toda&&ver.balcoes;if(toda)for(const o of amb.pes.children)o.visible=u.ets.findIndex(e=>e.sel({mod:o.userData.mod,nome:'Base'}))<u.passo;amb.rodape.visible=toda&&ver.balcoes&&!raioX&&at('rodape');
+  amb.torneira.visible=toda&&ver.balcoes&&!raioX&&at('granito');amb.granito.visible=amb.torneira.visible&&ver.granito;amb.eletros.visible=toda&&!raioX&&at('eletros');amb.pes.visible=toda&&ver.balcoes;if(toda)for(const o of amb.pes.children)o.visible=u.ets.findIndex(e=>e.sel({mod:o.userData.mod,nome:'Base'}))<u.passo;amb.rodape.visible=toda&&ver.balcoes&&!raioX&&at('rodape');
   amb.eletros.children.forEach(o=>o.visible=true);
   for(const k of ['chao','fundo'])amb[k].visible=toda;amb.fundo.visible=toda&&Math.cos(giro)>-.05;amb.fios.visible=amb.fundo.visible&&u.passo===u.ets.length;amb.esq.visible=toda&&Math.sin(giro)>-.03;amb.dir.visible=toda&&Math.sin(giro)<.03;amb.pontos.visible=raioX&&amb.esq.visible;
   if(foco!==iso){foco=iso;centra(iso)}
