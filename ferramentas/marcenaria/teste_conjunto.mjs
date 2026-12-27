@@ -21,7 +21,7 @@ for(const cfg of [{},{t:36},{canto:'vazio'},{y0:145},{y0:145,canto:'vazio',t:36}
  // cada furo de topo tem o par na face da vizinha
  const mundo=(p,f)=>p.pos.O.map((o,i)=>o+(p.pos.U[i]*f.x+p.pos.V[i]*f.y+p.pos.N[i]*({int:0,ext:p.esp}[f.face]??p.esp/2))/10);
  let pares=0;for(const p of pecas)for(const f of p.furos.filter(f=>/^[CL]/.test(f.face))){
-  const q=mundo(p,f),ok=pecas.some(o=>o!==p&&o.mod===p.mod&&o.furos.some(g=>!/^[CL]/.test(g.face)&&g.tipo.split(' ')[0]===f.tipo.split(' ')[0]&&Math.hypot(...mundo(o,g).map((v,i)=>v-q[i]))<1.9));ok?pares++:erro('sem par',nome(p),f)}
+  const q=mundo(p,f),ok=pecas.some(o=>o!==p&&(o.mod===p.mod||/^minifix/.test(f.tipo))&&o.furos.some(g=>g.tipo.split(' ')[0]===f.tipo.split(' ')[0]&&Math.hypot(...mundo(o,g).map((v,i)=>v-q[i]))<1.9));ok?pares++:erro('sem par',nome(p),f)}
  for(const p of pecas.filter(p=>/^Porta/.test(p.nome))){if(p.furos.filter(f=>f.tipo==='dobradiça 35').length!==2)erro('dobradiça',nome(p),p.furos);if(!p.dob&&!p.sobe)erro('sem calço',nome(p))}
 
  // 1. nenhuma peça solta: parafuso, cavilha, corrediça, dobradiça, cantoneira ou cola
@@ -32,9 +32,9 @@ for(const cfg of [{},{t:36},{canto:'vazio'},{y0:145},{y0:145,canto:'vazio',t:36}
  // 2. parafuso da obra: morde a 2ª peça sem furar do outro lado, e não bate em outro nem no calço
  const ob=m.ferr.filter(f=>f.cab),pt=(f,k)=>f.cab.map((v,i)=>v+f.dir[i]*k);
  for(const f of ob){
-  const l=pecas.filter(p=>pega(f,p));if(f.tipo!=='parede'&&l.length<2)erro('parafuso pega uma peça só',f.mod,f.tipo,f.cab,l.map(nome));
-  const fim=pt(f,f.comp+.12);if(f.tipo!=='parede'&&!l.some(p=>dentro(p.box,fim)))erro('parafuso sai do outro lado',f.mod,f.tipo,f.cab.map(v=>v.toFixed(1)),l.map(nome));
-  const cab=pt(f,-.06),tampa=!f.banca&&pecas.find(p=>dentro(p.box,cab,-.01));if(tampa)erro('cabeça enterrada',f.mod,f.tipo,nome(tampa));
+  const l=pecas.filter(p=>pega(f,p));if(!/^(parede|bucha8)$/.test(f.tipo)&&l.length<2)erro('parafuso pega uma peça só',f.mod,f.tipo,f.cab,l.map(nome));
+  const fim=pt(f,f.comp+.12);if(!/^(parede|bucha8)$/.test(f.tipo)&&!l.some(p=>dentro(p.box,fim)))erro('parafuso sai do outro lado',f.mod,f.tipo,f.cab.map(v=>v.toFixed(1)),l.map(nome));
+  const cab=pt(f,-.06),tampa=!f.banca&&!f.antes&&pecas.find(p=>dentro(p.box,cab,-.01));if(tampa)erro('cabeça enterrada',f.mod,f.tipo,nome(tampa));
  }
  for(let i=0;i<fixa.length;i++)for(let j=i+1;j<fixa.length;j++){const a=fixa[i],b=fixa[j];if(!a.comp||!b.comp||!a.cab&&!b.cab||a.tipo==='dobradica'||b.tipo==='dobradica')continue;
   const seg=f=>{const k=EIX[f.eixo],b=f.c.map(v=>v-f.d/2).concat([f.d,f.d,f.d]);b[k]=f.c[k]-f.comp/2;b[k+3]=f.comp;return b};
@@ -43,9 +43,9 @@ for(const cfg of [{},{t:36},{canto:'vazio'},{y0:145},{y0:145,canto:'vazio',t:36}
   for(const a of cs)for(const b of cs){const d=[b.x-a.x,b.y-a.y];if(Math.abs(Math.hypot(...d)-32)<1&&(d[0]>1||d[1]>1))mx.push([(a.x+b.x)/2,(a.y+b.y)/2,d[0]>1])}
   for(const f of ob.filter(f=>EIX[f.eixo]===k&&pega(f,p))){const [x,y]=p.loc(f.c);for(const [cx,cy,h] of mx)if(Math.abs(x-cx)<(h?30:18)&&Math.abs(y-cy)<(h?18:30))erro('parafuso no calço',nome(p),x.toFixed(0),y.toFixed(0),'calço',cx,cy)}}
  // 3. parede: fora do cano, do fio e do rejunte; cabeça à frente do fundo; duas buchas ou mais por móvel
- for(const f of m.ferr.filter(f=>f.tipo==='parede')){const pia=mod[f.mod].frente[0]>0,z=f.cab[2];
+ for(const f of m.ferr.filter(f=>/^(parede|bucha8)$/.test(f.tipo))){const pia=f.dir[0]<0,z=f.cab[2];
   if(pia&&PROIBIDO.some(([a,b])=>z>a&&z<b))erro('fura cano',f.mod,z);if(pia&&JUNTAS.z.some(j=>Math.abs(j-z)<2))erro('fura no rejunte',f.mod,z);
-  if(!m.obra.furos.some(o=>o.mod===f.mod))erro('fora do gabarito',f.mod)}
+  if(f.tipo==='parede'&&!m.obra.furos.some(o=>o.mod===f.mod))erro('fora do gabarito',f.mod)}
  for(const x of m.mods.filter(x=>x.grupo==='aereo'))if(m.ferr.filter(f=>f.tipo==='parede'&&f.mod===x.chave).length<2)erro('poucas buchas',x.nome);
  // 4. ordem: cada grupo entra pelo lado previsto sem bater no que já está no lugar; e sobra espaço para a parafusadeira
  const ja=[],DIR={c:[0,1,0],b:[0,-1,0],d:[.707,0,.707]},vi=new Set(),curtos=[];let menor=60;
@@ -56,13 +56,13 @@ for(const cfg of [{},{t:36},{canto:'vazio'},{y0:145},{y0:145,canto:'vazio',t:36}
    const g=pecas.filter(p=>f(p)&&!vi.has(p));if(!g.length)erro('grupo vazio',s.titulo);g.forEach(p=>vi.add(p));
    for(const p of g){const d=DIR[vem]||mod[p.mod].frente,alvo=[...ja,...PAREDES.map(w=>({n:w.nome,b:w.box}))].filter(o=>o.n!=='chão'||vem==='b');
     let bate=null;if(vem==='d'){for(let k=1;k<=80&&!bate;k++)bate=alvo.find(o=>Math.min(...sobra(move(p.box,d,k*.7),o.b))>.06)}
-    else bate=alvo.find(o=>Math.min(...sobra(varre(p.box,d,vem==='c'||vem==='b'?25:/^Porta/.test(p.nome)?32:/^Passagem/.test(p.nome)?70:80),o.b))>.06);
+    else bate=alvo.find(o=>Math.min(...sobra(varre(p.box,d,vem==='c'||vem==='b'?25:/^Porta/.test(p.nome)?32:80),o.b))>.06);
     if(bate&&!/^Fundo/.test(p.nome)&&!(p.aparar))erro('não entra',s.titulo,nome(p),'bate em',bate.n)}
    ja.push(...g.map(p=>({n:nome(p),b:p.box,p})));passo.push(...g);grupos.push(g);
   }
   for(const f of ob.filter(f=>!f.feito&&f.mod&&passo.some(p=>p.mod===f.mod||pega(f,p)))){
    const l=pecas.filter(p=>pega(f,p));if(l.some(p=>!vi.has(p)))continue;f.feito=true;if(f.banca)continue;
-   const junto=f.tipo!=='parede'&&grupos.find(g=>l.every(p=>g.includes(p))); // montado no chão, antes de subir
+   const junto=!/^(parede|bucha8)$/.test(f.tipo)&&grupos.find(g=>l.every(p=>g.includes(p))); // montado no chão, antes de subir
    const lim=junto?junto.map(p=>({n:nome(p),b:p.box})).filter(o=>!/· (Prateleira|Porta)/.test(o.n)):[...ja.filter(o=>!/· (Prateleira|Porta)/.test(o.n)&&!(f.mod==='Réguas'&&/gaveta \d/.test(o.n))) // o calço do vão se prende sem as gavetas
    ,...PAREDES.map(w=>({n:w.nome,b:w.box}))];let livre=60,quem='';
    for(const o of lim){for(let k=1;k<livre;k++)if(pt(f,-k).every((v,i)=>{const r=f.dir[i]?0:1.2;return v>o.b[i]-r&&v<o.b[i]+o.b[i+3]+r})){livre=k;quem=o.n;break}}

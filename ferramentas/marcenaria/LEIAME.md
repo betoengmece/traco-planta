@@ -100,10 +100,12 @@ Temperos na ponta da pia e 4 gavetas (26/12/2026), ainda no `emL`. Balcões: 79 
 - Quatro gavetas iguais, frente de 13,6 cm. Por dentro: 35,7 × 46,2 cm, laterais com 9,6 cm úteis.
 - `LUGAR(comCanto)` diz onde começa cada balcão; os pés saem dela.
 
-## Canto dos aéreos e moldura (26/12/2026, depois dos orçamentos)
+## Canto dos aéreos e moldura (27/12/2026, depois dos orçamentos, ainda sem preço)
 
-- O aéreo do canto se comunica com o da pia 1: janela de 19 × 56 cm na lateral vizinha, cortada em casa (sobram 6 cm atrás, 7 na frente, 6 embaixo e 8 em cima), e três peças brancas de 80 mm fecham os 8 cm entre eles (700, 302 e 302). Ainda sem preço.
-- A moldura fica: é ela que dá o alinhamento dos aéreos. Não propor tirar. Ideia do usuário, em estudo: prender a moldura na parede primeiro, encaixar os armários e só então pôr as buchas deles. Falta dar folga: hoje armário e moldura têm a mesma medida.
+- Canto em L, um móvel só, como o módulo "Aéreo L 2 portas" da central (serviço de teste 24903303, só para ler as peças: 726 × 697 × 713 dá 15 peças retas). Base, tampo e prateleira em duas peças que se encontram no canto; costas de 18 mm na parede da pia. As portas giram nas pontas. As réguas do canto saíram. A largura da porta da esquerda é nossa (as duas abrem sozinhas); a do módulo passa por trás da outra e vem sem puxador. Na central, a prateleira tem 225 mm de fundo; aqui, 280.
+- Medidas: canto 69,5 × 66,8; gavetas 35,5; pia 1 com uma porta; pia 2 com duas. Portas do fundo com 35 e da pia com 32.
+- A moldura fica e vai para a parede ANTES dos armários. Folga: 3 mm na altura (em cima) e 2 mm na largura de cada vão. Coluna e geladeira sobem já com a moldura delas, sem folga.
+- Fixação sem nada por dentro: minifix embutido entre as chapas, ripa de 5 cm embaixo (parafusada na chapa ainda na bancada, porque rente à parede a parafusadeira não entra) e cantoneiras em cima. Escorar a frente no granito até as buchas dos armários. A moldura só alinha; quem segura é a bucha de cada armário.
 
 ## Orçamentos atuais (Modullar, 26/12/2026, nenhum autorizado)
 
