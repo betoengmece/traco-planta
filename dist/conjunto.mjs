@@ -323,7 +323,7 @@ function setup(){
  }
  function vista(titulo,prof,sentido,W,sel){
   const {y0,y1,t,yc}=m.med,T=cfg.teto,i=prof==='z'?0:2,ip=prof==='z'?2:0,fundoP=titulo.includes('geladeira');
-  const X=v=>sentido>0?v:W-v,Yv=y=>T-y,cor={tira:'#dcb67c',caixa:'#fbfaf6',fundo:'#f0eee7',frente:'#b7afa6',moldura:{frape:'#a89f95',branco:'#ffffff',madeira:'#cfae86'}[m.cfg.cor]};
+  const X=v=>sentido>0?v:W-v,Yv=y=>T-y,cor={tira:'#dcb67c',caixa:'#fbfaf6',fundo:'#f0eee7',frente:'#b7afa6',moldura:{frape:'#b7afa6',branco:'#ffffff',madeira:'#cfae86'}[m.cfg.cor]};
   const ret=(b,fill,extra='')=>{const a=X(sentido>0?b[i]:b[i]+b[i+3]);return `<rect x="${a.toFixed(2)}" y="${Yv(b[1]+b[4]).toFixed(2)}" width="${b[i+3].toFixed(2)}" height="${b[4].toFixed(2)}" fill="${fill}" stroke="#5f6668" stroke-width=".35"${extra}/>`};
   const daqui=x=>sel(x.fr||x.frente),dist=b=>fundoP?285-b[0]:b[ip]+b[ip+3];
   const alvo=m.pecas.filter(p=>daqui(p)&&(ver.portas||!porta(p))).map(p=>[dist(p.box),ret(p.box,cor[p.mat])]);
@@ -391,7 +391,7 @@ function criaCena(T,canvas,area,cot,toque){
   const geo=new T.ExtrudeGeometry(s,{depth:e,bevelEnabled:false});geo.rotateY(Math.PI/2);geo.translate(x,0,0);const o=new T.Mesh(geo,liso[p.mat]);g.add(o);return o;
  }
  function mostra(m){
-  M=m;din.clear();ambiente();liso.moldura.color.set({frape:0x7d766f,branco:0xf1eee6,madeira:0xa8927a}[m.cfg.cor]);liso.moldura.emissive.set({frape:0x7d766f,branco:0,madeira:0x4a3c2c}[m.cfg.cor]);
+  M=m;din.clear();ambiente();liso.moldura.color.set({frape:0x8c857f,branco:0xf1eee6,madeira:0xa8927a}[m.cfg.cor]);liso.moldura.emissive.set({frape:0x8c857f,branco:0,madeira:0x4a3c2c}[m.cfg.cor]);
   pecas=m.pecas.map(p=>{
    const g=new T.Group();g.matrixAutoUpdate=false;const o=p.janela||p.cano?vazada(g,p):poe(g,p.box,liso[p.mat]);o.userData.p=p;if(!cpu){const l=new T.LineSegments(p.janela||p.cano?new T.EdgesGeometry(o.geometry,30):arestas,traco);l.position.copy(o.position);l.scale.copy(o.scale);g.add(l);g.l=l}
    din.add(g);const b=p.box,c=V([b[0]+b[3]/2,b[1]+b[4]/2,b[2]+b[5]/2]);let abre=V(p.fr);
