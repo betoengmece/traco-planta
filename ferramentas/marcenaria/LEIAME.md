@@ -158,6 +158,6 @@ R$ 3.359,22, não autorizado: material 2.005,04, serviço 1.354,18. 81 peças, 1
 
 ## Cooktop à esquerda (27/12, opção `cook:'esq'`, sem orçamento)
 
-- Balcão "Gavetas e cooktop" espelhado (`cookEsq`): cooktop de 74,7 a 129,7 cm, centrado no encontro das portas e no montante (102,2), a pedido do dono; o depurador vai de 70,1 a 150,1, com centro em 110, gavetas à direita. Nos aéreos, o do depurador (81) encosta no canto e o das gavetas (37,4) na coluna, com a porta girando do outro lado.
+- Balcão "Gavetas e cooktop" espelhado (`cookEsq`): cooktop de 74,7 a 129,7 cm, centrado no encontro das portas e no montante (102,2), a pedido do dono; o depurador vai de 62,2 a 142,2, no mesmo centro: fica pendurado na chapa de baixo, que é uma só, e pega 7,4 cm do aéreo do canto. Parafusos longe das laterais, em 67,8 a 71,4, gavetas à direita. Nos aéreos, o do depurador (81) encosta no canto e o das gavetas (37,4) na coluna, com a porta girando do outro lado.
 - O armário do depurador passa a ter os mesmos 70 de altura e uma chapa de baixo só vai do canto à coluna: saem a lateral do depurador e a chapa em cima dele. 205 peças. Depurador a 61,7 do granito; a porta do canto passa por cima dele.
 - `cook:'dir'` continua igual ao serviço 24904184. O teste roda as duas.

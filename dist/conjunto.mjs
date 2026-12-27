@@ -1,5 +1,5 @@
 // Tela "Cozinha completa": a cozinha da Casa Adalberto inteira, balcões + aéreos + moldura, peça por peça.
-import {cozinha,totais,material,EXTRAS,paraCentral,num,parafusos,PADRAO,CAMPOS,JUNTO,PONTOS,TOMADAS,PROIBIDO,PROIBIDOF,PROIBIDOG,RODAPE,GRANITO,PEDRA,LUGAR,USA,pes,pesDe} from './conjunto-modelo.mjs?v=25';
+import {cozinha,totais,material,EXTRAS,paraCentral,num,parafusos,PADRAO,CAMPOS,JUNTO,PONTOS,TOMADAS,PROIBIDO,PROIBIDOF,PROIBIDOG,RODAPE,GRANITO,PEDRA,LUGAR,USA,pes,pesDe} from './conjunto-modelo.mjs?v=26';
 import {cpuView} from './cpu-view.mjs';
 
 const CHAVE='traco-conjunto-v4',OBRA='traco-obra-v1',menu=document.querySelector('.project-links');
