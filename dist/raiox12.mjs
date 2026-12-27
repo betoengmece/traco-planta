@@ -40,11 +40,12 @@ export function modelo({canto=false,fundos=false,folgas=false,emL=false,cookEsq=
   }
   // Gaveta: caixa de u0 até u1 por dentro do vão, com corrediça de 1,3 de cada lado.
   function gaveta(n,u0,u1,y,alt,prof,contra,fundoL,fundoP,trilho,solta){ // solta: contra frente e contra fundo sem rasgo, em cima do fundo inteiro (a central não usina menos de 200 mm)
+   const fg=cookEsq?.1:0;fundoL-=fg;fundoP-=fg; // 1 mm a menos que o fundo dos rasgos, para a gaveta fechar no esquadro
    if(solta)fundoP=prof;const s=solta?2.8:0;
    const a=u0+1.35,b=u1-1.35-E,w0=55-prof,m=n?' '+n:'';
    p(`Lateral ${vira?'esquerda':'direita'} gaveta`+m,prof*10,alt*10,a,y,w0,E,alt,prof);p(`Lateral ${vira?'direita':'esquerda'} gaveta`+m,prof*10,alt*10,b,y,w0,E,alt,prof);
    for(const [nome,w] of [['Contra frente gaveta',55-E],['Contra fundo gaveta',w0]])p(nome+m,(b-a-E)*10,(contra-s)*10,a+E,y+s,w,b-a-E,contra-s,E);
-   p('Fundo gaveta'+m,fundoL*10,fundoP*10,a+E-.75,y+1,w0+(prof-fundoP)/2,fundoL,E,fundoP);
+   p('Fundo gaveta'+m,fundoL*10,fundoP*10,a+E-.75+fg/2,y+1,w0+(prof-fundoP)/2,fundoL,E,fundoP);
    for(const [f,s] of [[a,1],[b+E,-1]])for(const w of [55-E/2,w0+E/2])for(const h of [5.07,contra-2.2])junta('S',f,s,y+h,w); // o de baixo fica 22 acima do rasgo do fundo, que vai de 10 a 28,7
    for(const u of [u0,u1-1.3])cx('trilho',u,y+alt/2-2.2,55-trilho-.3,1.3,4.4,trilho);
   }
@@ -53,6 +54,7 @@ export function modelo({canto=false,fundos=false,folgas=false,emL=false,cookEsq=
  {const m=modulo('Gavetas e cooktop',fundo(62),125);m.caixa(true);
   const M=(u,a)=>cookEsq?125-u-a:u; // cookEsq: o mesmo balcão espelhado, com o cooktop do lado do canto da pia
   m.p('Divisória',664,513.3,M(43.8,E),CH+E,3.67,E,66.4,51.33);
+  if(cookEsq){const u=M(43.8,E)+E/2;for(const w of [10,30,51])m.cil('parafuso',.4,3.5,'y',u,CH+1.75,w);for(const w of [48.5,52.5])m.cil('parafuso',.4,3.5,'y',u,CH+H-1.75,w)} // segura corrediças, dobradiças e pedra: 3 por baixo da base e 2 por cima da travessa
   for(let i=0,q=emL?4:3,v=69.7/q;i<q;i++){const y=CH+.3+i*v,n=q-i; // v = altura de cada gaveta com o vão
    m.gaveta(n,M(E,42),M(E,42)+42,y+2.2,v-4.5,49.83,v-5,37.2,47.73,45);
    m.p('Frente gaveta '+n,(v-3.8)*10,442.5,M(.3,44.25),y,55,44.25,v-3.8,E,'frente');m.cx('puxador',M(.3,44.25),y+v-3.8,55,44.25,3.4,E)}

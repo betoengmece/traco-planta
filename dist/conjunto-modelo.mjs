@@ -1,7 +1,7 @@
 // Cozinha completa da Casa Adalberto: balcões do serviço 24891055, com o da pia esticado até o canto, + aéreos com moldura (tamponamento).
 // Medidas em cm no ambiente (x = parede do fundo, z = laterais, y = altura) e em mm nas peças.
 // Os aéreos são projeto nosso, com as regras de furação lidas nos balcões do Corte Cloud.
-import {modelo as balcoes} from './raiox12.mjs?v=13';
+import {modelo as balcoes} from './raiox12.mjs?v=14';
 import {arquivo} from './marcenaria-modulo.mjs?v=m4';
 const E=1.8,F6=.6,D=32,DC=45,X=[1,0,0],Y=[0,1,0],Z=[0,0,1],neg=v=>v.map(n=>-n||0);
 export const PADRAO={y0:165,H:70,yn:118,t:18,cor:'frape',teto:270,gel:180,canto:'movel',cook:'dir'}; // cook: 'dir' = como orçado; 'esq' = cooktop e depurador do lado do canto da pia, gavetas à direita
@@ -106,7 +106,7 @@ export function cozinha(cfg={}){
     p('Porta basculante',C,larg*10,.3,y,d+.2,larg,C/10,E,'frente');cx('puxador',.3,y-3.4,d+.2,larg,3.4,E);
     for(const u of [10.3,W-10.3])cil('dobradica',3.5,1.25,'w',u,h-.3-2.15,d+.2+.625);
     const kg=C*larg/1e5*KG[18];cx('pistao',E,h-25.6,d-9.5,1.2,18,1.2);ferr.at(-1).forca=[60,80,100,120,150,180].find(n=>n>=kg*9.81*(C/2000)/.098)||200},
-   prateleira(y=h/2,recuo=1){const L=I,P=A-.6-recuo;p('Prateleira',L*10,P*10,E,y,2.65,L,E,P);
+   prateleira(y=h/2,recuo=1){const fp=cookE?.2:0,L=I-fp,P=A-.6-recuo;p('Prateleira',L*10,P*10,E+fp/2,y,2.65,L,E,P); // 1 mm de folga de cada lado
     for(const u of [E,W-E-1.5])for(const w of [6,A-3])cx('cantoneira',u,y-1.5,w,1.5,1.5,1.2)},
    // ripa em pé sob a borda da frente da prateleira, para vão de uns 62: presa pelas laterais, por fora, e pela prateleira, por cima
    ripa(y=h/2,recuo=1){const w0=2.65+A-.6-recuo-E,w=w0+E/2;p('Ripa da frente',I*10,50,E,y-5,w0,I,5,E);pecas.at(-1).frente=neg(Y);
@@ -140,7 +140,7 @@ export function cozinha(cfg={}){
   q('Fundo do canto',h-2*E,D-2.45,B(1.85,E,2.45,F6,h-2*E,D-2.45),{esp:6,mat:'fundo',...fx});
   q('Reforço do canto',h-2*E,8,B(0,E,E,E,h-2*E,8),fx);q('Reforço da emenda',h-2*E,10,B(0,E,D-5,E,h-2*E,10),fx);q('Travessa de fixação do lado',K-D-5,10,B(0,h-E-10,D+5,E,10,K-D-5),fx);
   q('Lateral esquerda',h,D,B(0,0,K,D,h,E),fx);
-  q('Prateleira',I-2.65,P,B(2.65,h/2,2.65,I-2.65,E,P));q('Prateleira y',K-zp,P,B(2.65,h/2,zp,P,E,K-zp),fx);
+  q('Prateleira',I-2.65-(cookE?.1:0),P,B(2.65,h/2,2.65,I-2.65-(cookE?.1:0),E,P));q('Prateleira y',K-zp-(cookE?.1:0),P,B(2.65,h/2,zp,P,E,K-zp-(cookE?.1:0)),fx);
   const cil=(tipo,d,comp,eixo,x,y,z)=>ferr.push({mod:cq,grupo:'aereo',tipo,d,comp,eixo,c:[x,y0+y,z]}),EI={x:0,y:1,z:2};
   const jt=(k,eixo,f,s,c)=>{const v=[...c],i=EI[eixo];v[i]=f+s*(k==='S'?1.75:E+.4);k==='S'?cil('parafuso',.4,3.5,eixo,...v):cil('cavilha',.8,3,eixo,...v)},mf=(eixo,x,y,z)=>cil('minifix',.8,4.4,eixo,x,y,z);
   const W=[[3.7,'S'],[5.7,'K'],[15.8,'K'],[23.8,'K'],[25.8,'S']];

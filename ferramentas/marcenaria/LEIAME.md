@@ -183,3 +183,9 @@ R$ 3.359,22, não autorizado: material 2.005,04, serviço 1.354,18. 81 peças, 1
 - Não encurtar só o aéreo do depurador: ele avança 14 cm da frente e a porta do canto pararia em 102°.
 - Coluna do micro-ondas segue com 45 de altura (base a 195, igual à da geladeira): 20 cm livres em cima do aparelho. Só as duas laterais de moldura da coluna mudaram, de 936 para 986. 208 peças.
 - Tomada do depurador a 160 do chão, embaixo do armário.
+
+## Revisão do JSON por outra IA (27/12, só `esq`)
+
+- Procedia: divisória do gaveteiro sem parafuso (nunca teve, nem no 24904184). Agora 5 de 4,0×35, com furo: base a 10, 30 e 51 cm da parede, travessa dianteira a 48,5 e 52,5. Fundos das gavetas 1 mm menores nos dois sentidos; prateleiras dos aéreos 2 mm menores e as do canto 1.
+- Não procedia: portas do canto da geladeira (as duas abrem para o lado da geladeira, dobradiça na divisória e no montante), portas do aéreo do canto (dobradiça nas pontas), minifix da moldura (a chapa do fundo começa a 3 mm da parede: 77 + 3 = 80), montantes da pia, folga da corrediça (o vão é 420, não 422: 13,5 por lado), furos da travessa do lado e das cantoneiras.
+- A confirmar com a Modullar: altura visível do puxador perfil (34, mais 4 de fresta) e furação da corrediça.
