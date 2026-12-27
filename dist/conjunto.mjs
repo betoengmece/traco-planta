@@ -1,6 +1,7 @@
 // Tela "Cozinha completa": a cozinha da Casa Adalberto inteira, balcões + aéreos + moldura, peça por peça.
 import {cozinha,totais,material,EXTRAS,paraCentral,num,parafusos,PADRAO,YN,Y0,HOOD,CAMPOS,JUNTO,PONTOS,TOMADAS,PROIBIDO,PROIBIDOF,PROIBIDOG,RODAPE,GRANITO,PEDRA,LUGAR,USA,pes,pesDe} from './conjunto-modelo.mjs?v=43';
 import {cpuView} from './cpu-view.mjs';
+import {expostos} from './parafusos-vista.mjs?v=1';
 
 const CHAVE='traco-conjunto-v5',OBRA='traco-obra-v1',menu=document.querySelector('.project-links');
 const TIPOS={'cavilha':['Cavilha ø8','#b9702c'],'parafuso passante':['Parafuso, furo passante ø3','#7a4bb0'],'parafuso topo':['Furo guia do parafuso ø3','#2f6fb5'],
@@ -97,7 +98,7 @@ function setup(){
  const VELHOS={reto:{nome:'Canto de baixo só pela porta da pia',nota:'Orçamento 24905139, de 27/12/2026. A cuba tapa o canto. Não autorize.',cfg:{...ATUAL,bal:'reto'}},dir:{nome:'Cooktop à direita',nota:'Orçamento 24904184, de 27/12/2026. Não autorize: a divisória das gavetas está sem parafusos.',cfg:{...PADRAO}}};
  let guardada={...ATUAL,...dele,...le(CHAVE,{})},cfg=guardada,velho='',obra={ok:[],med:{},...le(OBRA,{})};
  let tela,cena,m,ets=JUNTO,passo=JUNTO.length,separa=0,aberto=0,tocando=0,espera=0,anima=0,iso='',sel=null,modo='3d',erro3d='';
- const ver={raio:false,portas:true,moldura:true,aereos:true,balcoes:true,cotas:false,furos:false,tomadas:true,granito:true};
+ const ver={raio:false,portas:true,moldura:true,aereos:true,balcoes:true,cotas:false,furos:false,tomadas:true,granito:true,parafusos:true};
  const $=s=>tela.querySelector(s);
 
  async function abrir(){
@@ -110,7 +111,7 @@ function setup(){
   tela=document.createElement('dialog');tela.id='cTela';tela.setAttribute('aria-label','Cozinha completa');
   tela.innerHTML=`<header><h2>Cozinha completa</h2><button data-v="3d">3D</button><button data-v="vistas">Vistas</button><button data-v="obra">Obra</button><button data-hist aria-haspopup="dialog">Histórico</button><button data-x aria-label="Fechar">✕</button></header>
   <section class="cv"><div class="cc"><canvas aria-label="Cozinha em 3D. Arraste para girar, toque numa peça para ver o que é."></canvas><svg class="cot" aria-hidden="true"></svg><div class="cvi" hidden></div><div class="cob" hidden></div>
-  <div class="cf"><button data-iso="" hidden>‹ Cozinha toda</button><button data-k="raio">Raio-x</button><button data-k="portas">Portas</button><button data-k="moldura">Moldura</button><button data-k="aereos">Aéreos</button><button data-k="balcoes">Balcões</button><button data-k="granito">Granito</button><button data-k="cotas">Cotas</button><button data-k="tomadas">Tomadas</button><button data-k="furos">Furos e canos</button></div>
+  <div class="cf"><button data-iso="" hidden>‹ Cozinha toda</button><button data-k="raio">Raio-x</button><button data-k="portas">Portas</button><button data-k="moldura">Moldura</button><button data-k="aereos">Aéreos</button><button data-k="balcoes">Balcões</button><button data-k="granito">Granito</button><button data-k="cotas">Cotas</button><button data-k="tomadas">Tomadas</button><button data-k="parafusos">Parafusos</button><button data-k="furos">Furos e canos</button></div>
   <div class="ck2" role="status" hidden><span></span><button data-modelo="">Voltar ao atual</button></div>
   <div class="cz"><button data-z="1.3" aria-label="Aproximar">+</button><button data-z=".77" aria-label="Afastar">−</button><button data-centro aria-label="Recentrar">⌂</button></div>
   <div class="cp" hidden></div></div>
@@ -156,8 +157,9 @@ function setup(){
   h.innerHTML=`<div><h3>Histórico</h3><button data-modelo="" class="${velho?'':'on'}"><b>Modelo atual</b><small>Cooktop à esquerda, canto de baixo aberto pelos dois lados</small></button>${Object.entries(VELHOS).map(([k,v])=>`<button data-modelo="${k}" class="${velho===k?'on':''}"><b>${v.nome}</b><small>${v.nota}</small></button>`).join('')}<button data-propostas><b>As 12 propostas de cozinha</b><small>Do começo, com móveis prontos de loja e as primeiras versões em L e em U.</small></button><button data-fecha>Fechar</button></div>`;
   tela.append(h);h.querySelector('button').focus();
  }
- const botoes=()=>{
-  tela.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k;b.classList.toggle('on',ver[k]);b.setAttribute('aria-pressed',ver[k]);b.hidden=modo==='vistas'?!['portas','granito','tomadas','furos'].includes(k):k==='furos'||!!iso&&!['raio','portas','cotas'].includes(k)});
+ const tapa=m=>{const l=expostos(m,PEDRA),f=l.filter(e=>/^(frente|moldura)$/.test(e.dono?.mat)).length;return `${l.length-f} brancos e ${f} frapê`};
+const botoes=()=>{
+  tela.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k;b.classList.toggle('on',ver[k]);b.setAttribute('aria-pressed',ver[k]);b.hidden=modo==='vistas'?!['portas','granito','tomadas','furos'].includes(k):k==='furos'||!!iso&&!['raio','portas','cotas','parafusos'].includes(k)});
   tela.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===modo));tela.classList.toggle('obra',modo==='obra');const fora=modo!=='3d';
   $('.cvi').hidden=modo!=='vistas';$('.cob').hidden=modo!=='obra';$('.cf').hidden=modo==='obra';$('.cz').hidden=$('.cb').hidden=fora;$('.ck2').hidden=!velho;$('.ck2 span').textContent=velho?`Modelo antigo: ${VELHOS[velho].nome.toLowerCase()}`:'';$('.cf [data-iso]').hidden=!iso||fora;if(fora)$('.cp').hidden=true;else chip();
  };
@@ -297,7 +299,7 @@ function setup(){
    ...(T.larga?[['Fita de 45 mm',num(T.larga)+' m','A borda de 36 mm leva uma fita só, colada depois do engrosso.']]:[]),
    ['Selador ou verniz','1','Passe em todo corte feito na obra, nas bordas da janela do fundo da pia e no furo da tampa. MDF cru incha com água.'],
    ['Silicone antifungo','1','Entre granito e parede, e na cuba.'],
-   ['Tapa-furo e batente de silicone','1 de cada','O batente vai também na porta da ponta, que encosta na parede a 97°.']];
+   ['Tapa-furo adesivo',tapa(m),'Um por cabeça de parafuso à vista, as que o 3D mostra em rosa. Quase todas só aparecem com a porta ou a gaveta aberta.'],['Batente de silicone','1 cartela','O batente vai também na porta da ponta, que encosta na parede a 97°.']];
   C.innerHTML=sec('antes','Antes de pedir',`${lista.filter(l=>obra.ok.includes(l[0])).length} de ${lista.length}`,`<p>Meça cada parede em três alturas, em cm. O app diz se cabe.</p>${PAR.map(([k,n])=>`<fieldset class="me"><legend>${n}</legend><div>${ALT.map((a,i)=>`<label>${a}<input type="number" inputmode="decimal" step="0.1" min="0" data-med="${k+i}" value="${obra.med[k+i]??''}"></label>`).join('')}</div><output data-cabe="${k}"></output></fieldset>`).join('')}<div class="ck">${lista.map(([id,t,d])=>`<label><input type="checkbox" data-ok="${id}"${obra.ok.includes(id)?' checked':''}><span><b>${t}</b><small>${d}</small></span></label>`).join('')}</div>`)+
   sec('pontos','Canos e tomadas',`${PONTOS.length+TOMADAS.length} pontos`,`<h3>Tomadas que existem</h3><p>Do canto × do chão, em cm. Lidas nas fotos, com o rejunte de régua: erro de uns 3 cm. Confira com a trena antes de furar.</p>${li(TOMADAS.map(e=>[m.med.cookE&&e.notaEsq?'Tomada ao lado do cooktop':e.nome,`${num(e.canto)} × ${num(e.chao)}`,m.med.cookE&&e.notaEsq||e.nota]))}${o.novas.length?`<h3>Tomadas a fazer</h3><p>De sobrepor, com canaleta de 20 × 10 mm por fora do azulejo. Peça ao eletricista para conferir fio, disjuntor e terra antes.</p>${li(o.novas.map(e=>[e.nome,`${num(e.canto)} × ${num(e.chao)}`,e.nota]))}`:''}<h3>Canos e buchas</h3><p>Na parede da pia e na do fundo, contando do canto entre as duas.</p>${li(PONTOS.map(p=>[p.nome+(p.x?', fundo':', pia'),`${num(p.x??p.z)} × ${num(p.y)}`,p.nota||(p.y>m.med.yb?'Fica escondida atrás do aéreo.':'Fica à vista, logo abaixo dos aéreos. Tampe com massa ou rejunte.')]))}`)+
   sec('furos','Gabarito dos furos',`${o.furos.length} furos`,`<p>Os furos de cima ficam numa linha só: ${num(alto)} cm do chão, ou ${num(alto-GRANITO)} acima do granito. Marque com o móvel já pousado no sarrafo, 5 cm abaixo desta linha. Os números servem para conferir e fugir dos canos. Todos contam a partir do canto da pia com o fundo; na parede da geladeira, do canto dela com o fundo.</p>${[['Fundo','Parede do fundo',285,1],['Pia','Parede da pia',170,-1],['Geladeira','Parede da geladeira',166,1]].map(([p,n,W,s])=>`<figure><figcaption>${n}</figcaption><div class="rola">${gabarito(p,W,s)}</div>${de(p)}</figure>`).join('')}`)+
@@ -401,6 +403,8 @@ function criaCena(T,canvas,area,cot,toque){
     const livre=[0,0,0];livre[iu]=-p.dob;const s=new T.Vector3(0,1,0).cross(V(livre)).dot(V(p.fr))>0?1:-1;eixo={c:V(q),a:V([0,1,0]),s}}
    return {p,g,o,c,abre,eixo};
   });
+  // cabeças de parafuso à vista, em rosa e maiores que o real, presas à peça delas
+  rosas=expostos(m,PEDRA).map(e=>{const x=pecas.find(q=>q.p===e.dono),k=e.dir.findIndex(Boolean),o=new T.Mesh(new T.CylinderGeometry(1.1,1.1,.4,cpu?6:14),rosa);if(!k)o.rotation.z=Math.PI/2;if(k===2)o.rotation.x=Math.PI/2;o.position.set(...e.cab.map((v,i)=>v-e.dir[i]*.1));x?.g.add(o);return o});
   ferr=m.ferr.map(f=>{
    let o,c;if(f.box){o=new T.Group();poe(o,f.box,fm[f.tipo]);const b=f.box;c=[b[0]+b[3]/2,b[1]+b[4]/2,b[2]+b[5]/2]}
    else{o=new T.Group();const q=new T.Mesh(new T.CylinderGeometry(f.d/2,f.d/2,f.comp,cpu?6:10),fm[f.tipo]);if(f.eixo==='x')q.rotation.z=Math.PI/2;if(f.eixo==='z')q.rotation.x=Math.PI/2;q.position.set(...f.c);o.add(q);c=f.c}
@@ -410,7 +414,7 @@ function criaCena(T,canvas,area,cot,toque){
    return {f,o,c,dono};
   });
  }
- const I=new T.Matrix4();
+ const I=new T.Matrix4(),rosa=new T.MeshBasicMaterial({color:0xff1fa2});let rosas=[];
  function matriz(x,u){
   const mt=I.clone();if(u.aberto&&!(presa(x.p)&&!u.iso)){
    if(x.eixo)mt.multiply(new T.Matrix4().makeTranslation(x.eixo.c)).multiply(new T.Matrix4().makeRotationAxis(x.eixo.a,x.eixo.s*u.aberto*abreAng(x.p))).multiply(new T.Matrix4().makeTranslation(x.eixo.c.clone().negate()));
@@ -432,6 +436,7 @@ function criaCena(T,canvas,area,cot,toque){
    let v=i<u.passo&&(toda?(p.grupo==='balcao'?ver.balcoes:p.grupo==='aereo'?ver.aereos:ver.moldura):p.mod===iso);if(porta(p)&&!ver.portas)v=false;if(toda&&!ver.portas&&/^(Frente|Fechamento|Vista)/.test(p.nome))v=false;
    g.visible=v;vis.set(p,v);x.o.material=u.sel===p?marca:(raioX?raio:liso)[p.mat];const mt=matriz(x,u),d=desloca(x,u,i);x.m=new T.Matrix4().makeTranslation(d).multiply(mt);g.matrix.copy(x.m);g.matrixWorldNeedsUpdate=true;
   }
+  for(const o of rosas)o.visible=ver.parafusos&&u.passo===u.ets.length;
   const mostraF=raioX||iso;
   for(const x of ferr){
    const {f,o}=x;let v,m0=I;
