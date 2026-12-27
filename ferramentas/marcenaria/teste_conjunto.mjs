@@ -86,9 +86,9 @@ for(const cfg of [{},{t:36},{canto:'vazio'},{y0:145},{y0:145,canto:'vazio',t:36}
  if(m.med.VAO-80<.5)erro('vão do depurador');if(m.eletros.micro[2]<2)erro('micro-ondas encosta na parede');
  for(const p of pecas.filter(p=>/^Porta/.test(p.nome)&&p.grupo==='aereo'))for(const o of pecas.filter(o=>o!==p&&(o.mat==='moldura'||/^Régua|^Porta/.test(o.nome)))){const iw=p.fr.findIndex(Boolean),iu=iw?0:2,s=sobra(p.box,o.box);if(s[iw]<.5||s[1]<1)continue;const g=-s[iu];if(g>-.01&&g<.25)erro('folga da porta',nome(p),'|',nome(o),(g*10).toFixed(1)+' mm')}
  // 7. sarrafo: dentro do vão, com a travessa pousada nele, escondido pelo fundo e sem passar do alinhamento das outras linhas
- const sr=pecas.filter(p=>p.mat==='pinus');for(const p of sr){const k=p.fr.findIndex(Boolean),tv=pecas.filter(o=>/^Travessa de fixação/.test(o.nome)&&Math.abs(o.box[1]-p.box[1]-p.box[4])<.01&&Math.min(sobra(o.box,p.box)[k],sobra(o.box,p.box)[2-k])>1);
+ const sr=pecas.filter(p=>p.mat==='tira');for(const p of sr){const k=p.fr.findIndex(Boolean),tv=pecas.filter(o=>/^Travessa de fixação/.test(o.nome)&&Math.abs(o.box[1]-p.box[1]-p.box[4])<.01&&Math.min(sobra(o.box,p.box)[k],sobra(o.box,p.box)[2-k])>.5);
   if(tv.length!==1)erro('travessa não pousa no sarrafo',nome(p),tv.map(nome));if(Math.abs(p.box[1]+7-m.med.linha)>.01)erro('sarrafo fora da linha',nome(p))}
- if(sr.length!==9)erro('sarrafos',sr.length);
+ if(sr.length!==18)erro('sarrafos',sr.length);
  console.log(JSON.stringify(cfg),pecas.length,'peças',m.ferr.length,'ferragens',pares,'pares','menor espaço para a parafusadeira',menor,'cm',m.avisos);
  if(V&&!Object.keys(cfg).length){console.log(giros);const q={};for(const [l,f,o] of curtos){const k=f.mod+' '+f.tipo+' '+o;(q[k]??=[]).push(l)}console.log(q);console.log(JSON.stringify(totais(m,['aereo','moldura'])),JSON.stringify(totais(m,['balcao'])),m.med)}
 }

@@ -106,14 +106,19 @@ Temperos na ponta da pia e 4 gavetas (26/12/2026), ainda no `emL`. Balcões: 79 
 - Medidas: canto 69,5 × 66,8; gavetas 35,5; pia 1 com uma porta; pia 2 com duas. Portas do fundo com 35 e da pia com 32.
 - **Não esquecer no próximo orçamento:** as duas portas do canto abrem 155° e pedem 4 dobradiças de 155° ou 165°, no lugar das de 110° que a central põe sozinha. Conferir a furação do modelo.
 - **Ordem (decidida pelo dono em 27/12, depois da pesquisa):** sarrafos, armários, moldura por último, parafusada por dentro das caixas. Antes a ideia era a moldura primeiro, com ripas embaixo e cantoneiras em cima; saiu.
-- Sarrafo de pinus 15 × 70 por armário, dentro do vão de 18 mm atrás do fundo, com a travessa de fixação pousada nele. Fica para sempre. Todos com a borda de cima a 223,2 cm do chão. Não pode ser um só corrido: as laterais das caixas vão até a parede. Parafuso 5×50, bucha 8, cabeça embutida. As buchas 6×90 da travessa continuam.
+- Sarrafo de 12 × 70 (duas tiras de MDF 6 mm coladas, da sobra; a central não vende pinus) por armário, dentro do vão de 18 mm atrás do fundo, com a travessa de fixação pousada nele. Fica para sempre. Todos com a borda de cima a 223,2 cm do chão. Não pode ser um só corrido: as laterais das caixas vão até a parede. Parafuso 5×50, bucha 8, cabeça embutida. As buchas 6×90 da travessa continuam.
 - Canto com o mesmo fundo dos outros nas duas paredes (6 mm recuado). No lugar das costas de 18 mm: dois reforços em pé (80 e 100 mm), um no canto e outro em cima da emenda da base, e travessa de fixação no lado da pia. As cantoneiras de trás da prateleira pegam nos reforços.
-- Moldura sem folga. Em cima, régua de 12 cm só na frente. As duas chapas de baixo se unem em L no chão com minifix; as réguas de cima também. A lateral do depurador entra entre as gavetas e o depurador, durante a montagem.
+- Extras da sobra (`EXTRAS`): ripas de 7 e 10 cm, ripa frapê de 12 e dois retalhos de teste. Moldura sem folga. Em cima, régua de 12 cm só na frente. As duas chapas de baixo se unem em L no chão com minifix; as réguas de cima também. A lateral do depurador entra entre as gavetas e o depurador, durante a montagem.
 
-## Orçamentos atuais (Modullar, 26/12/2026, nenhum autorizado)
+## Orçamentos atuais (Modullar, 26 e 27/12/2026, nenhum autorizado)
+
+- **24903979, aéreos e moldura (27/12, o atual):** R$ 4.453,25 (material 2.434,20, serviço 2.019,05). 129 peças: 2 chapas frapê, 2 brancas de 18, 1 de 6; 22 dobradiças de 110°, 4 de 165° (entram sozinhas com o "Aéreo L 2 portas"), 100 minifix. Sarrafos e ripas como "Fundo avulso"; moldura como "Tampo avulso" com Preferências > Avançadas > Dispositivos de montagem > "Sem furação", menos as chapas de 1049 e 1312 (emenda do L) e as duas de 604 × 470.
+  Diferenças do projeto: no canto, costas de 18 mm na parede da pia (664 × 295 e 664 × 330) em vez do fundo recuado com reforços; prateleiras de 225 mm em vez de 280; caixas com minifix em vez de parafuso; porta esquerda do canto de 694 × 342, passando por trás da outra, sem puxador.
+  "Tornar lista editável" apaga furos e componentes: não usar. Cada lote do navegador tem limite de 50 s.
+- Com os balcões (24903047): R$ 7.823,23 somando os dois.
 
 - 24903047, balcões com o montante: R$ 3.369,98 (material 2.008,40, serviço 1.361,58). 82 peças, 1 chapa frapê e 3 brancas.
-- 24903079, aéreos e moldura: R$ 4.788,06 (material 2.436,35, serviço 2.351,71). 102 peças, 2 chapas frapê, 2 brancas de 18 e 1 de 6; 26 dobradiças, 187 minifix. Moldura feita com "Tampo avulso", que já vem com minifix nas pontas e fita só na frente. Porta do canto 270 (no modelo 321,5). Apoio da régua em frapê, e não branco.
+- 24903079, aéreos e moldura (versão anterior): R$ 4.788,06 (material 2.436,35, serviço 2.351,71). 102 peças, 2 chapas frapê, 2 brancas de 18 e 1 de 6; 26 dobradiças, 187 minifix. Moldura feita com "Tampo avulso", que já vem com minifix nas pontas e fita só na frente. Porta do canto 270 (no modelo 321,5). Apoio da régua em frapê, e não branco.
 - Soma: R$ 8.158,04, sem frete e embalagem.
 - 24903163, os dois unidos (Meus serviços > Unir ou excluir; cria cópia e mantém os originais e as edições da lista): R$ 8.142,47. Mesmas chapas: 3 frapê, 5 brancas de 18, 1 de 6.
 - 24903173, unidos sem a moldura decorativa (fica a da coluna do micro-ondas e as réguas): R$ 7.256,21, 171 peças, 2 chapas frapê. Antes de pedir assim, alargar o aéreo das gavetas em 18 mm: a lateral de 718 enchia o vão até o depurador.

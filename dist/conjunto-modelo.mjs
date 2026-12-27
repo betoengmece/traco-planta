@@ -56,10 +56,11 @@ export function cozinha(cfg={}){
  for(const y of [31.5,64.5])for(const z of [85.5,118.5])solto('Pia',3,[5.45,y,z],neg(X),1); // tampa da janela do esgoto
  for(const u of [276.5])for(const y of [16.8,81.7])canton('Canto','balcao',[u,y,53.8,1.5,1.5,1.2]);
  // ---- aéreos
- // Sarrafo de pinus 15 × 70 na parede, dentro do vão de trás da caixa: a travessa de fixação pousa nele. Fica lá para sempre, escondido.
+ // Sarrafo na parede: duas tiras de MDF 6 mm coladas, 12 × 70 mm (sai da sobra da chapa), dentro do vão de trás da caixa: a travessa de fixação pousa nele. Fica lá para sempre, escondido.
  const SR='Sarrafos dos aéreos';
- const sarrafo=(nome,loc,u,comp,h,us)=>{solta(SR,'Sarrafo, '+nome[0].toLowerCase()+nome.slice(1),comp,7,loc.b(u,h-E-17,0,comp,7,1.5),'pinus',neg(loc.frente),loc.frente,{esp:15});
-  for(const x of us)obra(SR,'moldura','bucha8',5,loc.b(x,h-E-13.5,1.5,0,0,0).slice(0,3),neg(loc.frente),.5)};
+ const sarrafo=(nome,loc,u,comp,h,us)=>{const n=nome[0].toLowerCase()+nome.slice(1);
+  for(const k of [0,1])solta(SR,'Sarrafo, '+n+(k?' · 2ª tira':''),comp,7,loc.b(u,h-E-17,k*.6,comp,7,.6),'tira',neg(loc.frente),loc.frente,{esp:6});
+  for(const x of us)obra(SR,'moldura','bucha8',5,loc.b(x,h-E-13.5,1.2,0,0,0).slice(0,3),neg(loc.frente),.5)};
  function movel(nome,loc,W,h,d=D,paredeU=[8,W-8]){
   mods.push({nome,chave:nome,grupo:'aereo',med:[W,h,d],frente:loc.frente});const I=W-2*E;
   const p=(n,C,L,u,y,w,a,hh,cc,mat='caixa',esp=18)=>pecas.push({mod:nome,grupo:'aereo',nome:n,C:r1(C),L:r1(L),esp,box:loc.b(u,y,w,a,hh,cc),mat,manual:false});
@@ -155,7 +156,7 @@ export function cozinha(cfg={}){
  solta(rg,'Apoio da régua da parede',Hc,6,f0.b(282,0,D-6,E,Hc,6),'caixa',neg(X),Z);
  for(const y of [24,47])obra(rg,'moldura','moldura',3,[282-E,y0+H*y/70,D-3],X);
  // ---- moldura. Vai depois dos armários, parafusada por dentro deles. Em cima basta uma régua de 12 cm na frente: o resto ninguém vê.
- grupoM(SR,Z,[285,7,1.5]);const RC=12;
+ grupoM(SR,Z,[285,7,1.2]);const RC=12;
  const mf='Moldura do fundo',mp='Moldura da pia',mc='Moldura da coluna',mg='Moldura da geladeira',yb=y0-t,HL=y1+t-(yn-t);
  grupoM(mf,Z,[285,H+2*t,Df]);grupoM(mp,X,[167-Df,H+2*t,Df]);grupoM(mc,Z,[WC,HL,Dc]);grupoM(mg,neg(X),[82,HG+2*t,Dc]);
  chapa(mf,'Régua de cima',F,[Df-RC,y1,Df-RC,XC-Df+RC,t,RC],'y',1);
@@ -223,7 +224,7 @@ export const JUNTO=[
  ['Balcões do fundo','Gavetas e cooktop, depois o canto da geladeira. Sem as gavetas, parafuse a lateral do gaveteiro no calço do vão, por dentro: é o que prende este lado ao da pia. Nivele nos pés e una, alinhados na frente. Cada um leva dois pés embaixo da divisória, e o do cooktop mais um na frente, embaixo do montante: é por ali que o peso da pedra desce. São 7 e 6. Ponha a prateleira antes do montante, e parafuse divisórias e montante por baixo antes desses pés.',[[deMod('Gavetas e cooktop','Canto'),'f']]],
  ['Temperos e réguas',m=>'Temperos na ponta da pia. As réguas descem por cima, já juntas em L, e se prendem '+(m.med.comCanto?'por dentro do armário do canto.':'com cantoneiras por dentro do canto. Depois do granito não há acesso.'),[[deMod('Temperos'),'f'],[deMod('Réguas'),'c']]],
  ['Granito',m=>(m.med.comCanto?'Só com os balcões nivelados e unidos. No canto a pedra já fica apoiada.':'Antes, prenda um sarrafo na parede do canto vazio, de 62 × 62 cm, para apoiar a pedra.')+' Frontão até 6 cm, por causa da torneira.',[],'granito'],
- ['Sarrafos',m=>'Risque uma linha de nível só, a '+num(m.med.linha)+' cm do chão ('+num(m.med.linha-GRANITO)+' do granito): é a borda de cima de todos. Pinus de 15 × 70 mm, um por armário, com a cabeça do parafuso embutida. Ficam para sempre, dentro do vão de trás. Se a parede tiver barriga, desbaste o sarrafo: ele não pode passar de 18 mm.',[[p=>p.mod==='Sarrafos dos aéreos','f']]],
+ ['Sarrafos',m=>'Risque uma linha de nível só, a '+num(m.med.linha)+' cm do chão ('+num(m.med.linha-GRANITO)+' do granito): é a borda de cima de todos. Cada um são duas tiras de 6 mm, coladas na véspera, com a cabeça do parafuso embutida. Ficam para sempre, dentro do vão de trás, que tem 18 mm: sobram 6 para a parede torta.',[[p=>p.mod==='Sarrafos dos aéreos','f']]],
  ['Aéreo do canto','É o primeiro, em duas pessoas. A travessa de trás pousa no sarrafo e segura o peso enquanto você aperta as buchas nas duas paredes. Confira o prumo e o esquadro: todos os outros seguem este.',[[semPorta(deMod('Aéreo do canto')),'d']]],
  ['Aéreos do fundo','Gavetas, encostado no canto. Depois a lateral da moldura, por dentro dele, e o do depurador encostado nela. Una as caixas alinhadas na frente antes de apertar na parede. A passagem do cabo do depurador já vem aberta, com serra-copo.',[[semPorta(deMod('Aéreo das gavetas')),'f'],[comeca('Moldura do fundo','Lateral do depurador'),'f'],[semPorta(deMod('Aéreo do depurador')),'f']]],
  ['Coluna do micro-ondas','Monte no chão, com a moldura dela. Suba em duas pessoas e encoste no do depurador.',[[p=>semPorta(deMod('Coluna do micro-ondas'))(p)||p.mod==='Moldura da coluna','f']]],
@@ -358,7 +359,14 @@ function detalha(m){
 }
 
 // ---------- quantidades
-export const COR={pinus:'Pinus 15 mm',caixa:'Branco 18 mm',fundo:'Branco 6 mm',frente:'Frapê 18 mm',moldura:{frape:'Frapê 18 mm',branco:'Branco 18 mm',madeira:'Amadeirado 18 mm'}};
+export const COR={tira:'Branco 6 mm',caixa:'Branco 18 mm',fundo:'Branco 6 mm',frente:'Frapê 18 mm',moldura:{frape:'Frapê 18 mm',branco:'Branco 18 mm',madeira:'Amadeirado 18 mm'}};
+// Ripas a mais, tiradas da sobra das chapas: calço, apoio, conserto e teste de broca. Não aparecem no 3D.
+export const EXTRAS=[
+ {nome:'Ripa extra de 7 cm',C:1350,L:70,esp:18,mat:'caixa',fita:'',q:4,uso:'calço, apoio e suporte'},
+ {nome:'Ripa extra de 10 cm',C:1350,L:100,esp:18,mat:'caixa',fita:'',q:2,uso:'refazer uma travessa'},
+ {nome:'Ripa extra frapê',C:1350,L:120,esp:18,mat:'moldura',fita:'C1',q:2,uso:'refazer uma régua da moldura'},
+ {nome:'Retalho de teste branco',C:300,L:150,esp:18,mat:'caixa',fita:'',q:1,uso:'testar broca e parafuso'},
+ {nome:'Retalho de teste frapê',C:300,L:150,esp:18,mat:'moldura',fita:'',q:1,uso:'testar broca e parafuso'}];
 export const material=(p,c)=>p.mat==='moldura'?COR.moldura[c.cor]:COR[p.mat];
 export function chapas(ps){ // encaixe em faixas, 2750 × 1850, serra de 4 mm: serve de estimativa
  const W=2735,H=1835,k=4,it=ps.map(p=>[Math.max(p.C,p.L),Math.min(p.C,p.L)]).sort((a,b)=>b[1]-a[1]||b[0]-a[0]),fx=[];
@@ -371,7 +379,7 @@ export function chapas(ps){ // encaixe em faixas, 2750 × 1850, serra de 4 mm: s
  const cheio=ch.length;return {n:cheio?cheio-1+Math.min(1,Math.ceil(ch[cheio-1]/H*2)/2):0,area:ps.reduce((a,p)=>a+p.C*p.L/1e6,0)};
 }
 export function totais(m,grupos){
- const ps=m.pecas.filter(p=>grupos.includes(p.grupo)&&p.mat!=='pinus'),mat={},fer={},fita={};let larga=0;
+ const ps=m.pecas.filter(p=>grupos.includes(p.grupo)),mat={},fer={},fita={};let larga=0;
  for(const p of ps){const k=material(p,m.cfg);(mat[k]??=[]).push(p);const q=k.replace(/ \d+ mm/,''),borda=b=>(b[0]==='C'?p.C:p.L)/1000;
   for(const b of p.fita.split(' ').filter(Boolean))fita[q]=(fita[q]||0)+borda(b);for(const b of (p.larga||'').split(' ').filter(Boolean))larga+=borda(b)}
  const N={parafuso:'Parafuso 4,0×35',longo:'Parafuso 4,0×35',cavilha:'Cavilha 8×30',cantoneira:'Cantoneira 2 furos',moldura:'Parafuso 4,0×30, moldura e união',uniao:'Parafuso 4,0×30, moldura e união',m50:'Parafuso 4,0×50, moldura de 36',parede:'Parafuso 6×90 com bucha 10',bucha8:'Parafuso 5×50 com bucha 8',minifix:'Minifix completo',pistao:'Pistão a gás'};
@@ -381,6 +389,6 @@ export function totais(m,grupos){
   else if(f.tipo==='trilho')fer['Corrediça, par']=(fer['Corrediça, par']||0)+.5;
   else if(N[f.tipo]){const n=N[f.tipo]+(f.forca?` ${f.forca} N`:'');fer[n]=(fer[n]||0)+1}
  }
- if(grupos.includes('moldura'))fer['Sarrafo de pinus 15 × 70 mm, metros']=Math.ceil(m.pecas.filter(p=>p.mat==='pinus').reduce((a,p)=>a+p.C,0)/100)/10;
- return {n:ps.length,mat:Object.fromEntries(Object.entries(mat).map(([k,v])=>[k,chapas(v)])),fer,fita,larga};
+ if(grupos.includes('moldura'))for(const e of EXTRAS)for(let i=0;i<e.q;i++){const k=material(e,m.cfg),q=k.replace(/ \d+ mm/,'');(mat[k]??=[]).push(e);if(e.fita)fita[q]=(fita[q]||0)+e.C/1000}
+ return {n:ps.length+(grupos.includes('moldura')?EXTRAS.reduce((a,e)=>a+e.q,0):0),mat:Object.fromEntries(Object.entries(mat).map(([k,v])=>[k,chapas(v)])),fer,fita,larga};
 }
