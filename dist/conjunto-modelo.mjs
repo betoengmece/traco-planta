@@ -1,7 +1,7 @@
 // Cozinha completa da Casa Adalberto: balcões do serviço 24891055, com o da pia esticado até o canto, + aéreos com moldura (tamponamento).
 // Medidas em cm no ambiente (x = parede do fundo, z = laterais, y = altura) e em mm nas peças.
 // Os aéreos são projeto nosso, com as regras de furação lidas nos balcões do Corte Cloud.
-import {modelo as balcoes} from './raiox12.mjs?v=10';
+import {modelo as balcoes} from './raiox12.mjs?v=11';
 import {arquivo} from './marcenaria-modulo.mjs?v=m4';
 const E=1.8,F6=.6,D=32,DC=45,X=[1,0,0],Y=[0,1,0],Z=[0,0,1],neg=v=>v.map(n=>-n||0);
 export const PADRAO={y0:165,H:70,yn:118,t:18,cor:'frape',teto:270,gel:180,canto:'movel'};
@@ -395,10 +395,11 @@ export function totais(m,grupos){
  return {n:ps.length+(grupos.includes('moldura')?EXTRAS.reduce((a,e)=>a+e.q,0):0),mat:Object.fromEntries(Object.entries(mat).map(([k,v])=>[k,chapas(v)])),fer,fita,larga};
 }
 
-// Peças de um pedido no formato do Corte Cloud (Importar peças > Carregar arquivo Cortecloud). q = 'balcoes' ou 'aereos'.
+// Peças de um pedido no formato do Corte Cloud (Importar peças > Carregar arquivo Cortecloud). q = 'balcoes', 'aereos' ou 'tudo' (balcões primeiro).
+export const NA_OBRA=['passagem','esgoto']; // serra-copo: maior que as brocas da central
 export function paraCentral(m,q){
  const mat=p=>material(p,m.cfg).replace(/ \d+ mm/,'').toLowerCase();
- const parts=m.mods.filter(x=>(x.grupo==='balcao')===(q==='balcoes')).flatMap(x=>arquivo({nome:x.nome,pecas:m.pecas.filter(p=>p.mod===x.chave).map(p=>({...p,funcao:p.nome,mat:mat(p),furos:p.manual?[]:p.furos.filter(f=>f.tipo!=='passagem')}))}).parts);
+ const parts=m.mods.filter(x=>q==='tudo'||(x.grupo==='balcao')===(q==='balcoes')).flatMap(x=>arquivo({nome:x.nome,pecas:m.pecas.filter(p=>p.mod===x.chave).map(p=>({...p,funcao:p.nome,mat:mat(p),furos:p.manual?[]:p.furos.filter(f=>!NA_OBRA.includes(f.tipo))}))}).parts);
  if(q!=='balcoes')parts.push(...arquivo({nome:'Extras da sobra',pecas:EXTRAS.map(e=>({...e,funcao:e.nome,mat:mat(e),furos:[],rasgos:[]}))}).parts);
  return {parts};
 }

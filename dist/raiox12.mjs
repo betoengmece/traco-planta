@@ -44,7 +44,7 @@ export function modelo({canto=false,fundos=false,folgas=false,emL=false}={}){
    p(`Lateral ${vira?'esquerda':'direita'} gaveta`+m,prof*10,alt*10,a,y,w0,E,alt,prof);p(`Lateral ${vira?'direita':'esquerda'} gaveta`+m,prof*10,alt*10,b,y,w0,E,alt,prof);
    for(const [nome,w] of [['Contra frente gaveta',55-E],['Contra fundo gaveta',w0]])p(nome+m,(b-a-E)*10,contra*10,a+E,y,w,b-a-E,contra,E);
    p('Fundo gaveta'+m,fundoL*10,fundoP*10,a+E-.75,y+1,w0+(prof-fundoP)/2,fundoL,E,fundoP);
-   for(const [f,s] of [[a,1],[b+E,-1]])for(const w of [55-E/2,w0+E/2])for(const h of [2.7,contra-2.2])junta('S',f,s,y+h,w);
+   for(const [f,s] of [[a,1],[b+E,-1]])for(const w of [55-E/2,w0+E/2])for(const h of [5.07,contra-2.2])junta('S',f,s,y+h,w); // o de baixo fica 22 acima do rasgo do fundo, que vai de 10 a 28,7
    for(const u of [u0,u1-1.3])cx('trilho',u,y+alt/2-2.2,55-trilho-.3,1.3,4.4,trilho);
   }
   return {p,cx,cil,porta,prateleira,caixa,gaveta};
