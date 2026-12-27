@@ -5,6 +5,7 @@
 // emL: temperos de 20 no lugar do porta-pano, na ponta da pia (que perde 5 cm), e 4 gavetas; o armário do canto ganha duas portas de 39,5 (cabem abertas antes da geladeira) e um fechamento até a parede.
 const E=1.8,CH=15,H=70;
 export function modelo({canto=false,fundos=false,folgas=false,emL=false,cookEsq=false}={}){
+ const PF=cookEsq?4:3.5; // parafuso das quinas: 4,0×40 no modelo atual (entra 22 no topo da outra chapa), 4,0×35 no que foi orçado antes
  const J=folgas?.2:0,WC=folgas?95:96.5; // J = folga total na largura
  const pecas=[],ferr=[];
  // Local de cada módulo: u = largura, y = altura, w = profundidade a partir da parede.
@@ -16,7 +17,7 @@ export function modelo({canto=false,fundos=false,folgas=false,emL=false,cookEsq=
   const cx=(tipo,u,y,w,a,h,c)=>ferr.push({mod,tipo,box:loc.b(u,y,w,a,h,c)});
   const cil=(tipo,d,comp,eixo,u,y,w)=>{const c=loc.b(u,y,w,0,0,0);ferr.push({mod,tipo,d,comp,eixo:loc.eixo[eixo],c:c.slice(0,3)})};
   // Junta em u: s=1 a lateral fica antes da peça, s=-1 depois. face = face de fora da lateral.
-  const junta=(t,face,s,y,w)=>t==='S'?cil('parafuso',.4,3.5,'u',face+s*1.75,y,w):cil('cavilha',.8,3,'u',face+s*(E+.4),y,w);
+  const junta=(t,face,s,y,w,c=PF)=>t==='S'?cil('parafuso',.4,c,'u',face+s*c/2,y,w):cil('cavilha',.8,3,'u',face+s*(E+.4),y,w);
   const porta=(nome,larg,u,lado,C=659)=>{
    p(nome,C,larg*10,u,CH+.3,55,larg,C/10,E,'frente');cx('puxador',u,CH+.3+C/10,55,larg,3.4,E);
    if(!lado)return;
@@ -46,7 +47,7 @@ export function modelo({canto=false,fundos=false,folgas=false,emL=false,cookEsq=
    p(`Lateral ${vira?'esquerda':'direita'} gaveta`+m,prof*10,alt*10,a,y,w0,E,alt,prof);p(`Lateral ${vira?'direita':'esquerda'} gaveta`+m,prof*10,alt*10,b,y,w0,E,alt,prof);
    for(const [nome,w] of [['Contra frente gaveta',55-E],['Contra fundo gaveta',w0]])p(nome+m,(b-a-E)*10,(contra-s)*10,a+E,y+s,w,b-a-E,contra-s,E);
    p('Fundo gaveta'+m,fundoL*10,fundoP*10,a+E-.75+fg/2,y+1,w0+(prof-fundoP)/2,fundoL,E,fundoP);
-   for(const [f,s] of [[a,1],[b+E,-1]])for(const w of [55-E/2,w0+E/2])for(const h of [5.07,contra-2.2])junta('S',f,s,y+h,w); // o de baixo fica 22 acima do rasgo do fundo, que vai de 10 a 28,7
+   for(const [f,s] of [[a,1],[b+E,-1]])for(const w of [55-E/2,w0+E/2])for(const h of [5.07,contra-2.2])junta('S',f,s,y+h,w,solta?3.5:PF); // o de baixo fica 22 acima do rasgo do fundo, que vai de 10 a 28,7
    for(const u of [u0,u1-1.3])cx('trilho',u,y+alt/2-2.2,55-trilho-.3,1.3,4.4,trilho);
   }
   return {p,cx,cil,porta,prateleira,caixa,gaveta};
@@ -54,13 +55,13 @@ export function modelo({canto=false,fundos=false,folgas=false,emL=false,cookEsq=
  {const m=modulo('Gavetas e cooktop',fundo(62),125);m.caixa(true);
   const M=(u,a)=>cookEsq?125-u-a:u; // cookEsq: o mesmo balcão espelhado, com o cooktop do lado do canto da pia
   m.p('Divisória',664,513.3,M(43.8,E),CH+E,3.67,E,66.4,51.33);
-  if(cookEsq){const u=M(43.8,E)+E/2;for(const w of [10,30,51])m.cil('parafuso',.4,3.5,'y',u,CH+1.75,w);for(const w of [48.5,52.5])m.cil('parafuso',.4,3.5,'y',u,CH+H-1.75,w)} // segura corrediças, dobradiças e pedra: 3 por baixo da base e 2 por cima da travessa
+  if(cookEsq){const u=M(43.8,E)+E/2;for(const w of [10,30,51])m.cil('parafuso',.4,PF,'y',u,CH+PF/2,w);for(const w of [48.5,52.5])m.cil('parafuso',.4,PF,'y',u,CH+H-PF/2,w)} // segura corrediças, dobradiças e pedra: 3 por baixo da base e 2 por cima da travessa
   for(let i=0,q=emL?4:3,v=69.7/q;i<q;i++){const y=CH+.3+i*v,n=q-i; // v = altura de cada gaveta com o vão
    m.gaveta(n,M(E,42),M(E,42)+42,y+2.2,v-4.5,49.83,v-5,37.2,47.73,45);
    m.p('Frente gaveta '+n,(v-3.8)*10,442.5,M(.3,44.25),y,55,44.25,v-3.8,E,'frente');m.cx('puxador',M(.3,44.25),y+v-3.8,55,44.25,3.4,E)}
   m.prateleira('Prateleira',M(45.6,77.6),77.6,CH+34);
   if(emL){ // montante atrás do encontro das portas: segura a frente do cooktop e, com a cantoneira do fundo, o meio da prateleira
-   m.p('Montante central',664,70,M(83.9,E),CH+E,48,E,66.4,7,'frente');for(const y of [CH+1.75,CH+H-1.75])for(const w of [49.8,53.2])m.cil('parafuso',.4,3.5,'y',M(84.8,0),y,w);
+   m.p('Montante central',664,70,M(83.9,E),CH+E,48,E,66.4,7,'frente');for(const y of [CH+PF/2,CH+H-PF/2])for(const w of [49.8,53.2])m.cil('parafuso',.4,PF,'y',M(84.8,0),y,w);
    for(const w of [3.67,46.8])m.cx('cantoneira',M(84.05,1.5),CH+32.5,w,1.5,1.5,1.2)}
   if(cookEsq){m.porta('Porta direita',39.775,.3,'a');m.porta('Porta esquerda',39.775,40.325,'b')}
   else{m.porta('Porta direita',39.775,44.9,'a');m.porta('Porta esquerda',39.775,84.925,'b')}}
@@ -71,8 +72,8 @@ export function modelo({canto=false,fundos=false,folgas=false,emL=false,cookEsq=
   m.porta('Porta esquerda',VP,k+.3,'a');m.porta('Porta direita',VP,k+VP+.6,'b');
   if(canto){ // montante segura a porta; fechamento tapa a frente que fica atrás das gavetas. Em frapê: cabem na sobra da chapa
    m.p('Montante',664,100,k,CH+E,45,E,66.4,10,'frente');m.p('Fechamento do canto',664,602,E,CH+E,53.2,k-E,66.4,E,'frente');m.p('Prateleira do canto',602-J*10,443.3,E+J/2,CH+34,3.67,k-E-J,E,44.33,'frente');
-   if(folgas){m.p('Montante central',664,100,meio-E/2,CH+E,45,E,66.4,10,'frente');for(const y of [CH+1.75,CH+H-1.75])for(const w of [47.5,52.5])m.cil('parafuso',.4,3.5,'y',meio,y,w)}
-   for(const y of [CH+1.75,CH+H-1.75]){for(const w of [47.5,52.5])m.cil('parafuso',.4,3.5,'y',k+E/2,y,w);for(const u of [10,32,54])m.cil('parafuso',.4,3.5,'y',u,y,54.1)}
+   if(folgas){m.p('Montante central',664,100,meio-E/2,CH+E,45,E,66.4,10,'frente');for(const y of [CH+PF/2,CH+H-PF/2])for(const w of [47.5,52.5])m.cil('parafuso',.4,PF,'y',meio,y,w)}
+   for(const y of [CH+PF/2,CH+H-PF/2]){for(const w of [47.5,52.5])m.cil('parafuso',.4,PF,'y',k+E/2,y,w);for(const u of [10,32,54])m.cil('parafuso',.4,PF,'y',u,y,54.1)}
    for(const [u,w] of [[E,8],[E,42],[k-1.5,46],[50,3.67]])m.cx('cantoneira',u,CH+32.5,w,1.5,1.5,1.2)}
   // Prateleira embaixo da cuba: por baixo do sifão (o ponto mais baixo dele fica a uns 39,5 do chão) e da tampa do esgoto, que continua saindo sem mexer nela.
   // Encosta por trás nos dois montantes. Cantoneiras furadas na obra: a altura se acerta com a cuba e o sifão no lugar.
@@ -83,7 +84,7 @@ export function modelo({canto=false,fundos=false,folgas=false,emL=false,cookEsq=
  {const m=modulo('Canto',fundo(187),WC);m.caixa(true);if(!emL)m.prateleira('Prateleira',E,WC-2*E,CH+34);
   if(emL){ // divisória no meio das portas: a primeira abre para o lado da geladeira e deixa a passagem livre
    m.p('Divisória',664,513.3,39.05,CH+E,3.67,E,66.4,51.33);m.prateleira('Prateleira 1',E,37.25,CH+34);m.prateleira('Prateleira 2',40.85,52.35,CH+34);
-   for(const w of [10,30,51])m.cil('parafuso',.4,3.5,'y',39.95,CH+1.75,w);for(const w of [48.5,52.5])m.cil('parafuso',.4,3.5,'y',39.95,CH+H-1.75,w);
+   for(const w of [10,30,51])m.cil('parafuso',.4,PF,'y',39.95,CH+PF/2,w);for(const w of [48.5,52.5])m.cil('parafuso',.4,PF,'y',39.95,CH+H-PF/2,w);
    m.porta('Porta direita',39.5,.3,'b');m.porta('Porta esquerda',39.5,40.1,'b');
    m.p('Fechamento',700,190,79.9,CH,55,98-79.9,H,E,'frente');pecas.at(-1).aparar='Vem com 190 mm para aparar na obra, no vão que sobrar até a parede (uns 181).';
    m.p('Montante',664,70,78.1,CH+E,48,E,66.4,7);m.p('Apoio do fechamento',664,70,79.9,CH+E,53.2,7,66.4,E)}
