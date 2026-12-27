@@ -281,7 +281,10 @@ function paraObra(m){
  const nomeP=f=>{const p=m.pecas.filter(p=>p.mod===f.mod&&ePorta(p)).sort((a,b)=>{const d=q=>Math.hypot(...[0,1,2].map(i=>q.box[i]+q.box[i+3]/2-f.box[i]-f.box[i+3]/2));return d(a)-d(b)})[0];return p?p.nome:''};
  const cortes=g=>m.ferr.filter(f=>f.tipo==='puxador'&&f.grupo===g).map(f=>({cm:r1(Math.max(f.box[3],f.box[5])),de:f.mod+' · '+nomeP(f)}));
  const bal=barras(cortes('balcao')),todas=(()=>{const l=bal.map(b=>({cortes:[],sobra:b.sobra,usada:true}));for(const c of cortes('aereo').sort((a,b)=>b.cm-a.cm)){let b=l.find(b=>b.sobra>=c.cm+.4);if(!b)l.push(b={cortes:[],sobra:300});b.cortes.push(c);b.sobra-=c.cm+.4}return l})();
- return {furos,pesos,puxadores:{balcao:bal,aereo:todas}};
+ // Tomadas a fazer, combinadas com o dono (só na opção à esquerda): caixa de sobrepor e canaleta de 20 × 10 por fora do azulejo. fio = caminho, em cm.
+ const novas=!med.cookE?[]:[{nome:'Tomada do depurador',curto:'Depurador',canto:147.5,chao:r1(med.yd+6.8),larg:7.5,alt:11.5,fio:[[147.5,116.5],[147.5,r1(med.yd+1)]],nota:'Ao lado dele, à direita. A canaleta sobe reta da tomada da bancada, uns 34 cm.'},
+  ...(med.abre?[]:[{nome:'Tomada do micro-ondas',curto:'Micro',canto:243,chao:med.yn+36,larg:12,alt:7.5,fio:[[259.5,117],[259.5,med.yn-5.3],[247.2,med.yn-5.3],[247.2,med.yn+32.2]],nota:'Em cima dele, deitada. A canaleta passa por baixo do nicho e sobe pelo vão do piso.'}])];
+ return {novas,furos,pesos,puxadores:{balcao:bal,aereo:todas}};
 }
 
 // ---------- desenho de cada peça: C1 na frente, L2 na outra borda, furos vistos por dentro (padrão Corte Cloud)

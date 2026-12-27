@@ -163,3 +163,4 @@ R$ 3.359,22, não autorizado: material 2.005,04, serviço 1.354,18. 81 peças, 1
 - `cook:'dir'` continua igual ao serviço 24904184. O teste roda as duas.
 - Micro-ondas a 145 do chão nesta opção (`YN`), como na casa atual do dono: sai a prateleira do nicho e a chapa de baixo da coluna, e o armário dela cai de 56 para 45, na altura da base do aéreo da geladeira (190). Sobram 15 cm em cima do aparelho e 55,7 entre granito e nicho. 193 peças.
 - Canaleta do micro-ondas: o piso do nicho tem 452 de L e para na travessa, que desce ao nível dele e tem 544 (6 cm a menos). O vão de 60 × 18 mm no canto direito de trás passa a canaleta de 20 × 10. Piso preso na travessa por 3 parafusos de 35, por trás, antes de subir.
+- Tomadas a fazer (`m.obra.novas`, só em `esq`): depurador (147,5 × 156) e micro-ondas (243 × 181), com canaleta por fora do azulejo. Aprovadas pelo dono em 27/12.
