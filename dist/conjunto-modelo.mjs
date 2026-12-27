@@ -1,7 +1,7 @@
 // Cozinha completa da Casa Adalberto: balcões do serviço 24891055, com o da pia esticado até o canto, + aéreos com moldura (tamponamento).
 // Medidas em cm no ambiente (x = parede do fundo, z = laterais, y = altura) e em mm nas peças.
 // Os aéreos são projeto nosso, com as regras de furação lidas nos balcões do Corte Cloud.
-import {modelo as balcoes} from './raiox12.mjs?v=21';
+import {modelo as balcoes} from './raiox12.mjs?v=22';
 import {arquivo} from './marcenaria-modulo.mjs?v=m4';
 const E=1.8,F6=.6,D=32,DC=45,X=[1,0,0],Y=[0,1,0],Z=[0,0,1],neg=v=>v.map(n=>-n||0);
 export const PADRAO={y0:165,H:70,yn:118,t:18,cor:'frape',teto:270,gel:180,canto:'movel',cook:'dir',bal:'reto'}; // bal 'L' = canto de baixo aberto pelos dois lados (só com cook 'esq' e canto 'movel'). // cook: 'dir' = como orçado; 'esq' = cooktop e depurador do lado do canto da pia, gavetas à direita
@@ -80,7 +80,7 @@ export function cozinha(cfg={}){
  for(const y of [c.cook==='esq'&&comCanto?38:31.5,64.5])for(const z of [85.5,118.5])solto('Pia',3,[5.45,y,z],neg(X),1); // tampa da janela do esgoto
  for(const u of [276.5])for(const y of [16.8,81.7])canton('Canto','balcao',[u,y,53.8,1.5,1.5,1.2]);
  // ---- aéreos
- // Sarrafo na parede: duas tiras de MDF 6 mm coladas, 12 × 70 mm (sai da sobra da chapa), dentro do vão de trás da caixa: a travessa de fixação pousa nele. Fica lá para sempre, escondido.
+ // Sarrafo na parede: duas tiras de MDF 6 mm, 12 × 70 mm (sai da sobra da chapa), dentro do vão de trás da caixa: a travessa de fixação pousa nele. Fica lá para sempre, escondido.
  const SR='Sarrafos dos aéreos';
  const sarrafo=(nome,loc,u,comp,h,us)=>{const n=nome[0].toLowerCase()+nome.slice(1);
   for(const k of [0,1])solta(SR,'Sarrafo, '+n+(k?' · 2ª tira':''),comp,7,loc.b(u,h-E-17,k*.6,comp,7,.6),'tira',neg(loc.frente),loc.frente,{esp:6});
@@ -188,8 +188,9 @@ export function cozinha(cfg={}){
  // ---- réguas de canto e de parede
  const rg='Réguas dos aéreos',f0=fundo(0,y0),F=fundo(0),P=esq(0),G=dir(0),m35='longo';
  grupoM(rg,Z,[3,H,1.8]);
- solta(rg,'Régua da parede',Hc,7,f0.b(282,0,D+.2,3,Hc,E),'frente',neg(Z),Z,{aparar:'Vem com 70 mm para aparar na obra, no vão que sobrar até a parede (uns 30). Corte o lado da parede e cole no apoio.'});
+ solta(rg,'Régua da parede',Hc,7,f0.b(282,0,D+.2,3,Hc,E),'frente',neg(Z),Z,{aparar:'Vem com 70 mm para aparar na obra, no vão que sobrar até a parede (uns 30). Corte o lado da parede e prenda no apoio com cantoneiras.'});
  solta(rg,'Apoio da régua da parede',Hc,6,f0.b(282,0,D-6,E,Hc,6),'caixa',neg(X),Z);
+  for(const y of [10,35,60])ferr.push({mod:rg,grupo:'moldura',tipo:'cantoneira',box:[283.8,y0+y,D-1.3,1.2,1.5,1.5],obra:true});
  for(const y of [24,47])obra(rg,'moldura','moldura',3,[282-E,y0+H*y/70,D-3],X);
  // ---- moldura. Vai depois dos armários, parafusada por dentro deles. Em cima basta uma régua de 12 cm na frente: o resto ninguém vê.
  grupoM(SR,Z,[285,7,1.2]);const RC=12;
@@ -239,6 +240,7 @@ export function cozinha(cfg={}){
  lateral(mc,pon,false,meio(pon));lateral(mp,pia[1],true,meio(pia[1]));lateral(mg,gel,false,baixa(gel));lateral(mg,gel,true,baixa(gel));
  for(const u of [XC+t,XP-t])for(const w of [6,DC/2,DC-6])ferr.push({mod:mc,grupo:'moldura',tipo:'cavilha',d:.8,comp:3,eixo:'x',c:[u+(u<200+t?.4:-.4),yn-E/2,w]});
  for(const u of [12,WC/2,WC-12]){if(cookE){obra(mc,'moldura',m35,PF,[XC+u,yn-t+E/2,0],Z);ferr.at(-1).banca=true}else obra(mc,'moldura',t<2?m35:'m50',t<2?PF:5,[XC+u,yn-t,E/2],Y);obra(mc,'moldura','parede',9,[XC+u,yn+(cookE?4:6),E],neg(Z),.6)}
+ if(BL)for(const z of [8,36])for(const x of [XC+t,XP-t-1.5])ferr.push({mod:mc,grupo:'moldura',tipo:'cantoneira',box:[x,yn,z,1.5,1.5,1.2],obra:true}); // piso do nicho sem cola: escondidas ao lado do micro-ondas
  // união entre caixas vizinhas
  for(const [m,ps] of [...(cookE?[[dep,meio(dep)]]:[]),[gav,meio(gav)],[pia[0],meio(pia[0])],[pia[1],meio(pia[1])]])for(const [y,w] of ps)obra(m.nome,'aereo','uniao',3,m.pt(E,y,w),m.loc.v(-1,0,0));
  // ---- eletros e folgas
@@ -262,17 +264,17 @@ export const JUNTO=[
  ['Confira a parede','Risque o nível nas três paredes. Marque o cano da torneira e o fio da tomada: ali não se fura.',[]],
  ['Balcão da pia',m=>m.med.BL?'É o primeiro, encostado no canto, sem as portas. Leve já com a ripa do piso parafusada embaixo da base, sobrando 3,5 cm para fora: é nela que o balcão do cooktop pousa. Nivele nos 7 pés, com duas pessoas: um fica embaixo da coluna da quina e outro embaixo do montante. Parafuse os dois por baixo antes de pôr esses pés: eles cobrem os parafusos.':m.med.comCanto?'É o primeiro, encostado no canto: depois das gavetas ele não entra. Leve já com o calço do vão parafusado, por dentro do armário do canto. Nivele nos 7 pés, com duas pessoas: um fica embaixo de cada montante, porque é por ali que o peso da pedra desce. Parafuse os montantes por baixo antes de pôr esses pés: eles cobrem os parafusos.':'É o primeiro. Nivele nos pés: o resto se alinha por ele.',[[p=>p.mod==='Pia'&&!(ePorta(p)&&p.canto2)||p.nome==='Calço do vão','f']]],
  ['Balcões do fundo',m=>m.med.BL?'O do cooktop, sem as portas, encosta de frente no da pia: não sobra vão, por isso o canto tem que estar no esquadro. A base pousa na ripa do piso e não precisa de parafuso. Na quina, 3 parafusos postos por dentro do canto passam pela faixa da pia e entram no topo da faixa dele. As duas ripas do canto se encostam: 3 parafusos de 30, por dentro, fazem delas uma viga só. A prateleira de 912 entra na bancada, antes da coluna e do montante. Por último, o canto da geladeira. São 7 e 6 pés, com um embaixo de cada montante e dois embaixo de cada divisória.':'Gavetas e cooktop, depois o canto da geladeira. '+(m.med.cookE?'Por dentro do armário do cooktop':'Sem as gavetas')+', parafuse a lateral no calço do vão: é o que prende este lado ao da pia. Nivele nos pés e una, alinhados na frente. Cada um leva dois pés embaixo da divisória, e o do cooktop mais um na frente, embaixo do montante: é por ali que o peso da pedra desce. São 7 e 6. Ponha a prateleira antes do montante, e parafuse divisórias e montante por baixo antes desses pés.',[[p=>deMod('Gavetas e cooktop','Canto')(p)&&!p.canto2,'f']]],
- ['Temperos e réguas',m=>m.med.BL?'Temperos na ponta da pia e as quatro portas dos dois balcões. A lateral de fora dos temperos não leva parafuso, porque fica à vista: cavilhas com cola, sargento até secar e cinco cantoneiras por dentro. Nas duas do canto, dobradiça de 155° ou 165°. Não há réguas: a coluna da quina já fecha o encontro.':'Temperos na ponta da pia. As réguas descem por cima, já juntas em L, e se prendem '+(m.med.comCanto?'por dentro do armário do canto.':'com cantoneiras por dentro do canto. Depois do granito não há acesso.'),[[deMod('Temperos'),'f'],[p=>p.canto2,'f'],[deMod('Réguas'),'c']]],
+ ['Temperos e réguas',m=>m.med.BL?'Temperos na ponta da pia e as quatro portas dos dois balcões. A lateral de fora dos temperos não leva parafuso, porque fica à vista: cavilhas e sete cantoneiras por dentro. Ponha-as com o sargento apertando a caixa. Nas duas do canto, dobradiça de 155° ou 165°. Não há réguas: a coluna da quina já fecha o encontro.':'Temperos na ponta da pia. As réguas descem por cima, já juntas em L, e se prendem '+(m.med.comCanto?'por dentro do armário do canto.':'com cantoneiras por dentro do canto. Depois do granito não há acesso.'),[[deMod('Temperos'),'f'],[p=>p.canto2,'f'],[deMod('Réguas'),'c']]],
  ['Granito',m=>(m.med.comCanto?'Só com os balcões nivelados e unidos. No canto a pedra já fica apoiada.':'Antes, prenda um sarrafo na parede do canto vazio, de 62 × 62 cm, para apoiar a pedra.')+' Frontão até 6 cm, por causa da torneira.',[],'granito'],
- ['Sarrafos',m=>'Risque uma linha de nível só, a '+num(m.med.linha)+' cm do chão ('+num(m.med.linha-GRANITO)+' do granito): é a borda de cima de todos. Cada um são duas tiras de 6 mm, coladas na véspera, com a cabeça do parafuso embutida. Ficam para sempre, dentro do vão de trás, que tem 18 mm: sobram 6 para a parede torta.',[[p=>p.mod==='Sarrafos dos aéreos','f']]],
+ ['Sarrafos',m=>'Risque uma linha de nível só, a '+num(m.med.linha)+' cm do chão ('+num(m.med.linha-GRANITO)+' do granito): é a borda de cima de todos. Cada um são duas tiras de 6 mm, uma na frente da outra: o próprio parafuso de parede atravessa e aperta as duas. Embuta a cabeça dele. Ficam para sempre, dentro do vão de trás, que tem 18 mm: sobram 6 para a parede torta.',[[p=>p.mod==='Sarrafos dos aéreos','f']]],
  ['Aéreo do canto','É o primeiro, em duas pessoas. A travessa de trás pousa no sarrafo e segura o peso enquanto você aperta as buchas nas duas paredes. Confira o prumo e o esquadro: todos os outros seguem este.',[[semPorta(deMod('Aéreo do canto')),'d']]],
  ['Aéreos do fundo',m=>(m.med.cookE?'O do depurador, encostado no canto, e depois o das gavetas, encostado nele.':'Gavetas, encostado no canto. Depois a lateral da moldura, por dentro dele, e o do depurador encostado nela.')+' Una as caixas alinhadas na frente antes de apertar na parede. A passagem do cabo do depurador já vem aberta, com serra-copo.',[[semPorta(deMod('Aéreo das gavetas')),'f'],[comeca('Moldura do fundo','Lateral do depurador'),'f'],[semPorta(deMod('Aéreo do depurador')),'f']]],
  ['Coluna do micro-ondas','Monte no chão, com a moldura dela. Suba em duas pessoas e encoste no do depurador.',[[p=>semPorta(deMod('Coluna do micro-ondas'))(p)||p.mod==='Moldura da coluna','f']]],
- ['Aéreo da ponta','Encoste na coluna. O que sobrar até a parede fica para a régua.',[[p=>semPorta(deMod('Aéreo da ponta'))(p)||p.nome==='Apoio da régua da parede','f']]],
+ ['Aéreo da ponta','Encoste na coluna. O que sobrar até a parede fica para a régua.',[[p=>semPorta(deMod('Aéreo da ponta'))(p),'f']]],
  ['Aéreos da pia','O de uma porta primeiro, encostado no do canto. Una as caixas antes de apertar na parede.',[[semPorta(deMod('Aéreo da pia 1','Aéreo da pia 2')),'f']]],
  ['Aéreo da geladeira','Monte no chão, com a moldura, e suba em duas pessoas. É fundo e puxa mais o parafuso: use as 4 buchas.',[[p=>semPorta(deMod('Aéreo da geladeira'))(p)||p.mod==='Moldura da geladeira','f']]],
  ['Moldura','Agora ela, por dentro dos armários. As duas chapas de baixo e as duas réguas de cima se unem em L no chão, com minifix, e sobem inteiras. Depois as da ponta, a do depurador e, por último, a lateral da porta. Prenda com sargento, alinhe a frente e parafuse.',[[p=>/^Moldura d[oa] (fundo|pia)$/.test(p.mod)&&/^Chapa/.test(p.nome),'b'],[p=>/^Moldura d[oa] (fundo|pia)$/.test(p.mod)&&/^Régua/.test(p.nome),'c'],[comeca('Moldura da pia','Lateral'),'f']]],
- ['Régua da parede','Apare no vão que sobrar e cole no apoio.',[[comeca('Réguas dos aéreos','Régua da parede'),'f']]],
+ ['Régua da parede','Meça o vão em cima e embaixo e apare a régua. Na bancada, prenda-a no apoio com três cantoneiras, do lado da parede. Entram as duas juntas, pela frente, e se parafusam por dentro do aéreo da ponta.',[[p=>/^(Régua da parede|Apoio da régua)/.test(p.nome),'f']]],
  ['Portas',m=>'Coloque todas e só então regule a folga. '+(m.med.sobeDep?'O pistão da porta de cima vai por último.':m.med.cookE?'A porta do aéreo das gavetas ao lado da coluna leva limitador de abertura.':'A porta do depurador ao lado da coluna leva limitador de abertura.'),[[p=>p.grupo==='aereo'&&ePorta(p),'f']]],
  ['Rodapé','Encaixa nos pés com presilhas. Ponha depois de usar a pia por um dia: se pingar, você vê.',[],'rodape'],
  ['Eletros','Depurador preso embaixo do armário dele, micro-ondas no nicho e geladeira com folga em volta.',[],'eletros']
