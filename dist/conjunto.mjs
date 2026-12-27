@@ -85,7 +85,7 @@ function setup(){
  .cfu td{padding:8px 4px;border-top:1px solid #e2e3dc;text-align:right;font-variant-numeric:tabular-nums}.cfu tr[data-f]{cursor:pointer}.cfu tr.on td{background:#ffedb8}
  .cfu i{width:11px;height:11px;border-radius:50%;display:inline-block;margin-right:6px}.cfu small{display:block;color:#4c625a;margin-left:17px}
  @media(max-width:800px){
-  #cTela[open]{grid-template:auto 60dvh minmax(0,1fr)/minmax(0,1fr)}#cTela header{padding:6px 8px;gap:5px}#cTela h2{font-size:16px}#cTela header button{padding:0 9px}
+  #cTela[open]{grid-template:auto 60dvh minmax(0,1fr)/minmax(0,1fr)}#cTela header{flex-wrap:wrap;padding:6px 8px;gap:5px}#cTela h2{font-size:16px}#cTela header button{padding:0 9px}
   .cb{padding:6px 8px}.cf{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}#cTela .cf button{flex:none}.ccol{display:block}.ccol svg{max-height:62vh}.cvi .rola svg{min-width:640px}
  }`;
  document.head.append(css);
@@ -109,7 +109,7 @@ function setup(){
  }
  function monta(){
   tela=document.createElement('dialog');tela.id='cTela';tela.setAttribute('aria-label','Cozinha completa');
-  tela.innerHTML=`<header><h2>Cozinha completa</h2><button data-v="3d">3D</button><button data-v="vistas">Vistas</button><button data-v="obra">Obra</button><button data-hist aria-haspopup="dialog">Histórico</button><button data-x aria-label="Fechar">✕</button></header>
+  tela.innerHTML=`<header><h2>Cozinha completa</h2><button data-v="3d">3D</button><button data-v="vistas">Vistas</button><button data-v="obra">Obra</button><button data-ensaio style="background:#145d50;color:white">Ensaio</button><button data-hist aria-haspopup="dialog">Histórico</button><button data-x aria-label="Fechar">✕</button></header>
   <section class="cv"><div class="cc"><canvas aria-label="Cozinha em 3D. Arraste para girar, toque numa peça para ver o que é."></canvas><svg class="cot" aria-hidden="true"></svg><div class="cvi" hidden></div><div class="cob" hidden></div>
   <div class="cf"><button data-iso="" hidden>‹ Cozinha toda</button><button data-k="raio">Raio-x</button><button data-k="portas">Portas</button><button data-k="moldura">Moldura</button><button data-k="aereos">Aéreos</button><button data-k="balcoes">Balcões</button><button data-k="granito">Granito</button><button data-k="cotas">Cotas</button><button data-k="tomadas">Tomadas</button><button data-k="parafusos">Parafusos</button><button data-k="cantos">Cantoneiras</button><button data-k="furos">Furos e canos</button></div>
   <div class="ck2" role="status" hidden><span></span><button data-modelo="">Voltar ao atual</button></div>
@@ -133,6 +133,7 @@ function setup(){
    const b=e.target.closest('button');if(!b)return;const d=b.dataset;
    if('x' in d)tela.close();
    else if(d.v){modo=d.v;para();botoes();modo==='vistas'?desenhaVistas():modo==='obra'?desenhaObra():desenha()}
+   else if('ensaio' in d)window.open('./ensaio.html?'+new URLSearchParams(m.cfg),'_blank','noopener');
    else if('hist' in d)historico();
    else if('modelo' in d){$('.chi')?.remove();muda(d.modelo)}
    else if('propostas' in d){tela.close();document.querySelector('#uShow')?.click()}
