@@ -1,6 +1,6 @@
 // Buchas dos aéreos, prateleiras e pés. Uso: node cargas_aereos.mjs [dir|esq]
 import {cozinha,LUGAR,pesDe} from '../../dist/conjunto-modelo.mjs';
-const esq=process.argv[2]!=='dir',m=esq?cozinha({cook:'esq',yn:145}):cozinha(),RHO=730,KGM2=65; // 65 kg por m² em cada nível: armário bem cheio de louça
+const esq=process.argv[2]!=='dir',m=esq?cozinha({cook:'esq',yn:145,y0:170}):cozinha(),RHO=730,KGM2=65; // 65 kg por m² em cada nível: armário bem cheio de louça
 // Carga recomendada pela fischer para a SX 10x50, por bucha, em kgf (já com segurança). Tijolo furado = Hlz 12; maciço = Mz 12.
 const FURADO=26,MACICO=70,f=n=>n.toFixed(1).padStart(6);
 const kg=p=>p.box[3]*p.box[4]*p.box[5]*RHO/1e6,porta=p=>/^Porta/.test(p.nome);

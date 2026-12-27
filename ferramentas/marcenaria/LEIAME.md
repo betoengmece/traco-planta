@@ -176,3 +176,10 @@ R$ 3.359,22, não autorizado: material 2.005,04, serviço 1.354,18. 81 peças, 1
 - Aéreo do canto (`cargas_canto.py`, o L inteiro, minifix sem ajuda no giro): o ponto que mais desce é o bico de dentro. Prateleira com 19 kg no L todo chega a vão/200 (3,3 mm); tensão 0,7 MPa, longe dos 12. A cantoneira do fim do braço, do lado da parede, é puxada para cima (1,7 kg): parafusar na prateleira. Base com 40 kg: 3,1 mm sozinha, 1,8 com a chapa de moldura.
 - Ripa da prateleira do canto (só `esq`, pedido do dono): 653,5 × 50 × 18 em pé, sob a borda da prateleira comprida, do reforço da emenda à lateral. 19 kg no L cedem 2,1 mm (eram 3,1) e 10 + 10 kg no bico, 2,4 (eram 5,1), sem contar a cola; vão/200 passa de 19 para 31 kg. Tira 5 cm da altura do vão de baixo nessa linha. 196 peças de projeto, 206 com extras. `dir` segue igual ao 24904184.
 - Ripa da frente (`ripa()` em `movel`, só `esq`): 616 e 620 × 50 × 18 sob a borda da frente das prateleiras do depurador e da pia 2. 15 kg: de 3,3 para 2,1 mm; vão/200 passa de 12-13 para 22 kg (quem manda passa a ser a borda de trás). 198 peças de projeto, 208 com extras.
+
+## Aéreos a 170 e depurador de 60 (27/12, só `esq`)
+
+- `Y0.esq=170`, escolha do dono: base 168,2, topo 240. `HOOD.esq` = Suggar Slim 60 × 8,5 × 48, de 72,2 a 132,2: 159,7 do chão e 71,0 do vidro do cooktop. O manual pede de 70 a 85, então a folga é de 1 cm: conferir a altura do granito antes de furar.
+- Não encurtar só o aéreo do depurador: ele avança 14 cm da frente e a porta do canto pararia em 102°.
+- Coluna do micro-ondas segue com 45 de altura (base a 195, igual à da geladeira): 20 cm livres em cima do aparelho. Só as duas laterais de moldura da coluna mudaram, de 936 para 986. 208 peças.
+- Tomada do depurador a 160 do chão, embaixo do armário.

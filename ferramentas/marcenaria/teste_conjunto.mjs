@@ -6,7 +6,7 @@ const dentro=(b,p,f=0)=>[0,1,2].every(i=>p[i]>b[i]-f&&p[i]<b[i]+b[i+3]+f);
 const move=(b,d,k)=>b.map((v,i)=>i<3?v+d[i]*k:v),varre=(b,d,k)=>{const c=move(b,d,k);return [0,1,2].map(i=>Math.min(b[i],c[i])).concat([0,1,2].map(i=>b[i+3]+Math.abs(d[i]*k)))};
 const PAREDES=[{nome:'parede da pia',box:[-5,0,0,5,270,170]},{nome:'parede da geladeira',box:[285,0,0,5,270,166]},{nome:'parede do fundo',box:[-5,0,-5,295,270,5]},{nome:'chão',box:[0,-5,0,285,5,200]}];
 const GRANITO=PEDRA.map(box=>({nome:'granito',box}));
-for(const cfg of [{},{t:36},{canto:'vazio'},{y0:145},{y0:145,canto:'vazio',t:36},{y0:150,H:80,t:36,teto:280},{H:60},{H:85,yn:140,teto:300},{y0:180,H:60,teto:290},{y0:155,gel:170},{cook:'esq'},{cook:'esq',t:36},{cook:'esq',H:60},{cook:'esq',canto:'vazio'},{cook:'esq',yn:145},{cook:'esq',yn:145,t:36}]){
+for(const cfg of [{},{t:36},{canto:'vazio'},{y0:145},{y0:145,canto:'vazio',t:36},{y0:150,H:80,t:36,teto:280},{H:60},{H:85,yn:140,teto:300},{y0:180,H:60,teto:290},{y0:155,gel:170},{cook:'esq'},{cook:'esq',t:36},{cook:'esq',H:60},{cook:'esq',canto:'vazio'},{cook:'esq',yn:145},{cook:'esq',yn:145,y0:170},{cook:'esq',yn:145,t:36}]){
  const m=cozinha(cfg),{pecas}=m,mod=Object.fromEntries(m.mods.map(x=>[x.chave,x]));
  for(const p of pecas){
   const d=p.box.slice(3).map(v=>v*10).sort((a,b)=>b-a),e=[p.C,p.L,p.esp].sort((a,b)=>b-a);if(d.some((v,i)=>Math.abs(v-e[i])>.8)&&!p.aparar)erro('medida',nome(p),d,e);

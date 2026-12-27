@@ -6,6 +6,9 @@ import {arquivo} from './marcenaria-modulo.mjs?v=m4';
 const E=1.8,F6=.6,D=32,DC=45,X=[1,0,0],Y=[0,1,0],Z=[0,0,1],neg=v=>v.map(n=>-n||0);
 export const PADRAO={y0:165,H:70,yn:118,t:18,cor:'frape',teto:270,gel:180,canto:'movel',cook:'dir'}; // cook: 'dir' = como orçado; 'esq' = cooktop e depurador do lado do canto da pia, gavetas à direita
 export const YN={dir:118,esq:145}; // base do micro-ondas em cada opção: 145 é a altura da casa atual do dono
+export const Y0={dir:165,esq:170}; // base dos aéreos: na opção à esquerda subiu 5 cm para o depurador ficar a 71 do cooktop (o manual do Suggar Slim pede de 70 a 85)
+export const HOOD={dir:[80,14,48],esq:[60,8.5,48]}; // depurador: largura, altura e fundo. esq = Suggar Slim de 60
+const VIDRO=1.2; // o vidro do cooktop passa isto do granito
 export const CAMPOS={y0:['Do chão até os aéreos',130,180],H:['Altura dos aéreos',60,85],yn:['Do chão até o micro-ondas',115,150],gel:['Altura da geladeira',140,200],teto:['Do chão ao friso do teto',215,340]};
 const r1=v=>Math.round(v*10+1e-7)/10;
 export const num=v=>String(r1(v)).replace('.',',');
@@ -161,12 +164,12 @@ export function cozinha(cfg={}){
  const gav=movel('Aéreo das gavetas',fundo(XG,y0),n,Hc,D,cookE?[n-15.4,n-5.9]:[7,n-12]);gav.prateleira();
  // cookE: o armário do depurador encolhe até o meio das portas cair no meio das de baixo, do cooktop e do depurador (102,2); a sobra vem para este, que ganha duas portas. A que encosta na coluna para a 90°, com limitador.
  if(cookE){duas(gav);pecas.find(p=>p.mod===gav.nome&&p.nome==='Porta esquerda').limite=90}else gav.porta('direita',n-.45,.15,false);
- const HD=14,HC=r1(Math.max(30,y1-t-HD-Math.min(Math.max(y0-t,GRANITO+70),GRANITO+80))),yk=y1-HC,HCd=cookE?Hc:HC,yc=y1-HCd,VD=WD-FL,dep=movel('Aéreo do depurador',fundo(XDn,yc),VD,HCd,D,cookE?[5.4,17,31,48]:[5,12,VD-12,VD-5]); // nada no meio: ali descem o fio da tomada e os dois tubos
+ const HD=HOOD[cookE?'esq':'dir'][1],HC=r1(Math.max(30,y1-t-HD-Math.min(Math.max(y0-t,GRANITO+70),GRANITO+80))),yk=y1-HC,HCd=cookE?Hc:HC,yc=y1-HCd,VD=WD-FL,dep=movel('Aéreo do depurador',fundo(XDn,yc),VD,HCd,D,cookE?[5.4,17,31,48]:[5,12,VD-12,VD-5]); // nada no meio: ali descem o fio da tomada e os dois tubos
  // Porta que abre para cima só quando dá para alcançá-la aberta. Se são duas, a da coluna para a 90°, com limitador.
  const sobeDep=!cookE&&HC<=44&&y1<=216;if(sobeDep)dep.basculante();else{duas(dep);if(cookE){dep.prateleira();dep.ripa()}else pecas.find(p=>p.mod===dep.nome&&p.nome==='Porta esquerda').limite=90}
  if(!cookE)dep.cil('passagem',5,E,'y',VAO-12-FL/2,E/2,8);
  // 2. coluna do micro-ondas, mais funda, com nicho de moldura. Prateleira 10 cm acima dele e a 10 da parede, para o ar quente subir por trás; o armário desce até a linha do armário do depurador
- const Wi=WC-2*t,ys=yn+MICRO[1]+10,ATRAS=10,abre=yk-t-ys-E>=12,HK=abre?HC:Math.max(34,y1-yn-MICRO[1]-(cookE?15:30)),col=movel('Coluna do micro-ondas',fundo(XC+t,y1-HK),Wi,HK,DC,[8,Wi/2,Wi-8]);duas(col);
+ const Wi=WC-2*t,ys=yn+MICRO[1]+10,ATRAS=10,abre=yk-t-ys-E>=12,HK=abre?HC:cookE?Math.min(45,Math.max(34,y1-yn-MICRO[1]-15)):Math.max(34,y1-yn-MICRO[1]-30),col=movel('Coluna do micro-ondas',fundo(XC+t,y1-HK),Wi,HK,DC,[8,Wi/2,Wi-8]);duas(col);
  // 3. ponta direita do fundo, com 3 cm até a parede, fechados por uma régua aparada na obra
  const pon=movel('Aéreo da ponta',fundo(XP+FL/2,y0),WP-FL/2,Hc,D,[12,WP-6.5]);pon.prateleira();pon.porta('esquerda',WP-FL/2-.6,.3,false);
  // 4. parede da pia: furos longe da torneira, da tomada e do rejunte
@@ -230,9 +233,10 @@ export function cozinha(cfg={}){
  // união entre caixas vizinhas
  for(const [m,ps] of [...(cookE?[[dep,meio(dep)]]:[]),[gav,meio(gav)],[pia[0],meio(pia[0])],[pia[1],meio(pia[1])]])for(const [y,w] of ps)obra(m.nome,'aereo','uniao',3,m.pt(E,y,w),m.loc.v(-1,0,0));
  // ---- eletros e folgas
- const yd=yc-t-HD,eletros={depurador:[cookE?62.2:XD+(VAO-80)/2,yd,0,80,HD,48],micro:[XC+(WC-MICRO[0])/2,yn,Dc-MICRO[2],...MICRO],geladeira:[205,0,98,80,c.gel,63]};
+ const yd=yc-t-HD,HW=HOOD[cookE?'esq':'dir'],eletros={depurador:[cookE?r1(MEIO-HW[0]/2):XD+(VAO-HW[0])/2,yd,0,...HW],micro:[XC+(WC-MICRO[0])/2,yn,Dc-MICRO[2],...MICRO],geladeira:[205,0,98,80,c.gel,63]};
  const lat=(Wi-MICRO[0])/2,sobe=abre?10:y1-HK-yn-MICRO[1];
- if(yd-GRANITO<60||yd-GRANITO>90)avisos.push(`Do granito ao depurador ficam ${num(yd-GRANITO)} cm. O manual do Atlas pede de 60 a 90: ${yd-GRANITO<60?'suba':'baixe'} os aéreos.`);
+ if(cookE){const v=r1(yd-GRANITO-VIDRO);if(v<70||v>85)avisos.push(`Do cooktop ao depurador ficam ${num(v)} cm. O manual do Suggar Slim pede de 70 a 85: ${v<70?'suba':'baixe'} os aéreos.`)}
+ else if(yd-GRANITO<60||yd-GRANITO>90)avisos.push(`Do granito ao depurador ficam ${num(yd-GRANITO)} cm. O manual do Atlas pede de 60 a 90: ${yd-GRANITO<60?'suba':'baixe'} os aéreos.`);
  if(sobe<8)avisos.push(`Só ${num(sobe)} cm livres em cima do micro-ondas: baixe o piso dele ou aumente os aéreos.`);
  if(yn-t-GRANITO<28)avisos.push(`Entre o granito e a coluna do micro-ondas ficam ${num(yn-t-GRANITO)} cm. Fica difícil usar a bancada ali.`);
  const fg=yg-t-c.gel;if(fg<5)avisos.push(`Só ${num(fg)} cm entre a geladeira e o armário de cima. Deixe a folga do manual, em geral 5 a 10 cm.`);
@@ -292,7 +296,7 @@ function paraObra(m){
  const cortes=g=>m.ferr.filter(f=>f.tipo==='puxador'&&f.grupo===g).map(f=>({cm:r1(Math.max(f.box[3],f.box[5])),de:f.mod+' · '+nomeP(f)}));
  const bal=barras(cortes('balcao')),todas=(()=>{const l=bal.map(b=>({cortes:[],sobra:b.sobra,usada:true}));for(const c of cortes('aereo').sort((a,b)=>b.cm-a.cm)){let b=l.find(b=>b.sobra>=c.cm+.4);if(!b)l.push(b={cortes:[],sobra:300});b.cortes.push(c);b.sobra-=c.cm+.4}return l})();
  // Tomadas a fazer, combinadas com o dono (só na opção à esquerda): caixa de sobrepor e canaleta de 20 × 10 por fora do azulejo. fio = caminho, em cm.
- const novas=!med.cookE?[]:[{nome:'Tomada do depurador',curto:'Depurador',canto:147.5,chao:r1(med.yd+6.8),larg:7.5,alt:11.5,fio:[[147.5,116.5],[147.5,r1(med.yd+1)]],nota:'Ao lado dele, à direita. A canaleta sobe reta da tomada da bancada, uns 34 cm.'},
+ const novas=!med.cookE?[]:[{nome:'Tomada do depurador',curto:'Depurador',canto:147.5,chao:r1(med.yb-8.2),larg:7.5,alt:11.5,fio:[[147.5,116.5],[147.5,r1(med.yb-14)]],nota:'À direita dele, encostada embaixo do armário, a uns 15 cm do aparelho. A canaleta sobe reta da tomada da bancada, uns '+Math.round(med.yb-130.5)+' cm.'},
   ...(med.abre?[]:[{nome:'Tomada do micro-ondas',curto:'Micro',canto:243,chao:med.yn+36,larg:12,alt:7.5,fio:[[259.5,117],[259.5,med.yn-5.3],[247.2,med.yn-5.3],[247.2,med.yn+32.2]],nota:'Em cima dele, deitada. A canaleta passa por baixo do nicho e sobe pelo vão do piso.'}])];
  return {novas,furos,pesos,puxadores:{balcao:bal,aereo:todas}};
 }

@@ -1,5 +1,5 @@
 // Tela "Cozinha completa": a cozinha da Casa Adalberto inteira, balcões + aéreos + moldura, peça por peça.
-import {cozinha,totais,material,EXTRAS,paraCentral,num,parafusos,PADRAO,YN,CAMPOS,JUNTO,PONTOS,TOMADAS,PROIBIDO,PROIBIDOF,PROIBIDOG,RODAPE,GRANITO,PEDRA,LUGAR,USA,pes,pesDe} from './conjunto-modelo.mjs?v=32';
+import {cozinha,totais,material,EXTRAS,paraCentral,num,parafusos,PADRAO,YN,Y0,HOOD,CAMPOS,JUNTO,PONTOS,TOMADAS,PROIBIDO,PROIBIDOF,PROIBIDOG,RODAPE,GRANITO,PEDRA,LUGAR,USA,pes,pesDe} from './conjunto-modelo.mjs?v=33';
 import {cpuView} from './cpu-view.mjs';
 
 const CHAVE='traco-conjunto-v4',OBRA='traco-obra-v1',menu=document.querySelector('.project-links');
@@ -93,7 +93,7 @@ function setup(){
  // Medida salva por uma versão antiga só vale se ele tiver mudado o valor de fábrica dela.
  const ANTIGAS={'traco-conjunto-v3':{y0:165,H:70,yn:130,t:18,cor:'frape',teto:270,gel:180,canto:'movel'},'traco-conjunto-v2':{y0:145,H:70,yn:130,t:18,cor:'frape',teto:270,gel:180},'traco-conjunto-v1':{y0:145,H:70,t:18,cor:'frape',teto:250,gel:180}};
  const velha=Object.keys(ANTIGAS).find(k=>le(k)),dele=velha?Object.entries(le(velha)).filter(([k,v])=>k in ANTIGAS[velha]&&v!==ANTIGAS[velha][k]):[];
- let cfg={...PADRAO,...Object.fromEntries(dele),...le(CHAVE,{})},obra={ok:[],med:{},...le(OBRA,{})};if(cfg.cook==='esq'&&cfg.yn===118&&!cfg.yn2){cfg.yn=145}cfg.yn2=1; // quem já tinha aberto a opção à esquerda antes da nova altura
+ let cfg={...PADRAO,...Object.fromEntries(dele),...le(CHAVE,{})},obra={ok:[],med:{},...le(OBRA,{})};if(cfg.cook==='esq'&&cfg.yn===118&&!cfg.yn2){cfg.yn=145}cfg.yn2=1;if(cfg.cook==='esq'&&cfg.y0===165&&!cfg.y02)cfg.y0=170;cfg.y02=1; // quem já tinha aberto a opção à esquerda antes da nova altura
  let tela,cena,m,ets=JUNTO,passo=JUNTO.length,separa=0,aberto=0,tocando=0,espera=0,anima=0,iso='',sel=null,modo='3d',erro3d='';
  const ver={raio:false,portas:true,moldura:true,aereos:true,balcoes:true,cotas:false,furos:false,tomadas:true};
  const $=s=>tela.querySelector(s);
@@ -130,7 +130,7 @@ function setup(){
    const b=e.target.closest('button');if(!b)return;const d=b.dataset;
    if('x' in d)tela.close();
    else if(d.v){modo=d.v;para();botoes();modo==='vistas'?desenhaVistas():modo==='obra'?desenhaObra():desenha()}
-   else if(d.cook){if(cfg.yn===YN[cfg.cook])cfg.yn=YN[d.cook];cfg.cook=d.cook;$('[name=yn]').value=cfg.yn;sel=null;refaz();botoes()}
+   else if(d.cook){if(cfg.yn===YN[cfg.cook])cfg.yn=YN[d.cook];if(cfg.y0===Y0[cfg.cook||'dir'])cfg.y0=Y0[d.cook];cfg.cook=d.cook;$('[name=yn]').value=cfg.yn;$('[name=y0]').value=cfg.y0;sel=null;refaz();botoes()}
    else if(d.k){ver[d.k]=!ver[d.k];if(d.k==='portas')aberto=0;botoes();modo==='vistas'?desenhaVistas():desenha()}
    else if(d.z)cena?.zoom(+d.z);
    else if('centro' in d)cena?.centra();
@@ -266,7 +266,7 @@ function setup(){
   ['tubos','Os três tubos na parede do fundo','Dois ficam a 129 e 161,5 cm do canto e 119 do chão, atrás ou perto do cooktop; o outro, a 210 e 105. Descubra o que são antes do granito. Por isso não há parafuso de parede entre 121 e 170 cm.'],
   ['canaleta','A canaleta da tomada da direita',m.med.cookE?`Peça ao eletricista para cortar a canaleta em ${num(m.med.yn-6)} cm do chão. Dali ela vira para a esquerda, encostada embaixo do nicho, por uns 15 cm, e sobe pelo vão de 6 × 1,8 cm no canto direito do piso. Use canaleta de 20 × 10 mm. A tomada nova fica em cima do micro-ondas, a uns ${num(m.med.yn+36)} do chão, deitada. Faça depois de pôr a coluna no lugar.`:'Ela sobe até 181 cm e o aéreo da ponta começa em 163. Peça ao eletricista para encurtar ou embutir. Se ficar, faça um dente de uns 3 × 2 cm atrás, na chapa da moldura e na base do armário, a 259,5 cm do canto.'],
   ['gas','Ponto de gás','O manual do Atlas não deixa a mangueira encostar em gaveta nem passar por onde se guardam coisas. Deixe o ponto pronto antes do granito.'],
-  ['modelos','Modelos do cooktop, da cuba e do depurador','Feche os três antes de cortar. O depurador tem que ter 80 cm de largura e até 14 de altura.'],
+  ['modelos','Modelos do cooktop, da cuba e do depurador','Feche os três antes de cortar. '+(m.med.cookE?'O desenho conta com o Suggar Slim de 60 × 8,5 × 48 cm. O manual pede de 70 a 85 cm até a placa do fogão e aqui ficam '+num(m.med.yd-88.7)+': meça a altura do granito com o cooktop antes de furar a parede.':'O depurador tem que ter 80 cm de largura e até 14 de altura.')],
   ['micro','Micro-ondas no nicho',`O manual do Electrolux de 34 L diz que ele não é de embutir e pede 10 cm livres de cada lado e 30 em cima. Aqui sobram ${num(m.med.lat)} e ${num(m.med.sobe)}. ${m.med.abre?'A prateleira fica a 10 cm da parede para o ar subir por trás, mas isso não troca a folga do manual. ':''}Um modelo menor folga melhor. Não feche a frente do nicho.`],
   ['forno','Forno','Vai ficar em outro ambiente, fora deste projeto.'],
   ['tijolo','Tijolo maciço ou furado','Faça um furo de teste atrás de um aéreo. Se a broca cai no vazio, é furado, e a bucha comum gira.'],
