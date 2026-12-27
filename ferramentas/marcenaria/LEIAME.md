@@ -109,5 +109,14 @@ R$ 3.359,22, não autorizado: material 2.005,04, serviço 1.354,18. 81 peças, 1
 - As 2 dobradiças curvas da porta avulsa não entram sozinhas: foram somadas na aba Componentes.
 - Gerar as peças de novo apaga as edições da lista: chapa e fita frapê da lateral dos temperos, usinagem retirada e a porta removida.
 - A prateleira do gaveteiro sai do tamanho do vão (776), sem os 2 mm.
-- Pés: 23, com dois embaixo da divisória.
+- Pés: 23, com dois embaixo da divisória de cada balcão do fundo.
 - Geladeira com 80 cm de fundo (estimativa do dono, com os ferros de trás), encostada na parede da direita: a frente fica a 205 cm da parede da pia. A folga da porta aberta não muda, porque depende da largura. O corredor entre ela e o balcão do canto tem uns 40 cm e o acesso ao canto piora: a primeira porta, de 187 a 227 cm, fica com só 18 cm livres e abre para o lado da entrada.
+
+## Cargas dos balcões (26/12/2026)
+
+`cargas_bancada.py`: placa de granito em L, inteira, com os recortes da cuba e do cooktop, sobre laterais, divisórias, montantes e travessas de MDF. Conferida com a fórmula de viga (1%). Limite adotado para o granito: 5 MPa, metade de uns 10. Estimados: recortes, espessura e resistência da pedra.
+- Pés do gaveteiro: a divisória (44,7 cm da lateral) caía entre os pés e a base cedia uns 7 mm com 80 kg. Os do meio foram de 60,5 para 42,7.
+- Pedra de 20 mm, 100 kg na borda: 8,0 MPa na frente do cooktop, 4,2 no canto da geladeira, 3,8 na frente da cuba, 3,5 nas gavetas, 0,9 na ponta da pia. Com 50 kg na frente do cooktop, 4,7. Com 25 mm, o pior é 5,2.
+- Montante no meio das portas do cooktop baixa 8,0 para 3,7. Teria de ter 70 mm, porque a prateleira vem até 48 cm. Ainda não entrou.
+- Prateleiras, dobrando a flecha pelo tempo: gaveteiro 774 com 15 kg, 4,9 mm; canto 521 com 30 kg, 2,5; canto 370 com 30 kg, 0,9; canto da pia 600 com 20 kg, 2,7.
+- Não calculado: aéreos, arrancamento dos parafusos, corrediças e emenda da pedra.
