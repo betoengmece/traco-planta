@@ -78,12 +78,12 @@ Orçamento dos balcões com canto e fundos: serviço 24896692 (Modullar, 24/12/2
 
 ## Depois do orçamento 24896692 (26/12/2026)
 
-`modelo({folgas:true})`, usado na Cozinha completa. São 78 peças; o preço ainda não foi refeito.
+`modelo({folgas:true})`, usado na Cozinha completa. Eram 78 peças; o preço refeito está no fim deste arquivo.
 - Montante central na pia, 664 × 100, a 106,1 cm do canto, com pé embaixo; os pés do meio foram para baixo do outro montante. Conta de resistência no 3D Builds: com pedra de 20 mm passa 50 kg na borda e reprova 100 kg.
 - Prateleiras com 2 mm a menos: a lista do Corte Cloud traz a prateleira do tamanho exato do vão (776 e 929).
 - Fundos das caixas com 2 mm a menos na largura. O rasgo da gaveta tem 8 mm e o fundo dela entra 7,5, então a gaveta já tem 1 mm de folga e ficou igual. A profundidade do rasgo das caixas não aparece nas preferências.
 - Canto da geladeira com 95 cm: sobram 3 cm na parede do fundo.
-- Rascunho no Corte Cloud: serviço 24899062, cópia ainda sem as mudanças. O editor de módulos precisa de WebGL.
+- Corte Cloud: serviço 24899062. O editor de módulos precisa de WebGL.
 
 Janela no fundo da pia: abertura de 30 × 30 cm em volta do esgoto (medido com trena: 102 cm do canto, 48 cm do chão), cortada em casa. Tampa de 36 × 36 cm por dentro, com 4 parafusos e furo de 6 cm para o cano. O fundo é pedido inteiro; a tampa é uma peça a mais (79 no total dos balcões).
 
@@ -99,3 +99,10 @@ Temperos na ponta da pia e 4 gavetas (26/12/2026), ainda no `emL`. Balcões: 79 
 - Bandejas dos temperos por dentro: 10,1 × 46,2 cm. Cabem 26 cm de altura na de baixo e 32 na de cima.
 - Quatro gavetas iguais, frente de 13,6 cm. Por dentro: 35,7 × 46,2 cm, laterais com 9,6 cm úteis.
 - `LUGAR(comCanto)` diz onde começa cada balcão; os pés saem dela.
+
+## Orçamento 24899062 (Modullar, 26/12/2026)
+
+R$ 3.323,26, não autorizado: material 1.997,48, serviço 1.325,78. 79 peças, 1 chapa frapê e 3 brancas, 6 corrediças, 12 dobradiças. Frete e embalagem fora. O site avisa que os preços são de 12/11/2026.
+- Sem usinagem, por terem menos de 200 mm: nos temperos, base, duas travessas, contra frentes e contra fundos das bandejas e a frente. A base perde também o rasgo do fundo.
+- Calço do vão: foi com 69 mm, mas no Corte Cloud o fechamento fica por fora da caixa e o vão tem 52. O certo é 51. A lista de peças não deixa mudar medida; muda no módulo "Tampo avulso (7)", e gerar as peças de novo refaz as outras edições (chapa e fita frapê da lateral dos temperos, usinagem retirada).
+- As prateleiras saem do tamanho do vão (776 e 914), sem os 2 mm.
