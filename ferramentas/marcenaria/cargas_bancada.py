@@ -47,9 +47,10 @@ def apoios(pe_div):
     # divisorias: sem pe embaixo a base cede
     linha(DIV,DIV,40,550,kp if pe_div else 109/225.)
     linha(2270,2270,40,550,kp)
-    for x in ((560,) if BL else ())+(MONT,2660): linha(x,x,480,550,EM*18/664.)     # montantes do fundo
+    for x in (MONT,2660): linha(x,x,480,550,EM*18/664.)     # montantes do fundo
     for z in (10,1460,1480,1660): linha(0,550,z,z,kp)      # laterais da pia
-    for z in ((540,1010) if BL else (630,1050)): linha(450,550,z,z,EM*18/664.)     # montantes
+    for z in ((1010,) if BL else (630,1050)): linha(450,550,z,z,EM*18/664.)     # montantes
+    if BL: linha(540,540,540,600,EM*18/664.);linha(550,600,540,540,EM*18/664.)   # coluna da quina
     linha(550 if BL else 620,2820,20,20,kp); linha(20,20,0,1670,kp)       # fundo em pe
     return s
 def vigas(): # travessa dianteira deitada 90x18, solta da pedra
