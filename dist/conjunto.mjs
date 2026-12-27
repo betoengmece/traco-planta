@@ -306,8 +306,8 @@ function setup(){
   sec('compras','Ferragens e extras',`${comprar.length} itens`,`<p>Aéreos, moldura e o que falta nos balcões. Veja antes o que a central já incluiu.</p>${li(comprar)}<details data-s="barras"${aberta.includes('barras')?' open':''}><summary><b>Como cortar os puxadores</b><small>cm</small></summary>${li([...bar.balcao.map((b,i)=>[`Barra ${i+1}`,`sobra ${num(b.sobra)}`,b]),...bar.aereo.map((b,i)=>[b.usada?`Sobra da barra ${i+1}`:`Barra ${i+1}`,`sobra ${num(b.sobra)}`,b])].filter(l=>l[2].cortes.length).map(([a,b,c])=>[a,b,c.cortes.map(x=>num(x.cm)).join(' + ')]))}</details>`)+
   sec('dicas','Ferramentas e atalhos','',li([
    ['Comece pelos temperos','','É o menor. Serve de treino antes dos grandes.'],
-   ['Quinas com parafuso 4,0×40','','A peça de fora vem com furo de 3 mm. Junte as duas no lugar e passe a broca de 3 por esse furo até 25 mm dentro do topo da outra. Separe e alargue só a peça de fora para 4,5 mm: assim a rosca não morde nela e a cabeça puxa as duas. Escareie até a cabeça ficar rente, não mais.'],
-   ['Marque a broca com fita','','Fita crepe a 43 mm da ponta para as quinas (18 + 25), e a 25 mm para 4,0×30 em duas chapas deitadas. No 4,0×16, 10 mm. Teste antes nos retalhos.'],
+   ['Quinas com parafuso 4,0×40','','Os furos já vêm da central, com 3 mm. No topo da peça de dentro, aprofunde o de 15 para 25 mm, com a mesma broca de 3. Na peça de fora, alargue para 4,5 mm: assim a rosca não morde nela e a cabeça puxa as duas. Escareie até a cabeça ficar rente, não mais.'],
+   ['Marque a broca com fita','','Fita crepe a 25 mm da ponta para aprofundar o topo, e também a 25 mm para 4,0×30 em duas chapas deitadas. No 4,0×16, 10 mm. Teste antes nos retalhos.'],
    ['Torque baixo','','Comece com a embreagem da parafusadeira no 3 ou 4 e suba aos poucos. Pare quando a cabeça ficar rente: apertar mais espana o MDF ou afunda a ponta.'],
    ['Monte a seco antes de colar','','Só passe cola nas cavilhas depois que a caixa fechou certa e no esquadro.'],
    ['Coluna e moldura da geladeira no chão','','Aperte quase tudo antes de subir. No alto sobram os da parede e os do vizinho.'],
