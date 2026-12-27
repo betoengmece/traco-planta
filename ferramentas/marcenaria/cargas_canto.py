@@ -2,7 +2,7 @@
 import numpy as np, scipy.sparse as sp, scipy.sparse.linalg as sl
 src=open(__file__.replace('cargas_canto','cargas_bancada')).read().split('nx,ny=')[0];exec(src)
 E,nu=2200.,.25;h=10.;t=18
-def L(ax,az,bx,bz,linhas,pontos,pinos,q,mult=1,extra=()):
+def L(ax,az,bx,bz,linhas,pontos,pinos,q,mult=1,extra=(),ripa=0,pino_max=1000,junto=False):
     # chapa X: ax por az; chapa Y: bx por bz, encostada na borda z=az. mm. q em kg/m2
     D=E*t**3/12/(1-nu**2)*mult;K,B0,Dm=ke(h/2,h/2,D)
     n1,n2,m1,m2=[round(v/h) for v in(ax,az,bx,bz)];N1=(n1+1)*(n2+1)
@@ -21,6 +21,13 @@ def L(ax,az,bx,bz,linhas,pontos,pinos,q,mult=1,extra=()):
     pt=[3*(nx if p=='x' else ny)(round(x/h),round(z/h)) for p,x,z in pontos];k[pt]=500
     for x in pinos:
         a,b=3*nx(round(x/h),n2),3*ny(round(x/h),0);I.append([a,a,b,b]);J.append([a,b,a,b]);V.append([1000,-1000,-1000,1000])
+    if ripa: # ripa em pe de 18 x ripa mm sob a borda z=az, de parede a lateral; junto=True conta a ripa trabalhando com 100 mm da prateleira
+        I0=18*ripa**3/12
+        if junto: a1,a2=100*18,18*ripa;I0+=a1*a2/(a1+a2)*((18+ripa)/2)**2
+        kb=E*I0/h**3*np.array([[12,6*h,-12,6*h],[6*h,4*h*h,-6*h,2*h*h],[-12,-6*h,12,-6*h],[6*h,2*h*h,-6*h,4*h*h]])
+        for i in range(n1):
+            p,r=nx(i,n2),nx(i+1,n2);d=np.array([3*p,3*p+2,3*r,3*r+2]);I.append(np.repeat(d,4));J.append(np.tile(d,4));V.append(kb.ravel())
+        k[[3*nx(0,n2),3*nx(n1,n2)]]=500
     A=sp.csc_matrix((np.concatenate(V),(np.concatenate(I),np.concatenate(J))),shape=(N,N))+sp.diags(k)
     u=sl.spsolve(A.tocsc(),f);s=0
     for d in dd:
@@ -38,3 +45,6 @@ print('Base')
 for m,n in ((1,'so a base'),(2,'com a chapa de moldura parafusada')):
     for kg in (21,40): r=L(680,320,320,330,q=kg/AB,mult=m,**BA);print(n,kg,*r[:3],r[4:])
 print('Prateleira com 10 kg espalhados e mais 10 kg num ponto, no bico de dentro do L');print(*L(650,280,280,340,q=10/AREA,extra=[('x',280,270,10)],**PR))
+for r,j in ((40,False),(50,False),(50,True),(70,False)):
+    a=L(650,280,280,340,q=19/AREA,ripa=r,junto=j,**PR);b=L(650,280,280,340,q=10/AREA,extra=[('x',280,270,10)],ripa=r,junto=j,**PR);c=L(650,280,280,340,q=40/AREA,ripa=r,junto=j,**PR)
+    print(f'ripa 18 x {r}','colada e parafusada' if j else 'so encostada',f'19 kg: {a[0]:.1f} mm {a[1]}; 10+10 no bico: {b[0]:.1f}; 40 kg: {c[0]:.1f} mm; minifix {b[4]}')

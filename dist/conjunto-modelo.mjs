@@ -143,7 +143,11 @@ export function cozinha(cfg={}){
   for(const [f,s] of [[0,1],[h,-1]]){for(const z of [4,7.8,29,35,...(f?[D+12,K-7]:[])])jt('S','y',f,s,[E/2,0,z]);for(const x of [xL*.3,xL*.7])jt('S','y',f,s,[x,0,E/2])}
   for(const x of [9,23])mf('z',x,h/2+E/2,zp);
   const ct=(x,z,a=1.5,c=1.2)=>ferr.push({mod:cq,grupo:'aereo',tipo:'cantoneira',box:B(x,h/2-1.5,z,a,1.5,c)});
-  for(const z of [4,26])ct(I-1.5,z);for(const z of [5,28,33])ct(2.45,z);for(const x of [6,26])ct(x,K-1.5,1.2,1.5);
+  for(const z of [4,26])ct(I-1.5,z);for(const z of [5,cookE?27.4:28,33])ct(2.45,z);for(const x of [6,26])ct(x,K-1.5,1.2,1.5);
+  // Ripa em pé sob a emenda das prateleiras: vai do reforço da emenda à lateral e tira a barriga do bico de dentro do L, que não tem apoio.
+  if(cookE){const w=zp-E/2,yr=y0+h/2;q('Ripa da prateleira',I-2.45,5,B(2.45,h/2-5,zp-E,I-2.45,5,E),{frente:neg(Y)});
+   for(const y of [yr-3.7,yr-1.3]){obra(cq,'aereo','longo',3.5,[xL,y,w],neg(X));ferr.at(-1).banca=true;obra(cq,'aereo','m50',5,[0,y,w],X);ferr.at(-1).banca=true}
+   for(const x of [15,30,45,60]){obra(cq,'aereo','longo',3.5,[x,yr+E,w],neg(Y));ferr.at(-1).banca=true}}
   for(const x of [8,xL/2,xL-8])obra(cq,'aereo','parede',9,[x,y0+h-E-5,2.5],neg(Z),.6);for(const z of [40,61])obra(cq,'aereo','parede',9,[2.5,y0+h-E-5,z],neg(X),.6);
   sarrafo(cq,fundo(0,y0),2.3,I-2.8,h,[8,xL/2,xL-8]);sarrafo(cq+', lado da pia',esq(0,y0),D+7,K-D-7.5,h,[D+11,61]);
   const C=h*10-41,y=h-.3-C/10,wa=xL-.3-PT,wb=zL-.3-PT,pux=b=>ferr.push({mod:cq,grupo:'aereo',tipo:'puxador',box:b});
@@ -317,7 +321,7 @@ function detalha(m){
   else if(p.nome==='Tampa da janela'||/^(Fechamento$|Vista|Régua)/.test(p.nome)&&p.mat==='frente')f.push('C1','C2','L1','L2');
   else if(p.mat==='moldura')f.push(...(/engrosso|2ª/.test(p.nome)?[]:/^(Travessa|Prateleira) do nicho/.test(p.nome)?['C1','C2']:/^Lateral/.test(p.nome)?['C1','L1','L2']:['C1']));
   else if(/^Lateral/.test(p.nome))f.push('C1','L1','L2');
-  else if(/^(Base|Tampo|Prateleira|Divisória|Montante|Travessa d|Contra|Batente)/.test(p.nome))f.push('C1');
+  else if(/^(Base|Tampo|Prateleira|Divisória|Montante|Travessa d|Contra|Batente|Ripa)/.test(p.nome))f.push('C1');
   // em 36 mm a borda à vista leva uma fita só, de 45 mm, colada depois do engrosso
   if(p.mat==='moldura'&&m.cfg.t===36&&!/do nicho/.test(p.nome)){if(!/engrosso|2ª/.test(p.nome))p.larga=f.join(' ');f.length=0}
   p.fita=f.join(' ');
