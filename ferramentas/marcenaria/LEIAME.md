@@ -89,7 +89,7 @@ Janela no fundo da pia: abertura de 30 × 30 cm em volta do esgoto (medido com t
 
 Bancada em L (26/12/2026), `modelo({emL:true})`, sempre ligado na Cozinha completa. Balcões: 63 peças na época.
 - Saiu o porta-tempero e o braço de pedra de 59 × 27 cm. O armário do canto tem duas portas de 39,5 cm e um fechamento de uns 18 cm até a parede, pedido com 19 para aparar.
-- A porta aberta chega a 96,3 cm da parede do fundo e a geladeira começa a 98: sobra 1,7 cm. Depende da geladeira de 63 × 63, ainda não medida.
+- A porta aberta chega a 96,3 cm da parede do fundo e a geladeira começa a 98: sobra 1,7 cm. Depende da largura de 63 da geladeira.
 - Calço do vão, 700 × 69: em pé no fundo do vão de 7 cm entre a pia e o gaveteiro, com 3 parafusos por dentro de cada móvel.
 - Nicho do micro-ondas com piso a 118 cm (28,7 livres sobre o granito), prateleira a 158 (37 de fundo, a 10 da parede) e armário de 56 cm de altura em cima, fechado embaixo por chapa de moldura na linha do armário do depurador (177,2 a 179).
 - Forno elétrico: fora do projeto.
@@ -106,3 +106,4 @@ R$ 3.323,26, não autorizado: material 1.997,48, serviço 1.325,78. 79 peças, 1
 - Sem usinagem, por terem menos de 200 mm: nos temperos, base, duas travessas, contra frentes e contra fundos das bandejas e a frente. A base perde também o rasgo do fundo.
 - Calço do vão: foi com 69 mm, mas no Corte Cloud o fechamento fica por fora da caixa e o vão tem 52. O certo é 51. A lista de peças não deixa mudar medida; muda no módulo "Tampo avulso (7)", e gerar as peças de novo refaz as outras edições (chapa e fita frapê da lateral dos temperos, usinagem retirada).
 - As prateleiras saem do tamanho do vão (776 e 914), sem os 2 mm.
+- Geladeira com 80 cm de fundo (estimativa do dono, com os ferros de trás), encostada na parede da direita: a frente fica a 205 cm da parede da pia. A folga da porta aberta não muda, porque depende da largura. O corredor entre ela e o balcão do canto tem uns 40 cm e o acesso ao canto piora: a primeira porta, de 187 a 227 cm, fica com só 18 cm livres e abre para o lado da entrada. Proposta: dobradiça dela no meio, numa divisória.
