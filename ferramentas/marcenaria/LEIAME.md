@@ -100,7 +100,13 @@ Temperos na ponta da pia e 4 gavetas (26/12/2026), ainda no `emL`. Balcões: 79 
 - Quatro gavetas iguais, frente de 13,6 cm. Por dentro: 35,7 × 46,2 cm, laterais com 9,6 cm úteis.
 - `LUGAR(comCanto)` diz onde começa cada balcão; os pés saem dela.
 
-## Orçamento 24899062 (Modullar, 26/12/2026)
+## Orçamentos atuais (Modullar, 26/12/2026, nenhum autorizado)
+
+- 24903047, balcões com o montante: R$ 3.369,98 (material 2.008,40, serviço 1.361,58). 82 peças, 1 chapa frapê e 3 brancas.
+- 24903079, aéreos e moldura: R$ 4.788,06 (material 2.436,35, serviço 2.351,71). 102 peças, 2 chapas frapê, 2 brancas de 18 e 1 de 6; 26 dobradiças, 187 minifix. Moldura feita com "Tampo avulso", que já vem com minifix nas pontas e fita só na frente. Porta do canto 270 (no modelo 321,5). Apoio da régua em frapê, e não branco.
+- Soma: R$ 8.158,04, sem frete e embalagem.
+
+## Orçamento anterior 24899062 (Modullar, 26/12/2026)
 
 R$ 3.359,22, não autorizado: material 2.005,04, serviço 1.354,18. 81 peças, 1 chapa frapê e 3 brancas, 6 corrediças, 14 dobradiças (2 retas sobram). Frete e embalagem fora. O site avisa que os preços são de 12/11/2026. Antes da divisória: R$ 3.323,26.
 - Sem usinagem, por terem menos de 200 mm: nos temperos, base, duas travessas, contra frentes e contra fundos das bandejas e a frente. A base perde também o rasgo do fundo.
@@ -117,6 +123,6 @@ R$ 3.359,22, não autorizado: material 2.005,04, serviço 1.354,18. 81 peças, 1
 `cargas_bancada.py`: placa de granito em L, inteira, com os recortes da cuba e do cooktop, sobre laterais, divisórias, montantes e travessas de MDF. Conferida com a fórmula de viga (1%). Limite adotado para o granito: 5 MPa, metade de uns 10. Estimados: recortes, espessura e resistência da pedra.
 - Pés do gaveteiro: a divisória (44,7 cm da lateral) caía entre os pés e a base cedia uns 7 mm com 80 kg. Os do meio foram de 60,5 para 42,7.
 - Pedra de 20 mm, 100 kg na borda: 8,0 MPa na frente do cooktop, 4,2 no canto da geladeira, 3,8 na frente da cuba, 3,5 nas gavetas, 0,9 na ponta da pia. Com 50 kg na frente do cooktop, 4,7. Com 25 mm, o pior é 5,2.
-- Montante central do cooktop, 664 × 70 em frapê, a 83,9 cm da lateral, atrás do encontro das portas, com pé embaixo (24 pés no total). Tem 70 mm porque a prateleira vem até 48 cm. Baixa os 8,0 para 3,8 (carga ao lado dele, pedra de 20). Com ele e uma cantoneira no fundo, a prateleira de 774 apoia no meio e cede 0,3 mm com 15 kg. Balcões: 82 peças. Ainda sem preço: o orçamento 24899062 não tem essa peça nem as 2 cantoneiras.
+- Montante central do cooktop, 664 × 70 em frapê, a 83,9 cm da lateral, atrás do encontro das portas, com pé embaixo (24 pés no total). Tem 70 mm porque a prateleira vem até 48 cm. Baixa os 8,0 para 3,8 (carga ao lado dele, pedra de 20). Com ele e uma cantoneira no fundo, a prateleira de 774 apoia no meio e cede 0,3 mm com 15 kg. Balcões: 82 peças. Preço no orçamento 24903047.
 - Prateleiras, dobrando a flecha pelo tempo: gaveteiro 774 com 15 kg, 4,9 mm (pelo limite de vão/200 são 10 kg); canto 521 com 30 kg, 2,5; canto 370 com 30 kg, 0,9; canto da pia 600 com 20 kg, 2,7.
 - Não calculado: aéreos, arrancamento dos parafusos, corrediças e emenda da pedra.
