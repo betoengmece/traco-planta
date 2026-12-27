@@ -58,7 +58,7 @@ for(const cfg of [{},{t:36},{canto:'vazio'},{y0:145},{y0:145,canto:'vazio',t:36}
    for(const p of g){const d=DIR[vem]||mod[p.mod].frente,alvo=[...ja,...PAREDES.map(w=>({n:w.nome,b:w.box}))].filter(o=>o.n!=='chão'||vem==='b');
     let bate=null;if(vem==='d'){for(let k=1;k<=80&&!bate;k++)bate=alvo.find(o=>Math.min(...sobra(move(p.box,d,k*.7),o.b))>.06)}
     else bate=alvo.find(o=>Math.min(...sobra(varre(p.box,d,vem==='c'||vem==='b'?25:/^Porta/.test(p.nome)?32:/^Apoio da régua/.test(p.nome)?45:80),o.b))>.06);
-    if(bate&&!/^Fundo/.test(p.nome)&&!(p.aparar)&&p.nome!=='Ripa de união da prateleira')erro('não entra',s.titulo,nome(p),'bate em',bate.n)}
+    if(bate&&!/^Fundo/.test(p.nome)&&!(p.aparar))erro('não entra',s.titulo,nome(p),'bate em',bate.n)}
    ja.push(...g.map(p=>({n:nome(p),b:p.box,p})));passo.push(...g);grupos.push(g);
   }
   for(const f of ob.filter(f=>!f.feito&&f.mod&&passo.some(p=>p.mod===f.mod||pega(f,p)))){
