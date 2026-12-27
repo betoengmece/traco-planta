@@ -17,3 +17,11 @@ export function expostos(m,PEDRA){
   if(ok)out.push({cab,dir,dono,tipo:f.tipo,mod:f.mod,fechado:!porta});
  }
  return out}
+// Cantoneira como chapinha em L: uma aba de 2,5 mm em cada peça que ela toca. Devolve as abas, em cm.
+export function abas(f,pecas){
+ const b=f.box,t=.25,out=[];
+ for(let k=0;k<3;k++)for(const s of [0,1]){const face=s?b[k]+b[k+3]:b[k],o=[0,1,2].filter(i=>i!==k);
+  if(!pecas.some(p=>Math.abs((s?p.box[k]:p.box[k]+p.box[k+3])-face)<.13&&o.every(i=>Math.min(b[i]+b[i+3],p.box[i]+p.box[i+3])-Math.max(b[i],p.box[i])>.6)))continue;
+  const q=[...b];q[k+3]=t;if(s)q[k]=face-t;out.push(q)}
+ return out.length>1?out:[b];
+}

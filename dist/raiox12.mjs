@@ -100,7 +100,7 @@ export function modelo({canto=false,fundos=false,folgas=false,emL=false,cookEsq=
   // Prateleira embaixo da cuba: por baixo do sifão (o ponto mais baixo dele fica a uns 39,5 do chão) e da tampa do esgoto, que continua saindo sem mexer nela.
   // Encosta por trás nos dois montantes. Cantoneiras furadas na obra: a altura se acerta com a cuba e o sifão no lugar.
   if(PIA){const y=34.5,F=44.8;m.p('Prateleira da cuba',(LP-E-.1)*10,411.3,k,y,3.67,LP-E-.1,E,F-3.67);
-   for(const [u,w] of [...(cantoL?[]:[[k+4,3.67]]),[k+42.5,3.67],[k+LP-E-6,3.67],...(cantoL?[]:[[k+.15,F-1.2]]),[meio-.75,F-1.2],[k+LP-E-1.5,12],[k+LP-E-1.5,36]]){m.cx('cantoneira',u,y-1.5,w,1.5,1.5,1.2);ferr.at(-1).obra=true}
+   for(const [u,w] of [...(cantoL?[]:[[k+4,3.67]]),[k+42.5,3.67],[k+LP-E-6,3.67],...(cantoL?[]:[[k+.15,F-1.2]]),[meio-.75,cantoL?43.8:F-1.2],[k+LP-E-1.5,12],[k+LP-E-1.5,36]]){m.cx('cantoneira',u,y-1.5,w,1.5,1.5,1.2);ferr.at(-1).obra=true}
    if(cantoL){m.p('Ripa da prateleira da cuba',495,50,58.2,y-5,3.7,E,5,49.5);m.escondida([60,y-3,3.67],[56.7,y-4.7,52],[56.7,y-3.1,52],[60,y-1.5,20],[60,y-1.5,38])}}}
  if(!emL){const m=modulo('Porta-pano',esq(152),15,['Base','Travessa dianteira','Travessa traseira'],'Lateral direita');m.caixa(fundos,true,'frente');m.porta('Porta direita',14.4,.3,'b');
   m.cx('comprar',E,62,10,1.3,3.5,43.5);for(const [u,y] of [[4,60],[6.3,64],[8.6,60]])m.cil('comprar',.8,43,'w',u,y,32);m.cx('comprar',3.1,59,52.5,6.5,6,.6)}

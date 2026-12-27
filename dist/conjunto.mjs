@@ -1,7 +1,7 @@
 // Tela "Cozinha completa": a cozinha da Casa Adalberto inteira, balcões + aéreos + moldura, peça por peça.
-import {cozinha,totais,material,EXTRAS,paraCentral,num,parafusos,PADRAO,YN,Y0,HOOD,CAMPOS,JUNTO,PONTOS,TOMADAS,PROIBIDO,PROIBIDOF,PROIBIDOG,RODAPE,GRANITO,PEDRA,LUGAR,USA,pes,pesDe} from './conjunto-modelo.mjs?v=44';
+import {cozinha,totais,material,EXTRAS,paraCentral,num,parafusos,PADRAO,YN,Y0,HOOD,CAMPOS,JUNTO,PONTOS,TOMADAS,PROIBIDO,PROIBIDOF,PROIBIDOG,RODAPE,GRANITO,PEDRA,LUGAR,USA,pes,pesDe} from './conjunto-modelo.mjs?v=45';
 import {cpuView} from './cpu-view.mjs';
-import {expostos} from './parafusos-vista.mjs?v=2';
+import {expostos,abas} from './parafusos-vista.mjs?v=3';
 
 const CHAVE='traco-conjunto-v5',OBRA='traco-obra-v1',menu=document.querySelector('.project-links');
 const TIPOS={'cavilha':['Cavilha ø8','#b9702c'],'parafuso passante':['Parafuso, furo passante ø3','#7a4bb0'],'parafuso topo':['Furo guia do parafuso ø3','#2f6fb5'],
@@ -98,7 +98,7 @@ function setup(){
  const VELHOS={reto:{nome:'Canto de baixo só pela porta da pia',nota:'Orçamento 24905139, de 27/12/2026. A cuba tapa o canto. Não autorize.',cfg:{...ATUAL,bal:'reto'}},dir:{nome:'Cooktop à direita',nota:'Orçamento 24904184, de 27/12/2026. Não autorize: a divisória das gavetas está sem parafusos.',cfg:{...PADRAO}}};
  let guardada={...ATUAL,...dele,...le(CHAVE,{})},cfg=guardada,velho='',obra={ok:[],med:{},...le(OBRA,{})};
  let tela,cena,m,ets=JUNTO,passo=JUNTO.length,separa=0,aberto=0,tocando=0,espera=0,anima=0,iso='',sel=null,modo='3d',erro3d='';
- const ver={raio:false,portas:true,moldura:true,aereos:true,balcoes:true,cotas:false,furos:false,tomadas:true,granito:true,parafusos:true};
+ const ver={raio:false,portas:true,moldura:true,aereos:true,balcoes:true,cotas:false,furos:false,tomadas:true,granito:true,parafusos:true,cantos:true};
  const $=s=>tela.querySelector(s);
 
  async function abrir(){
@@ -111,7 +111,7 @@ function setup(){
   tela=document.createElement('dialog');tela.id='cTela';tela.setAttribute('aria-label','Cozinha completa');
   tela.innerHTML=`<header><h2>Cozinha completa</h2><button data-v="3d">3D</button><button data-v="vistas">Vistas</button><button data-v="obra">Obra</button><button data-hist aria-haspopup="dialog">Histórico</button><button data-x aria-label="Fechar">✕</button></header>
   <section class="cv"><div class="cc"><canvas aria-label="Cozinha em 3D. Arraste para girar, toque numa peça para ver o que é."></canvas><svg class="cot" aria-hidden="true"></svg><div class="cvi" hidden></div><div class="cob" hidden></div>
-  <div class="cf"><button data-iso="" hidden>‹ Cozinha toda</button><button data-k="raio">Raio-x</button><button data-k="portas">Portas</button><button data-k="moldura">Moldura</button><button data-k="aereos">Aéreos</button><button data-k="balcoes">Balcões</button><button data-k="granito">Granito</button><button data-k="cotas">Cotas</button><button data-k="tomadas">Tomadas</button><button data-k="parafusos">Parafusos</button><button data-k="furos">Furos e canos</button></div>
+  <div class="cf"><button data-iso="" hidden>‹ Cozinha toda</button><button data-k="raio">Raio-x</button><button data-k="portas">Portas</button><button data-k="moldura">Moldura</button><button data-k="aereos">Aéreos</button><button data-k="balcoes">Balcões</button><button data-k="granito">Granito</button><button data-k="cotas">Cotas</button><button data-k="tomadas">Tomadas</button><button data-k="parafusos">Parafusos</button><button data-k="cantos">Cantoneiras</button><button data-k="furos">Furos e canos</button></div>
   <div class="ck2" role="status" hidden><span></span><button data-modelo="">Voltar ao atual</button></div>
   <div class="cz"><button data-z="1.3" aria-label="Aproximar">+</button><button data-z=".77" aria-label="Afastar">−</button><button data-centro aria-label="Recentrar">⌂</button></div>
   <div class="cp" hidden></div></div>
@@ -159,7 +159,7 @@ function setup(){
  }
  const tapa=m=>{const l=expostos(m,PEDRA),f=l.filter(e=>/^(frente|moldura)$/.test(e.dono?.mat)).length;return `${l.length-f} brancos e ${f} frapê`};
 const botoes=()=>{
-  tela.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k;b.classList.toggle('on',ver[k]);b.setAttribute('aria-pressed',ver[k]);b.hidden=modo==='vistas'?!['portas','granito','tomadas','furos'].includes(k):k==='furos'||!!iso&&!['raio','portas','cotas','parafusos'].includes(k)});
+  tela.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k;b.classList.toggle('on',ver[k]);b.setAttribute('aria-pressed',ver[k]);b.hidden=modo==='vistas'?!['portas','granito','tomadas','furos'].includes(k):k==='furos'||!!iso&&!['raio','portas','cotas','parafusos','cantos'].includes(k)});
   tela.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===modo));tela.classList.toggle('obra',modo==='obra');const fora=modo!=='3d';
   $('.cvi').hidden=modo!=='vistas';$('.cob').hidden=modo!=='obra';$('.cf').hidden=modo==='obra';$('.cz').hidden=$('.cb').hidden=fora;$('.ck2').hidden=!velho;$('.ck2 span').textContent=velho?`Modelo antigo: ${VELHOS[velho].nome.toLowerCase()}`:'';$('.cf [data-iso]').hidden=!iso||fora;if(fora)$('.cp').hidden=true;else chip();
  };
@@ -361,7 +361,7 @@ function criaCena(T,canvas,area,cot,toque){
  const L=(color,o={})=>new T.MeshLambertMaterial({color,...o}),frape={color:0x8c857f,emissive:0x8c857f};
  const liso={tira:L(0xd9b07a),caixa:L(0xf4f1ea),fundo:L(0xe9e5da),frente:L(frape.color,{emissive:frape.emissive}),moldura:L(0x8c857f)},vid=(c,o)=>L(c,cpu?{}:{transparent:true,opacity:o,depthWrite:false,side:T.DoubleSide});
  const raio={tira:vid(0xd98324,.75),caixa:vid(0xe9e2d2,.16),fundo:vid(0xd5dce0,.14),frente:vid(0xa3978a,.3),moldura:vid(0xc58a3c,.42)},marca=L(0x0b6b5b,cpu?{}:{transparent:true,opacity:.8});
- const FC={parafuso:0x6f747a,cavilha:0xd98324,dobradica:0x2f6fb0,trilho:0x2f6fb0,cantoneira:0x7b4fa3,puxador:0xc3c7cb,comprar:0x1d8a57,furo:0x7a4a21,moldura:0xc2323f,longo:0xc2323f,m50:0xc2323f,uniao:0x1f6fb5,parede:0x222222,bucha8:0x222222,minifix:0x0f7a8a,pistao:0x8d979b,passagem:0x7a4a21},fm=Object.fromEntries(Object.entries(FC).map(([k,c])=>[k,L(c)]));
+ const FC={parafuso:0x6f747a,cavilha:0xd98324,dobradica:0x2f6fb0,trilho:0x2f6fb0,cantoneira:0x8a1fe0,puxador:0xc3c7cb,comprar:0x1d8a57,furo:0x7a4a21,moldura:0xc2323f,longo:0xc2323f,m50:0xc2323f,uniao:0x1f6fb5,parede:0x222222,bucha8:0x222222,minifix:0x0f7a8a,pistao:0x8d979b,passagem:0x7a4a21},fm=Object.fromEntries(Object.entries(FC).map(([k,c])=>[k,L(c)]));
  const cubo=new T.BoxGeometry(),arestas=new T.EdgesGeometry(cubo),traco=new T.LineBasicMaterial({color:0x6d675b,transparent:true,opacity:.55}),cores=new Map();
  const fixo=new T.Group(),din=new T.Group();S.add(fixo,din);let pecas=[],ferr=[];
  const poe=(g,[x,y,z,a,b,c],mat)=>{if(typeof mat==='number'){if(!cores.has(mat))cores.set(mat,L(mat));mat=cores.get(mat)}const o=new T.Mesh(cubo,mat);o.position.set(x+a/2,y+b/2,z+c/2);o.scale.set(a,b,c);g.add(o);return o};
@@ -406,7 +406,7 @@ function criaCena(T,canvas,area,cot,toque){
   // cabeças de parafuso à vista, em rosa e maiores que o real, presas à peça delas
   rosas=expostos(m,PEDRA).map(e=>{const x=pecas.find(q=>q.p===e.dono),k=e.dir.findIndex(Boolean),o=new T.Mesh(new T.CylinderGeometry(1.1,1.1,.4,cpu?6:14),rosa);if(!k)o.rotation.z=Math.PI/2;if(k===2)o.rotation.x=Math.PI/2;o.position.set(...e.cab.map((v,i)=>v-e.dir[i]*.1));x?.g.add(o);return o});
   ferr=m.ferr.map(f=>{
-   let o,c;if(f.box){o=new T.Group();poe(o,f.box,fm[f.tipo]);const b=f.box;c=[b[0]+b[3]/2,b[1]+b[4]/2,b[2]+b[5]/2]}
+   let o,c;if(f.box){o=new T.Group();for(const q of f.tipo==='cantoneira'?abas(f,m.pecas):[f.box])poe(o,q,fm[f.tipo]);const b=f.box;c=[b[0]+b[3]/2,b[1]+b[4]/2,b[2]+b[5]/2]}
    else{o=new T.Group();const q=new T.Mesh(new T.CylinderGeometry(f.d/2,f.d/2,f.comp,cpu?6:10),fm[f.tipo]);if(f.eixo==='x')q.rotation.z=Math.PI/2;if(f.eixo==='z')q.rotation.x=Math.PI/2;q.position.set(...f.c);o.add(q);c=f.c}
    o.matrixAutoUpdate=false;din.add(o);
    // puxador anda com a porta dele
@@ -441,7 +441,7 @@ function criaCena(T,canvas,area,cot,toque){
   for(const x of ferr){
    const {f,o}=x;let v,m0=I;
    if(f.tipo==='puxador'){v=x.dono&&vis.get(x.dono.p);if(x.dono)m0=x.dono.m}
-   else{const viz=toda&&u.passo<u.ets.length?f.passo===u.passo-1:f.grupo==='moldura'?(toda?ver.moldura&&u.passo===u.ets.length:f.mod===iso):toda?(f.grupo==='balcao'?ver.balcoes:ver.aereos)&&u.passo===u.ets.length:f.mod===iso&&u.passo===u.ets.length;v=mostraF&&viz&&!u.separa&&!u.aberto&&(raioX||['dobradica','cantoneira','trilho','comprar','pistao'].includes(f.tipo));if(f.tipo==='dobradica'&&!ver.portas)v=false}
+   else{const viz=toda&&u.passo<u.ets.length?f.passo===u.passo-1:f.grupo==='moldura'?(toda?ver.moldura&&u.passo===u.ets.length:f.mod===iso):toda?(f.grupo==='balcao'?ver.balcoes:ver.aereos)&&u.passo===u.ets.length:f.mod===iso&&u.passo===u.ets.length;v=mostraF&&viz&&!u.separa&&!u.aberto&&(raioX||['dobradica','cantoneira','trilho','comprar','pistao'].includes(f.tipo));if(f.tipo==='dobradica'&&!ver.portas)v=false;if(f.tipo==='cantoneira')v=ver.cantos&&viz&&!u.separa}
    o.visible=!!v;o.matrix.copy(m0);o.matrixWorldNeedsUpdate=true;
   }
   const at=k=>{const i=u.ets.findIndex(e=>e.extra===k);return i<0||i<u.passo};
