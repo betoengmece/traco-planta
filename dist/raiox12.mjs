@@ -68,8 +68,11 @@ export function modelo({canto=false,fundos=false,folgas=false,emL=false}={}){
    for(const [u,w] of [[E,8],[E,42],[k-1.5,46],[50,3.67]])m.cx('cantoneira',u,CH+32.5,w,1.5,1.5,1.2)}}
  if(!emL){const m=modulo('Porta-pano',esq(152),15,['Base','Travessa dianteira','Travessa traseira'],'Lateral direita');m.caixa(fundos,true,'frente');m.porta('Porta direita',14.4,.3,'b');
   m.cx('comprar',E,62,10,1.3,3.5,43.5);for(const [u,y] of [[4,60],[6.3,64],[8.6,60]])m.cil('comprar',.8,43,'w',u,y,32);m.cx('comprar',3.1,59,52.5,6.5,6,.6)}
- {const m=modulo('Canto',fundo(187),WC);m.caixa(true);m.prateleira('Prateleira',E,WC-2*E,CH+34);
-  if(emL){m.porta('Porta direita',39.5,.3,'a');m.porta('Porta esquerda',39.5,40.1,'b');
+ {const m=modulo('Canto',fundo(187),WC);m.caixa(true);if(!emL)m.prateleira('Prateleira',E,WC-2*E,CH+34);
+  if(emL){ // divisória no meio das portas: a primeira abre para o lado da geladeira e deixa a passagem livre
+   m.p('Divisória',664,513.3,39.05,CH+E,3.67,E,66.4,51.33);m.prateleira('Prateleira 1',E,37.25,CH+34);m.prateleira('Prateleira 2',40.85,52.35,CH+34);
+   for(const w of [10,30,51])m.cil('parafuso',.4,3.5,'y',39.95,CH+1.75,w);for(const w of [48.5,52.5])m.cil('parafuso',.4,3.5,'y',39.95,CH+H-1.75,w);
+   m.porta('Porta direita',39.5,.3,'b');m.porta('Porta esquerda',39.5,40.1,'b');
    m.p('Fechamento',700,190,79.9,CH,55,98-79.9,H,E,'frente');pecas.at(-1).aparar='Vem com 190 mm para aparar na obra, no vão que sobrar até a parede (uns 181).';
    m.p('Montante',664,70,78.1,CH+E,48,E,66.4,7);m.p('Apoio do fechamento',664,70,79.9,CH+E,53.2,7,66.4,E)}
   else{m.porta('Porta direita',35.6,.3,'a');

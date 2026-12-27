@@ -102,8 +102,12 @@ Temperos na ponta da pia e 4 gavetas (26/12/2026), ainda no `emL`. Balcões: 79 
 
 ## Orçamento 24899062 (Modullar, 26/12/2026)
 
-R$ 3.323,26, não autorizado: material 1.997,48, serviço 1.325,78. 79 peças, 1 chapa frapê e 3 brancas, 6 corrediças, 12 dobradiças. Frete e embalagem fora. O site avisa que os preços são de 12/11/2026.
+R$ 3.359,22, não autorizado: material 2.005,04, serviço 1.354,18. 81 peças, 1 chapa frapê e 3 brancas, 6 corrediças, 14 dobradiças (2 retas sobram). Frete e embalagem fora. O site avisa que os preços são de 12/11/2026. Antes da divisória: R$ 3.323,26.
 - Sem usinagem, por terem menos de 200 mm: nos temperos, base, duas travessas, contra frentes e contra fundos das bandejas e a frente. A base perde também o rasgo do fundo.
-- Calço do vão: foi com 69 mm, mas no Corte Cloud o fechamento fica por fora da caixa e o vão tem 52. O certo é 51. A lista de peças não deixa mudar medida; muda no módulo "Tampo avulso (7)", e gerar as peças de novo refaz as outras edições (chapa e fita frapê da lateral dos temperos, usinagem retirada).
-- As prateleiras saem do tamanho do vão (776 e 914), sem os 2 mm.
-- Geladeira com 80 cm de fundo (estimativa do dono, com os ferros de trás), encostada na parede da direita: a frente fica a 205 cm da parede da pia. A folga da porta aberta não muda, porque depende da largura. O corredor entre ela e o balcão do canto tem uns 40 cm e o acesso ao canto piora: a primeira porta, de 187 a 227 cm, fica com só 18 cm livres e abre para o lado da entrada. Proposta: dobradiça dela no meio, numa divisória.
+- Calço do vão: 51 mm no pedido, 69 no app. No Corte Cloud o fechamento fica por fora da caixa e o vão tem 52.
+- Canto da geladeira: divisória de 664 × 513 no meio das portas, a 39,05 cm da lateral, e duas prateleiras (370 e 521). A primeira porta tem dobradiça curva na divisória e abre para o lado da geladeira. O módulo pronto não tem isso: vai com 0 prateleira, a "Porta direita" é removida da lista e entram Porta avulsa (395 × 694, lado Esquerda, Curva), Divisoria avulsa e duas Prateleira avulsa. A divisória vem sem furo; os furos da porta antiga ficam na lateral, por dentro.
+- As 2 dobradiças curvas da porta avulsa não entram sozinhas: foram somadas na aba Componentes.
+- Gerar as peças de novo apaga as edições da lista: chapa e fita frapê da lateral dos temperos, usinagem retirada e a porta removida.
+- A prateleira do gaveteiro sai do tamanho do vão (776), sem os 2 mm.
+- Pés: 23, com dois embaixo da divisória.
+- Geladeira com 80 cm de fundo (estimativa do dono, com os ferros de trás), encostada na parede da direita: a frente fica a 205 cm da parede da pia. A folga da porta aberta não muda, porque depende da largura. O corredor entre ela e o balcão do canto tem uns 40 cm e o acesso ao canto piora: a primeira porta, de 187 a 227 cm, fica com só 18 cm livres e abre para o lado da entrada.
