@@ -1,7 +1,7 @@
 // Cozinha completa da Casa Adalberto: balcões do serviço 24891055, com o da pia esticado até o canto, + aéreos com moldura (tamponamento).
 // Medidas em cm no ambiente (x = parede do fundo, z = laterais, y = altura) e em mm nas peças.
 // Os aéreos são projeto nosso, com as regras de furação lidas nos balcões do Corte Cloud.
-import {modelo as balcoes} from './raiox12.mjs?v=11';
+import {modelo as balcoes} from './raiox12.mjs?v=12';
 import {arquivo} from './marcenaria-modulo.mjs?v=m4';
 const E=1.8,F6=.6,D=32,DC=45,X=[1,0,0],Y=[0,1,0],Z=[0,0,1],neg=v=>v.map(n=>-n||0);
 export const PADRAO={y0:165,H:70,yn:118,t:18,cor:'frape',teto:270,gel:180,canto:'movel'};
@@ -49,6 +49,8 @@ export function cozinha(cfg={}){
  const solto=(mod,comp,cab,d,banca)=>{obra(mod,'balcao',comp>3?'longo':'moldura',comp,cab,d);if(banca)ferr.at(-1).banca=true};
  for(const p of b.pecas.filter(p=>p.nome.startsWith('Contra frente gaveta'))){const [x,y,z,a,h,w]=p.box;
   for(const u of [.22,.78])for(const v of [.42,.8])p.mod==='Temperos'?solto(p.mod,3,[x,y+h*v,z+w*u],X,1):solto(p.mod,3,[x+a*u,y+h*v,z],Z,1)}
+ // gavetas dos temperos: o fundo entra por baixo e se prende na contra frente e no contra fundo
+ for(const p of b.pecas.filter(p=>p.mod==='Temperos'&&p.nome.startsWith('Contra f'))){const [x,y,z,a,,w]=p.box;for(const u of [.36,.64])solto('Temperos',3.5,[x+a/2,y-1.8,z+w*u],Y,1)}
  for(const [y,d] of [[15,Y],[85,neg(Y)]]){for(const w of [49.5,53.2])solto('Canto',3.5,[266,y,w],d,1);for(const u of [268.9,272.3])solto('Canto',3.5,[u,y,54.1],d,1)}
  for(const y of [35,50,62])solto('Canto',3.5,[265.1,y,54.1],X,1); // montante no apoio do fechamento, longe dos calços das dobradiças
  for(const y of [24,45,76])if(comCanto){solto('Réguas',3.5,[53.2,y,5.9],X,1);solto('Réguas',3.5,[63.8,y+3,5.9],neg(X))} // calço do vão: primeiro por dentro da pia, na bancada; depois pelo gaveteiro, sem as gavetas
@@ -294,7 +296,8 @@ function detalha(m){
   else if(p.nome.includes('gaveta')&&!p.nome.startsWith('Fundo')){const g=p.nome.match(/\d/)?.[0]||'',ps=m.pecas.filter(q=>q.mod===p.mod&&q.nome.includes('gaveta')&&q.nome.endsWith(g)),k=ps.reduce((a,q)=>a+centro(q.box)[it],0)/ps.length;N=unit(it).map(v=>v*(ct[it]<k?-1:1))}
   else if(it===1)N=/Base|Fundo gaveta|Prateleira/.test(p.nome)?neg(Y):Y;
   else N=unit(it).map(v=>v*(ct[it]<meio[it]?-1:1));
-  let U=unit(il);if(il===iw)U=neg(fr);const V=vet(N,U);
+  let U=unit(il);if(il===iw)U=neg(fr);else if(/^(Lateral|Contra).* gaveta/.test(p.nome))U=neg(U); // C1, a borda com fita, é a de cima da gaveta
+  const V=vet(N,U);
   const O=[0,1,2].map(i=>{const k=U[i]+V[i]+N[i];return k>0?p.box[i]:p.box[i]+s[i]});
   p.pos={O,U,V,N};p.furos=[];p.rasgoL=undefined;p.rasgos=[];p.fr=fr;
   p.loc=q=>{const d=[0,1,2].map(i=>q[i]-O[i]);return [dot(d,U)*10,dot(d,V)*10,dot(d,N)*10]};
@@ -358,6 +361,7 @@ function detalha(m){
   if(h>=w)p.rasgos.push([r1(x),r1(w+.7),7.5]);else p.rasgoL=[r1(y),r1(h+.7),7.5];
  }
  for(const p of m.pecas)if(p.grupo!=='balcao'&&(p.C<200||p.L<200)&&p.furos.length&&(p.C<200&&p.L<200||p.L<60))p.manual=true;
+ for(const p of m.pecas)if(p.L>1000&&p.furos.length)p.manual=true; // a central só usina com L até 1000 e C a partir de 200
 }
 
 // ---------- quantidades

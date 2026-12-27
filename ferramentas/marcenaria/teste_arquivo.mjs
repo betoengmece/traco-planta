@@ -7,6 +7,7 @@ const mundo=[];
 parts.slice(0,ps.length).forEach((j,i)=>{const p=ps[i],n=p.mod+' · '+p.nome,u=j.machining;
  if(j.c!==p.C||j.l!==p.L||j.function!==p.nome)erro('ordem',n);if(!(j.c>0&&j.l>0&&j.quantity>0))erro('medida',n);
  if(p.rasgoL)erro('rasgo atravessado, a central não faz',n,p.rasgoL);if(p.rasgos.length>1)erro('dois rasgos',n);
+ if(u&&(p.L>1000||p.C<200))erro('a central recusa usinar',n);
  if(p.manual){if(p.furos.length)sem.push(n);if(u?.horizontalDrills.length||u?.verticalDrills.length)erro('pequena com furo',n);return}
  if(!u)return;if(p.C<200)erro('menos de 200 mm e com furo',n);
  const l=[];for(const d of [...u.horizontalDrills,...u.verticalDrills]){const hz=!!d.direction;

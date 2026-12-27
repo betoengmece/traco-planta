@@ -39,10 +39,11 @@ export function modelo({canto=false,fundos=false,folgas=false,emL=false}={}){
    }
   }
   // Gaveta: caixa de u0 até u1 por dentro do vão, com corrediça de 1,3 de cada lado.
-  function gaveta(n,u0,u1,y,alt,prof,contra,fundoL,fundoP,trilho){
+  function gaveta(n,u0,u1,y,alt,prof,contra,fundoL,fundoP,trilho,solta){ // solta: contra frente e contra fundo sem rasgo, em cima do fundo inteiro (a central não usina menos de 200 mm)
+   if(solta)fundoP=prof;const s=solta?2.8:0;
    const a=u0+1.35,b=u1-1.35-E,w0=55-prof,m=n?' '+n:'';
    p(`Lateral ${vira?'esquerda':'direita'} gaveta`+m,prof*10,alt*10,a,y,w0,E,alt,prof);p(`Lateral ${vira?'direita':'esquerda'} gaveta`+m,prof*10,alt*10,b,y,w0,E,alt,prof);
-   for(const [nome,w] of [['Contra frente gaveta',55-E],['Contra fundo gaveta',w0]])p(nome+m,(b-a-E)*10,contra*10,a+E,y,w,b-a-E,contra,E);
+   for(const [nome,w] of [['Contra frente gaveta',55-E],['Contra fundo gaveta',w0]])p(nome+m,(b-a-E)*10,(contra-s)*10,a+E,y+s,w,b-a-E,contra-s,E);
    p('Fundo gaveta'+m,fundoL*10,fundoP*10,a+E-.75,y+1,w0+(prof-fundoP)/2,fundoL,E,fundoP);
    for(const [f,s] of [[a,1],[b+E,-1]])for(const w of [55-E/2,w0+E/2])for(const h of [5.07,contra-2.2])junta('S',f,s,y+h,w); // o de baixo fica 22 acima do rasgo do fundo, que vai de 10 a 28,7
    for(const u of [u0,u1-1.3])cx('trilho',u,y+alt/2-2.2,55-trilho-.3,1.3,4.4,trilho);
@@ -82,7 +83,8 @@ export function modelo({canto=false,fundos=false,folgas=false,emL=false}={}){
   m.p('Fechamento',700,(WC-36.2)*10,36.2,CH,55,WC-36.2,H,E,'frente');m.p('Vista do fechamento',700,60,41.2,CH,56.8,E,H,6,'frente');
   m.p('Batente',664,70,36.2,CH+E,48,E,66.4,7);m.p('Apoio do batente',664,70,38,CH+E,53.2,7,66.4,E)}}
  {const m=modulo('Temperos',emL?esq(147):dir(63),20,['Base','Travessa dianteira','Travessa traseira','Contra frente gaveta','Contra fundo gaveta','Frente do temperos'],emL?'Lateral direita':'Lateral esquerda'),g=fundos?[49.83,9.5,11.6,47.73,45]:[53.5,9.5,11.6,51.4,50];m.caixa(fundos,emL,'frente'); // com fundo, a gaveta encurta e usa corrediça de 45
-  m.gaveta(1,E,18.2,48,10,...g);m.gaveta(2,E,18.2,18.5,10,...g);
+  if(fundos){const f=pecas.at(-1);f.C=682;f.box[1]+=.75;f.box[4]=68.2} // o fundo pousa na base, que não pode ter rasgo
+  m.gaveta(1,E,18.2,48,10,...g,fundos);m.gaveta(2,E,18.2,18.5,10,...g,fundos);
   m.porta('Frente do temperos',19.4,.3)}
  pecas.push({mod:'Réguas',nome:'Régua 1',C:700,L:52,box:[55,CH,56.8,E,H,5.2],mat:'frente'},{mod:'Réguas',nome:'Régua 2',C:700,L:70,box:[55,CH,55,7,H,E],mat:'frente'});
  // Calço em pé no fundo do vão de 7 cm: liga o gaveteiro ao balcão da pia. 1 mm a menos para o móvel deslizar.
