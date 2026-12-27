@@ -105,6 +105,8 @@ Temperos na ponta da pia e 4 gavetas (26/12/2026), ainda no `emL`. Balcões: 79 
 - 24903047, balcões com o montante: R$ 3.369,98 (material 2.008,40, serviço 1.361,58). 82 peças, 1 chapa frapê e 3 brancas.
 - 24903079, aéreos e moldura: R$ 4.788,06 (material 2.436,35, serviço 2.351,71). 102 peças, 2 chapas frapê, 2 brancas de 18 e 1 de 6; 26 dobradiças, 187 minifix. Moldura feita com "Tampo avulso", que já vem com minifix nas pontas e fita só na frente. Porta do canto 270 (no modelo 321,5). Apoio da régua em frapê, e não branco.
 - Soma: R$ 8.158,04, sem frete e embalagem.
+- 24903163, os dois unidos (Meus serviços > Unir ou excluir; cria cópia e mantém os originais e as edições da lista): R$ 8.142,47. Mesmas chapas: 3 frapê, 5 brancas de 18, 1 de 6.
+- 24903173, unidos sem a moldura decorativa (fica a da coluna do micro-ondas e as réguas): R$ 7.256,21, 171 peças, 2 chapas frapê. Antes de pedir assim, alargar o aéreo das gavetas em 18 mm: a lateral de 718 enchia o vão até o depurador.
 
 ## Orçamento anterior 24899062 (Modullar, 26/12/2026)
 
