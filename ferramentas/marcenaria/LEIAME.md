@@ -118,5 +118,5 @@ R$ 3.359,22, não autorizado: material 2.005,04, serviço 1.354,18. 81 peças, 1
 - Pés do gaveteiro: a divisória (44,7 cm da lateral) caía entre os pés e a base cedia uns 7 mm com 80 kg. Os do meio foram de 60,5 para 42,7.
 - Pedra de 20 mm, 100 kg na borda: 8,0 MPa na frente do cooktop, 4,2 no canto da geladeira, 3,8 na frente da cuba, 3,5 nas gavetas, 0,9 na ponta da pia. Com 50 kg na frente do cooktop, 4,7. Com 25 mm, o pior é 5,2.
 - Montante no meio das portas do cooktop baixa 8,0 para 3,7. Teria de ter 70 mm, porque a prateleira vem até 48 cm. Ainda não entrou.
-- Prateleiras, dobrando a flecha pelo tempo: gaveteiro 774 com 15 kg, 4,9 mm; canto 521 com 30 kg, 2,5; canto 370 com 30 kg, 0,9; canto da pia 600 com 20 kg, 2,7.
+- Prateleiras, dobrando a flecha pelo tempo: gaveteiro 774 com 15 kg, 4,9 mm (pelo limite de vão/200 são 10 kg); canto 521 com 30 kg, 2,5; canto 370 com 30 kg, 0,9; canto da pia 600 com 20 kg, 2,7.
 - Não calculado: aéreos, arrancamento dos parafusos, corrediças e emenda da pedra.
