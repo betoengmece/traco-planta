@@ -1,10 +1,10 @@
 # Placa fina (elemento ACM) da bancada em L sobre apoios elasticos de MDF, so compressao.
 # Uso: python3 cargas_bancada.py [esq]   esq = cooktop a esquerda (CFG cook:'esq'); sem nada, como no orcamento 24904184.
 import sys
-ESQ='esq' in sys.argv
+ESQ='esq' in sys.argv;BL='L' in sys.argv   # esq L = canto de baixo aberto pelos dois lados
 CK=772 if ESQ else 1220            # inicio do recorte do cooktop (500 de largura)
-DIV=1420 if ESQ else 1070          # divisoria do gaveteiro
-MONT=1020 if ESQ else 1470         # montante central do cooktop, de 480 a 550 da parede
+DIV=1470 if BL else 1420 if ESQ else 1070          # divisoria do gaveteiro
+MONT=1010 if BL else 1020 if ESQ else 1470         # montante central do cooktop, de 480 a 550 da parede
 import numpy as np, scipy.sparse as sp, scipy.sparse.linalg as sl
 E,nu,g=50000.,.25,9.81; EM=2200.
 h=10.; 
@@ -43,14 +43,14 @@ def apoios(pe_div):
         for i in ii:
             for j in jj: s[nid(i,j)]=max(s.get(nid(i,j),0),k*h/ max(1,min(len(ii),len(jj))))
     kp=EM*18/700.
-    for x in (630,1860,1880,2810): linha(x,x,0,550,kp)     # laterais do fundo
+    for x in (() if BL else (630,))+(1860,1880,2810): linha(x,x,0,550,kp)     # laterais do fundo
     # divisorias: sem pe embaixo a base cede
     linha(DIV,DIV,40,550,kp if pe_div else 109/225.)
     linha(2270,2270,40,550,kp)
-    for x in (MONT,2660): linha(x,x,480,550,EM*18/664.)     # montantes do fundo
+    for x in ((560,) if BL else ())+(MONT,2660): linha(x,x,480,550,EM*18/664.)     # montantes do fundo
     for z in (10,1460,1480,1660): linha(0,550,z,z,kp)      # laterais da pia
-    for z in (630,1050): linha(450,550,z,z,EM*18/664.)     # montantes
-    linha(620,2820,20,20,kp); linha(20,20,0,1670,kp)       # fundo em pe
+    for z in ((560,1010) if BL else (630,1050)): linha(450,550,z,z,EM*18/664.)     # montantes
+    linha(550 if BL else 620,2820,20,20,kp); linha(20,20,0,1670,kp)       # fundo em pe
     return s
 def vigas(): # travessa dianteira deitada 90x18, solta da pedra
     I=90*18**3/12;return EM*I
@@ -61,7 +61,7 @@ def monta(t,pe_div):
         d=np.array([[3*n,3*n+1,3*n+2] for n in (nid(i,j),nid(i+1,j),nid(i+1,j+1),nid(i,j+1))]).ravel()
         I.append(np.repeat(d,12));J.append(np.tile(d,12));V.append(K.ravel())
     EI=vigas();L=h;kb=EI/L**3*np.array([[12,6*L,-12,6*L],[6*L,4*L*L,-6*L,2*L*L],[-12,-6*L,12,-6*L],[6*L,2*L*L,-6*L,4*L*L]])
-    for i in range(62,282):
+    for i in range(55 if BL else 62,282):
         if 1: 
             a,b=nid(i,50),nid(i+1,50);d=np.array([3*a,3*a+2,3*b,3*b+2]);I.append(np.repeat(d,4));J.append(np.tile(d,4));V.append(kb.ravel())
     for j in range(0,167):
