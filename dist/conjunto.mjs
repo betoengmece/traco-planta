@@ -1,5 +1,5 @@
 // Tela "Cozinha completa": a cozinha da Casa Adalberto inteira, balcões + aéreos + moldura, peça por peça.
-import {cozinha,totais,material,EXTRAS,paraCentral,num,parafusos,PADRAO,YN,Y0,HOOD,CAMPOS,JUNTO,PONTOS,TOMADAS,PROIBIDO,PROIBIDOF,PROIBIDOG,RODAPE,GRANITO,PEDRA,LUGAR,USA,pes,pesDe} from './conjunto-modelo.mjs?v=46';
+import {cozinha,totais,material,EXTRAS,paraCentral,num,parafusos,PADRAO,YN,Y0,HOOD,CAMPOS,JUNTO,PONTOS,TOMADAS,PROIBIDO,PROIBIDOF,PROIBIDOG,RODAPE,GRANITO,PEDRA,LUGAR,USA,pes,pesDe} from './conjunto-modelo.mjs?v=47';
 import {cpuView} from './cpu-view.mjs';
 import {expostos,abas} from './parafusos-vista.mjs?v=4';
 
@@ -274,7 +274,7 @@ const botoes=()=>{
   return ['',`Cabe, com ${num(menor-usa)} cm de folga.`];
  }
  const ANTES=()=>[
-  ['esq','Esquadro dos dois cantos','Marque 60 cm numa parede e 80 na outra. A diagonal tem que dar 100.'],
+  ['esq','Esquadro dos dois cantos','Marque 90 cm na parede do fundo e 120 na outra, a uns 90 cm do chão. A diagonal tem que dar 150. Cada 4 mm a menos é 1 cm de parede fechando na ponta. Até uns 2 cm se resolve afastando os móveis da parede da pia e aparando o lado oposto.'],
   ['teto','Altura até o friso do teto',`Pelas fotos, perto de 270. O projeto usa ${num(cfg.teto)}, e sobram ${num(m.med.ft)} em cima da moldura.`],
   ['alcance','Alcance dos aéreos',`Cole fita crepe na parede a ${num(m.med.y0)} e a ${num(m.med.y0+cfg.H/2)} cm do chão: são a base e a prateleira do meio. Fique a 60 cm da parede, como se o balcão já estivesse lá, e veja se alcança.`],
   ['umido','Vazamento na parede da pia','Nas fotos há manchas escuras no rejunte, bem em cima da torneira, mofo no canto e marca marrom no esgoto. Resolva antes de cobrir com MDF.'],

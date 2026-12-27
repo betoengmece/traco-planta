@@ -92,7 +92,7 @@ export function modelo({canto=false,fundos=false,folgas=false,emL=false,cookEsq=
   else{m.porta('Porta esquerda',VP,k+.3,'a');m.porta('Porta direita',VP,k+VP+.6,'b')}
   if(canto){ // montante segura a porta; fechamento tapa a frente que fica atrás das gavetas. Em frapê: cabem na sobra da chapa
    if(cantoL){m.p('Coluna da quina',664,68,53.2,CH+E,53.2,6.8,66.4,E,'frente');for(const u of [55,58.4])for(const y of [CH+PF/2,CH+H-PF/2])m.cil('parafuso',.4,PF,'y',u,y,54.1)}
-   else m.p('Montante',664,100,k,CH+E,45,E,66.4,10,'frente');if(cantoL){const y=CH+34;m.porFora(0,1,y,[10,45]);m.porTras(y,[14,42]);m.p('Prateleira do canto',513,512.3,1.8,y,3.67,51.3,E,51.23); // chega até a frente e encontra a do cooktop, no mesmo nível, em cima de uma ripa
+   else m.p('Montante',664,100,k,CH+E,45,E,66.4,10,'frente');if(cantoL){const y=CH+34;m.porFora(0,1,y,[10,45]);m.porTras(y,[14,42]);m.p('Prateleira do canto',512.3,513,1.8,y,3.67,51.3,E,51.23); // chega até a frente e encontra a do cooktop, no mesmo nível, em cima de uma ripa
     m.p('Ripa de união do piso',400,70,7.5,CH-E,51.5,40,E,7);m.p('Ripa do canto',514,50,1.8,y-5,53.2,51.4,5,E)}
    else{m.p('Fechamento do canto',664,602,E,CH+E,53.2,k-E,66.4,E,'frente');m.p('Prateleira do canto',602-J*10,443.3,E+J/2,CH+34,3.67,k-E-J,E,44.33,'frente')}
    if(folgas){m.p('Montante central',664,100,meio-E/2,CH+E,45,E,66.4,10,'frente');for(const y of [CH+PF/2,CH+H-PF/2])for(const w of [47.5,52.5])m.cil('parafuso',.4,PF,'y',meio,y,w)}

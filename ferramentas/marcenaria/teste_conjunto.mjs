@@ -12,6 +12,7 @@ for(const cfg of [{},{t:36},{canto:'vazio'},{y0:145},{y0:145,canto:'vazio',t:36}
   const d=p.box.slice(3).map(v=>v*10).sort((a,b)=>b-a),e=[p.C,p.L,p.esp].sort((a,b)=>b-a);if(d.some((v,i)=>Math.abs(v-e[i])>.8)&&!p.aparar)erro('medida',nome(p),d,e);
   const {U,V,N}=p.pos,v=[N[1]*U[2]-N[2]*U[1],N[2]*U[0]-N[0]*U[2],N[0]*U[1]-N[1]*U[0]];if(v.some((n,i)=>Math.abs(n-V[i])>1e-6))erro('eixos',nome(p));
   const c=p.loc([0,1,2].map(i=>p.box[i]+p.box[i+3]/2));if(!p.aparar&&(Math.abs(c[0]-p.L/2)>.6||Math.abs(c[1]-p.C/2)>.6||Math.abs(c[2]-p.esp/2)>.1))erro('origem',nome(p),c,p.L,p.C);
+  if(!p.aparar&&m.med.BL)for(const [w,k] of [[p.C,V],[p.L,U]]){const i=k.findIndex(n=>Math.abs(n)>.5);if(Math.abs(p.box[i+3]*10-w)>.35)erro('C e L trocados?',nome(p),p.C,p.L,p.box.slice(3))}
   for(const f of p.furos)if(f.x<-.05||f.x>p.L+.05||f.y<-.05||f.y>p.C+.05)erro('furo fora',nome(p),f);
   if(Math.max(p.C,p.L)>2735||Math.min(p.C,p.L)>1835)erro('maior que a chapa',nome(p));
  }

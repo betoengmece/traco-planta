@@ -1,7 +1,7 @@
 // Cozinha completa da Casa Adalberto: balcões do serviço 24891055, com o da pia esticado até o canto, + aéreos com moldura (tamponamento).
 // Medidas em cm no ambiente (x = parede do fundo, z = laterais, y = altura) e em mm nas peças.
 // Os aéreos são projeto nosso, com as regras de furação lidas nos balcões do Corte Cloud.
-import {modelo as balcoes} from './raiox12.mjs?v=24';
+import {modelo as balcoes} from './raiox12.mjs?v=25';
 import {arquivo} from './marcenaria-modulo.mjs?v=m4';
 const E=1.8,F6=.6,D=32,DC=45,X=[1,0,0],Y=[0,1,0],Z=[0,0,1],neg=v=>v.map(n=>-n||0);
 export const PADRAO={y0:165,H:70,yn:118,t:18,cor:'frape',teto:270,gel:180,canto:'movel',cook:'dir',bal:'reto'}; // bal 'L' = canto de baixo aberto pelos dois lados (só com cook 'esq' e canto 'movel'). // cook: 'dir' = como orçado; 'esq' = cooktop e depurador do lado do canto da pia, gavetas à direita
@@ -184,6 +184,7 @@ export function cozinha(cfg={}){
 
  // 3. ponta direita do fundo, com 3 cm até a parede, fechados por uma régua aparada na obra
  const pon=movel('Aéreo da ponta',fundo(XP+FL/2,y0),WP-FL/2,Hc,D,[12,WP-6.5]);pon.prateleira();pon.porta('esquerda',WP-FL/2-.6,.3,false);
+ const limitaPonta=()=>{const p=pecas.find(p=>p.mod===pon.nome&&/^Porta/.test(p.nome));if(cookE&&p)p.limite=90}; // a 96° ela bate na parede
  // 4. parede da pia: furos longe da torneira, da tomada e do rejunte
  const L=(Ze-zL)/3,pia=[[zL,L,[71,84]],[zL+L,2*L,[120,140,157.5]]].map(([z0,w,fz],i)=>{const m=movel('Aéreo da pia '+(i+1),esq(z0,y0),w,Hc,D,fz.map(z=>z-z0));m.prateleira();if(i&&cookE)m.ripa();i?duas(m):m.porta('direita',w-.45,.15,false);return m});
  // 5. em cima da geladeira, com 8 cm de folga: fundo, por isso 4 buchas
@@ -246,6 +247,7 @@ export function cozinha(cfg={}){
  for(const u of [XC+t,XP-t])for(const w of [6,DC/2,DC-6])ferr.push({mod:mc,grupo:'moldura',tipo:'cavilha',d:.8,comp:3,eixo:'x',c:[u+(u<200+t?.4:-.4),yn-E/2,w]});
  for(const u of [12,WC/2,WC-12]){if(cookE){obra(mc,'moldura',m35,PF,[XC+u,yn-t+E/2,0],Z);ferr.at(-1).banca=true}else obra(mc,'moldura',t<2?m35:'m50',t<2?PF:5,[XC+u,yn-t,E/2],Y);obra(mc,'moldura','parede',9,[XC+u,yn+(cookE?4:6),E],neg(Z),.6)}
  if(BL)for(const z of [8,36])for(const x of [XC+t,XP-t-1.5])ferr.push({mod:mc,grupo:'moldura',tipo:'cantoneira',box:[x,yn,z,1.5,1.5,1.2],obra:true}); // piso do nicho sem cola: escondidas ao lado do micro-ondas
+ limitaPonta();
  // união entre caixas vizinhas
  if(BL){for(const m of [dep,...pia])unir(m.nome,'aereo','uniao',m,false);unir(dep.nome,'aereo','uniao',dep,true)}else for(const [m,ps] of [...(cookE?[[dep,meio(dep)]]:[]),[gav,meio(gav)],[pia[0],meio(pia[0])],[pia[1],meio(pia[1])]])for(const [y,w] of ps)obra(m.nome,'aereo','uniao',3,m.pt(E,y,w),m.loc.v(-1,0,0));
  // ---- eletros e folgas
@@ -280,7 +282,7 @@ export const JUNTO=[
  ['Aéreo da geladeira','Monte no chão, com a moldura, e suba em duas pessoas. É fundo e puxa mais o parafuso: use as 4 buchas.',[[p=>semPorta(deMod('Aéreo da geladeira'))(p)||p.mod==='Moldura da geladeira','f']]],
  ['Moldura','Agora ela, por dentro dos armários. As duas chapas de baixo e as duas réguas de cima se unem em L no chão, com minifix, e sobem inteiras. Depois as da ponta, a do depurador e, por último, a lateral da porta. Prenda com sargento, alinhe a frente e parafuse.',[[p=>/^Moldura d[oa] (fundo|pia)$/.test(p.mod)&&/^Chapa/.test(p.nome),'b'],[p=>/^Moldura d[oa] (fundo|pia)$/.test(p.mod)&&/^Régua/.test(p.nome),'c'],[comeca('Moldura da pia','Lateral'),'f']]],
  ['Régua da parede','Meça o vão em cima e embaixo e apare a régua. Na bancada, prenda-a no apoio com três cantoneiras, do lado da parede. Entram as duas juntas, pela frente, e se parafusam por dentro do aéreo da ponta.',[[p=>/^(Régua da parede|Apoio da régua)/.test(p.nome),'f']]],
- ['Portas',m=>'Coloque todas e só então regule a folga. '+(m.med.sobeDep?'O pistão da porta de cima vai por último.':m.med.cookE?'A porta do aéreo das gavetas ao lado da coluna leva limitador de abertura.':'A porta do depurador ao lado da coluna leva limitador de abertura.'),[[p=>p.grupo==='aereo'&&ePorta(p),'f']]],
+ ['Portas',m=>'Coloque todas e só então regule a folga. '+(m.med.sobeDep?'O pistão da porta de cima vai por último.':m.med.cookE?'Duas portas levam limitador de 90°: a do aéreo das gavetas ao lado da coluna e a da ponta, que bateria na parede. Nos cantos, abra uma porta até o fim e só depois a outra: juntas, elas se batem.':'A porta do depurador ao lado da coluna leva limitador de abertura.'),[[p=>p.grupo==='aereo'&&ePorta(p),'f']]],
  ['Rodapé','Encaixa nos pés com presilhas. Ponha depois de usar a pia por um dia: se pingar, você vê.',[],'rodape'],
  ['Eletros','Depurador preso embaixo do armário dele, micro-ondas no nicho e geladeira com folga em volta.',[],'eletros']
 ].map(([titulo,texto,grupos,extra])=>({titulo,texto:typeof texto==='function'?texto:()=>texto,grupos,extra,sel:p=>grupos.some(([s])=>s(p))}));
