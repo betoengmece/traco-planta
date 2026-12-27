@@ -55,6 +55,9 @@ export function modelo({canto=false,fundos=false,folgas=false,emL=false}={}){
    m.gaveta(n,E,43.8,y+2.2,v-4.5,49.83,v-5,37.2,47.73,45);
    m.p('Frente gaveta '+n,(v-3.8)*10,442.5,.3,y,55,44.25,v-3.8,E,'frente');m.cx('puxador',.3,y+v-3.8,55,44.25,3.4,E)}
   m.prateleira('Prateleira',45.6,77.6,CH+34);
+  if(emL){ // montante atrás do encontro das portas: segura a frente do cooktop e, com a cantoneira do fundo, o meio da prateleira
+   m.p('Montante central',664,70,83.9,CH+E,48,E,66.4,7,'frente');for(const y of [CH+1.75,CH+H-1.75])for(const w of [49.8,53.2])m.cil('parafuso',.4,3.5,'y',84.8,y,w);
+   for(const w of [3.67,46.8])m.cx('cantoneira',84.05,CH+32.5,w,1.5,1.5,1.2)}
   m.porta('Porta direita',39.775,44.9,'a');m.porta('Porta esquerda',39.775,84.925,'b')}
  {const k=canto?62:0,LP=emL?85:90,VP=(LP-.9)/2,meio=k+LP/2,m=modulo('Pia',esq(62-k),LP+k);m.caixa(true,true);
   if(folgas){ // janela de 30 × 30 no fundo, em volta do esgoto (102 do canto, 48 do chão, medido com trena), com tampa parafusada por dentro
