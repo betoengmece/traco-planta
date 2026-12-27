@@ -105,8 +105,10 @@ Temperos na ponta da pia e 4 gavetas (26/12/2026), ainda no `emL`. Balcões: 79 
 - Canto em L, um móvel só, como o módulo "Aéreo L 2 portas" da central (serviço de teste 24903303, só para ler as peças: 726 × 697 × 713 dá 15 peças retas). Base, tampo e prateleira em duas peças que se encontram no canto; costas de 18 mm na parede da pia. As portas giram nas pontas. As réguas do canto saíram. A largura da porta da esquerda é nossa (as duas abrem sozinhas); a do módulo passa por trás da outra e vem sem puxador. Na central, a prateleira tem 225 mm de fundo; aqui, 280.
 - Medidas: canto 69,5 × 66,8; gavetas 35,5; pia 1 com uma porta; pia 2 com duas. Portas do fundo com 35 e da pia com 32.
 - **Não esquecer no próximo orçamento:** as duas portas do canto abrem 155° e pedem 4 dobradiças de 155° ou 165°, no lugar das de 110° que a central põe sozinha. Conferir a furação do modelo.
-- A moldura fica e vai para a parede ANTES dos armários. Folga: 3 mm na altura (em cima) e 2 mm na largura de cada vão. Coluna e geladeira sobem já com a moldura delas, sem folga.
-- Fixação sem nada por dentro: minifix embutido entre as chapas, ripa de 5 cm embaixo (parafusada na chapa ainda na bancada, porque rente à parede a parafusadeira não entra) e cantoneiras em cima. Escorar a frente no granito até as buchas dos armários. A moldura só alinha; quem segura é a bucha de cada armário.
+- **Ordem (decidida pelo dono em 27/12, depois da pesquisa):** sarrafos, armários, moldura por último, parafusada por dentro das caixas. Antes a ideia era a moldura primeiro, com ripas embaixo e cantoneiras em cima; saiu.
+- Sarrafo de pinus 15 × 70 por armário, dentro do vão de 18 mm atrás do fundo, com a travessa de fixação pousada nele. Fica para sempre. Todos com a borda de cima a 223,2 cm do chão. Não pode ser um só corrido: as laterais das caixas vão até a parede. Parafuso 5×50, bucha 8, cabeça embutida. As buchas 6×90 da travessa continuam.
+- Canto com o mesmo fundo dos outros nas duas paredes (6 mm recuado). No lugar das costas de 18 mm: dois reforços em pé (80 e 100 mm), um no canto e outro em cima da emenda da base, e travessa de fixação no lado da pia. As cantoneiras de trás da prateleira pegam nos reforços.
+- Moldura sem folga. Em cima, régua de 12 cm só na frente. As duas chapas de baixo se unem em L no chão com minifix; as réguas de cima também. A lateral do depurador entra entre as gavetas e o depurador, durante a montagem.
 
 ## Orçamentos atuais (Modullar, 26/12/2026, nenhum autorizado)
 
