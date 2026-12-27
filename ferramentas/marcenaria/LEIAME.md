@@ -131,6 +131,12 @@ Temperos na ponta da pia e 4 gavetas (26/12/2026), ainda no `emL`. Balcões: 79 
 - 24903163, os dois unidos (Meus serviços > Unir ou excluir; cria cópia e mantém os originais e as edições da lista): R$ 8.142,47. Mesmas chapas: 3 frapê, 5 brancas de 18, 1 de 6.
 - 24903173, unidos sem a moldura decorativa (fica a da coluna do micro-ondas e as réguas): R$ 7.256,21, 171 peças, 2 chapas frapê. Antes de pedir assim, alargar o aéreo das gavetas em 18 mm: a lateral de 718 enchia o vão até o depurador.
 
+## Preço por chapa de 18 mm, 2 faces, na Modullar (27/12/2026, preços da central de 12/11)
+
+Lido na cópia de teste 24905460 (uma peça de 2600 × 1750, sem fita). Marcadas com * as que ela vende em fração. Código 101.18 = linha própria da central.
+- Itapuã, Metallic Suede e Chumbo 338,10; Super White* 370,23; Cinza Cristal* 379,20; Floripa 381,38; Beige* 385,20; **Branco TX* 388,82**; Beton* 397,27; Gianduia Trama 407,86; Branco RUC 409,08; **Frapê* 409,34**; Carvalho Treviso 419,90; Nude 423,62; Sálvia e Cacao 429,60; Avellano* e Connect 433,27; Tabaco 438,00; Kashmir 440,52; Carvalho Natural 445,35; Areal 448,80; Cumaru 448,97; Cafelatte 456,75; Noce Naturale 462,00; Frassino Almendra 470,98; Linho 484,33; Tauari 484,32; Cinza Sagrado* 486,00; Areia Colors 488,80; Carvalho Mel 495,95; Cinza Urban 521,97; Pérola Urbana 528,32; Carvalho Malva 570,52.
+- **Branco de 15 mm: 267,06**, 121,76 a menos que o de 18. São 5 chapas: até uns R$ 600, se as caixas passarem para 15 (exige refazer medidas, furos e cargas).
+
 ## Orçamento anterior 24899062 (Modullar, 26/12/2026)
 
 R$ 3.359,22, não autorizado: material 2.005,04, serviço 1.354,18. 81 peças, 1 chapa frapê e 3 brancas, 6 corrediças, 14 dobradiças (2 retas sobram). Frete e embalagem fora. O site avisa que os preços são de 12/11/2026. Antes da divisória: R$ 3.323,26.
