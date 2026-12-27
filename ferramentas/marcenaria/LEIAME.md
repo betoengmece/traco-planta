@@ -104,6 +104,7 @@ Temperos na ponta da pia e 4 gavetas (26/12/2026), ainda no `emL`. Balcões: 79 
 
 - Canto em L, um móvel só, como o módulo "Aéreo L 2 portas" da central (serviço de teste 24903303, só para ler as peças: 726 × 697 × 713 dá 15 peças retas). Base, tampo e prateleira em duas peças que se encontram no canto; costas de 18 mm na parede da pia. As portas giram nas pontas. As réguas do canto saíram. A largura da porta da esquerda é nossa (as duas abrem sozinhas); a do módulo passa por trás da outra e vem sem puxador. Na central, a prateleira tem 225 mm de fundo; aqui, 280.
 - Medidas: canto 69,5 × 66,8; gavetas 35,5; pia 1 com uma porta; pia 2 com duas. Portas do fundo com 35 e da pia com 32.
+- **Não esquecer no próximo orçamento:** as duas portas do canto abrem 155° e pedem 4 dobradiças de 155° ou 165°, no lugar das de 110° que a central põe sozinha. Conferir a furação do modelo.
 - A moldura fica e vai para a parede ANTES dos armários. Folga: 3 mm na altura (em cima) e 2 mm na largura de cada vão. Coluna e geladeira sobem já com a moldura delas, sem folga.
 - Fixação sem nada por dentro: minifix embutido entre as chapas, ripa de 5 cm embaixo (parafusada na chapa ainda na bancada, porque rente à parede a parafusadeira não entra) e cantoneiras em cima. Escorar a frente no granito até as buchas dos armários. A moldura só alinha; quem segura é a bucha de cada armário.
 
