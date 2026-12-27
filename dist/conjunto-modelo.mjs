@@ -2,7 +2,7 @@
 // Medidas em cm no ambiente (x = parede do fundo, z = laterais, y = altura) e em mm nas peças.
 // Os aéreos são projeto nosso, com as regras de furação lidas nos balcões do Corte Cloud.
 import {modelo as balcoes} from './raiox12.mjs?v=14';
-import {arquivo} from './marcenaria-modulo.mjs?v=m4';
+import {arquivo} from './marcenaria-modulo.mjs?v=m5';
 const E=1.8,F6=.6,D=32,DC=45,X=[1,0,0],Y=[0,1,0],Z=[0,0,1],neg=v=>v.map(n=>-n||0);
 export const PADRAO={y0:165,H:70,yn:118,t:18,cor:'frape',teto:270,gel:180,canto:'movel',cook:'dir'}; // cook: 'dir' = como orçado; 'esq' = cooktop e depurador do lado do canto da pia, gavetas à direita
 export const YN={dir:118,esq:145}; // base do micro-ondas em cada opção: 145 é a altura da casa atual do dono
@@ -333,6 +333,8 @@ function detalha(m){
   // em 36 mm a borda à vista leva uma fita só, de 45 mm, colada depois do engrosso
   if(p.mat==='moldura'&&m.cfg.t===36&&!/do nicho/.test(p.nome)){if(!/engrosso|2ª/.test(p.nome))p.larga=f.join(' ');f.length=0}
   p.fita=f.join(' ');
+  // a porta não cobre a borda toda da caixa (3 mm de cada lado, uns 4 em cima e embaixo): a fita dessas bordas é da cor da porta. Só na opção nova; a 'dir' fica como foi orçada
+  p.frenteFrape=m.cfg.cook==='esq'&&p.mat==='caixa'&&!/gaveta/.test(p.nome)&&/^(Lateral|Base|Tampo|Divisória|Montante|Travessa dianteira)/.test(p.nome);
  }
  const furo=(p,x,y,d,prof,tipo,face)=>{x=r1(x);y=r1(y);if(!p.furos.some(f=>f.tipo===tipo&&f.face===face&&Math.hypot(f.x-x,f.y-y)<.3))p.furos.push({x,y,d,prof,tipo,face})};
  const por={};for(const p of m.pecas)(por[p.mod]??=[]).push(p);
@@ -396,6 +398,7 @@ export const EXTRAS=[
  {nome:'Retalho de teste branco',C:300,L:150,esp:18,mat:'caixa',fita:'',q:1,uso:'testar broca e parafuso'},
  {nome:'Retalho de teste frapê',C:300,L:150,esp:18,mat:'moldura',fita:'',q:1,uso:'testar broca e parafuso'}];
 export const material=(p,c)=>p.mat==='moldura'?COR.moldura[c.cor]:COR[p.mat];
+export const corFita=(p,c)=>(p.frenteFrape?COR.frente:material(p,c)).replace(/ \d+ mm/,'');
 export function chapas(ps){ // encaixe em faixas, 2750 × 1850, serra de 4 mm: serve de estimativa
  const W=2735,H=1835,k=4,it=ps.map(p=>[Math.max(p.C,p.L),Math.min(p.C,p.L)]).sort((a,b)=>b[1]-a[1]||b[0]-a[0]),fx=[];
  for(let [w,h] of it){
@@ -408,7 +411,7 @@ export function chapas(ps){ // encaixe em faixas, 2750 × 1850, serra de 4 mm: s
 }
 export function totais(m,grupos){
  const ps=m.pecas.filter(p=>grupos.includes(p.grupo)),mat={},fer={},fita={};let larga=0;
- for(const p of ps){const k=material(p,m.cfg);(mat[k]??=[]).push(p);const q=k.replace(/ \d+ mm/,''),borda=b=>(b[0]==='C'?p.C:p.L)/1000;
+ for(const p of ps){const k=material(p,m.cfg);(mat[k]??=[]).push(p);const q=corFita(p,m.cfg),borda=b=>(b[0]==='C'?p.C:p.L)/1000;
   for(const b of p.fita.split(' ').filter(Boolean))fita[q]=(fita[q]||0)+borda(b);for(const b of (p.larga||'').split(' ').filter(Boolean))larga+=borda(b)}
  const N={parafuso:'Parafuso 4,0×35',longo:'Parafuso 4,0×35',cavilha:'Cavilha 8×30',cantoneira:'Cantoneira 2 furos',moldura:'Parafuso 4,0×30, moldura e união',uniao:'Parafuso 4,0×30, moldura e união',m50:'Parafuso 4,0×50, moldura de 36',parede:'Parafuso 6×90 com bucha 10',bucha8:'Parafuso 5×50 com bucha 8',minifix:'Minifix de haste dupla, com 2 tambores',pistao:'Pistão a gás'};
  for(const f of m.ferr.filter(f=>grupos.includes(f.grupo))){
@@ -425,7 +428,7 @@ export function totais(m,grupos){
 export const NA_OBRA=['passagem','esgoto']; // serra-copo: maior que as brocas da central
 export function paraCentral(m,q){
  const mat=p=>material(p,m.cfg).replace(/ \d+ mm/,'').toLowerCase();
- const parts=m.mods.filter(x=>q==='tudo'||(x.grupo==='balcao')===(q==='balcoes')).flatMap(x=>arquivo({nome:x.nome,pecas:m.pecas.filter(p=>p.mod===x.chave).map(p=>({...p,funcao:p.nome,mat:mat(p),furos:p.manual?[]:p.furos.filter(f=>!NA_OBRA.includes(f.tipo))}))}).parts);
+ const parts=m.mods.filter(x=>q==='tudo'||(x.grupo==='balcao')===(q==='balcoes')).flatMap(x=>arquivo({nome:x.nome,pecas:m.pecas.filter(p=>p.mod===x.chave).map(p=>({...p,funcao:p.nome,mat:mat(p),fitaMat:corFita(p,m.cfg).toLowerCase(),furos:p.manual?[]:p.furos.filter(f=>!NA_OBRA.includes(f.tipo))}))}).parts);
  if(q!=='balcoes')parts.push(...arquivo({nome:'Extras da sobra',pecas:EXTRAS.map(e=>({...e,funcao:e.nome,mat:mat(e),furos:[],rasgos:[]}))}).parts);
  return {parts};
 }
