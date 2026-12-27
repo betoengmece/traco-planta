@@ -1,4 +1,10 @@
 # Placa fina (elemento ACM) da bancada em L sobre apoios elasticos de MDF, so compressao.
+# Uso: python3 cargas_bancada.py [esq]   esq = cooktop a esquerda (CFG cook:'esq'); sem nada, como no orcamento 24904184.
+import sys
+ESQ='esq' in sys.argv
+CK=772 if ESQ else 1220            # inicio do recorte do cooktop (500 de largura)
+DIV=1420 if ESQ else 1070          # divisoria do gaveteiro
+MONT=1020 if ESQ else 1470         # montante central do cooktop, de 480 a 550 da parede
 import numpy as np, scipy.sparse as sp, scipy.sparse.linalg as sl
 E,nu,g=50000.,.25,9.81; EM=2200.
 h=10.; 
@@ -25,7 +31,7 @@ nx,ny=285,169
 def dentro(x,z):
     if x>580 and z>580: return False
     if 73<x<423 and 730<z<1180: return False
-    if 1220<x<1720 and 60<z<450: return False
+    if CK<x<CK+500 and 60<z<450: return False
     return True
 els=[(i,j) for i in range(nx) for j in range(ny) if dentro(i*h+5,j*h+5)]
 nid=lambda i,j:i*(ny+1)+j
@@ -39,8 +45,9 @@ def apoios(pe_div):
     kp=EM*18/700.
     for x in (630,1860,1880,2810): linha(x,x,0,550,kp)     # laterais do fundo
     # divisorias: sem pe embaixo a base cede
-    linha(1070,1070,40,550,kp if pe_div else 109/225.)
+    linha(DIV,DIV,40,550,kp if pe_div else 109/225.)
     linha(2270,2270,40,550,kp)
+    for x in (MONT,2660): linha(x,x,480,550,EM*18/664.)     # montantes do fundo
     for z in (10,1460,1480,1660): linha(0,550,z,z,kp)      # laterais da pia
     for z in (630,1050): linha(450,550,z,z,EM*18/664.)     # montantes
     linha(620,2820,20,20,kp); linha(20,20,0,1670,kp)       # fundo em pe
@@ -61,6 +68,11 @@ def monta(t,pe_div):
         a,b=nid(50,j),nid(50,j+1);d=np.array([3*a,3*a+1,3*b,3*b+1]);I.append(np.repeat(d,4));J.append(np.tile(d,4));V.append(kb.ravel())
     KK=sp.csc_matrix((np.concatenate(V),(np.concatenate(I),np.concatenate(J))),shape=(N,N))
     us=np.unique(np.concatenate(I));return KK,us,B0,Dm
+def borda(x0,x1,z0,z1,l=15): # aro em volta de um recorte, onde o cooktop ou a cuba se apoia
+    return [(x0-l,x1+l,z0-l,z0,1),(x0-l,x1+l,z1,z1+l,1),(x0-l,x0,z0,z1,1),(x1,x1+l,z0,z1,1)]
+def aro(c,kg):
+    p=[2*0+(b[1]-b[0] if b[3]-b[2]<20 else b[3]-b[2]) for b in c];return [(*b[:4],kg*q/sum(p)) for b,q in zip(c,p)]
+USO=aro(borda(CK,CK+500,60,450),25)+aro(borda(73,423,730,1180),32) # cooktop com panelas cheias; cuba colada por baixo, cheia de agua
 def forca(t,cargas,ro=2700e-9):
     f=np.zeros(N)
     for i,j in els:
@@ -86,15 +98,21 @@ def resolve(M,s,f,t):
         k=B0@u[d];k[2]=k[2];m=Dm@k;c=(m[0]+m[1])/2;r=np.hypot((m[0]-m[1])/2,m[2]);s1=6*max(abs(c+r),abs(c-r))/t**2
         if s1>best[0]: best=(s1,i*h+5,j*h+5)
     R={n:at[n]*u[3*n] for n in at};return best,u[0::3].max(),R,u
+def mapa(u,t):
+    a=np.full((nx,ny),np.nan);B0,Dm=ke(h/2,h/2,E*t**3/12/(1-nu**2))[1:]
+    for i,j in els:
+        d=np.array([[3*n,3*n+1,3*n+2] for n in (nid(i,j),nid(i+1,j),nid(i+1,j+1),nid(i,j+1))]).ravel()
+        m=Dm@(B0@u[d]);c=(m[0]+m[1])/2;q=np.hypot((m[0]-m[1])/2,m[2]);a[i,j]=6*max(abs(c+q),abs(c-q))/t**2
+    return a
+def linha_x(R,x,z0=0,z1=9999): return sum(v for k,v in R.items() if k//(ny+1)==round(x/h) and z0<=(k%(ny+1))*h<=z1)/g
 if __name__=='__main__':
-    # verificacao: faixa bi-apoiada
-    casos={'so a pedra':[], '50 kg na frente do cooktop':[(1370,1570,480,580,50)],'100 kg sentado, frente do cooktop':[(1320,1620,430,580,100)],
-     '50 kg frente da cuba':[(480,580,750,950,50)],'100 kg sentado, frente da cuba':[(430,580,680,980,100)],'100 kg canto da geladeira':[(2400,2700,430,580,100)],'100 kg nas gavetas':[(720,1020,430,580,100)],'100 kg na ponta da pia':[(300,580,1540,1690,100)],
-     '100 kg em pe, meio do cooktop-geladeira':[(1950,2150,250,450,100)]}
-    for t in (20,25,30):
-        for pe in ((False,True) if t==20 else (True,)):
-            M=monta(t,pe);s=apoios(pe)
-            for n,c in casos.items():
-                b,w,R,u=resolve(M,s,forca(t,c),t)
-                div=sum(v for k,v in R.items() if k//(ny+1)==107)/g;div2=sum(v for k,v in R.items() if k//(ny+1)==227)/g
-                print(f't{t} pe_div={pe} {n:42s} tens {b[0]:5.2f} MPa em x{b[1]:.0f} z{b[2]:.0f} flecha {w:.2f} mm  divGav {div:.0f} kg divCanto {div2:.0f} total {sum(R.values())/g:.0f}')
+    for t in (20,25):
+        M=monta(t,True);s=apoios(True)
+        def caso(nome,c):
+            b,w,R,u=resolve(M,s,forca(t,c),t)
+            print(f't{t} {nome:34s} tens {b[0]:5.2f} MPa em x{b[1]:.0f} z{b[2]:.0f}  flecha {w:.2f} mm  montante {linha_x(R,MONT,470):.0f} kg  divisoria {linha_x(R,DIV):.0f}  total {sum(R.values())/g:.0f}',flush=True);return b[0]
+        caso('so a pedra',[]);caso('pedra, cooktop e cuba cheios',USO)
+        # 100 kg (alguem sentado, 300 x 150) andando pela borda da frente, com tudo em uso
+        for x in range(600,2800,200 if t==20 else 400): caso(f'100 kg, fundo, x {x} a {x+300}',USO+[(x,min(x+300,2850),430,580,100)])
+        for z in range(600,1500,200 if t==20 else 400): caso(f'100 kg, pia, z {z} a {z+300}',USO+[(430,580,z,z+300,100)])
+        caso('100 kg, ponta da pia',USO+[(300,580,1540,1690,100)])

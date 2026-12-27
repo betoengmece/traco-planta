@@ -165,3 +165,11 @@ R$ 3.359,22, não autorizado: material 2.005,04, serviço 1.354,18. 81 peças, 1
 - Canaleta do micro-ondas: o piso do nicho tem 452 de L e para na travessa, que desce ao nível dele e tem 544 (6 cm a menos). O vão de 60 × 18 mm no canto direito de trás passa a canaleta de 20 × 10. Piso preso na travessa por 3 parafusos de 35, por trás, antes de subir.
 - Tomadas a fazer (`m.obra.novas`, só em `esq`): depurador (147,5 × 156) e micro-ondas (243 × 181), com canaleta por fora do azulejo. Aprovadas pelo dono em 27/12.
 - Portas alinhadas (pedido do dono): o aéreo do depurador tem 65,2 (meio em 102,2, igual ao balcão, cooktop e depurador), ganhou prateleira e perdeu a passagem do cabo; o das gavetas tem 53,2, com duas portas de 26 e limitador na da coluna. 195 peças de projeto, 205 com extras. Não parafusar o depurador em 67-72 nem 132-137 (laterais).
+
+## Cargas com o cooktop à esquerda (27/12/2026)
+
+`cargas_bancada.py esq` e `cargas_aereos.mjs` (este aceita `dir`). Contas à mão; nada foi ensaiado.
+- Pedra de 20 mm, cuba e cooktop cheios, 100 kg andando pela borda da frente: 5,4 MPa no canto do recorte da cuba (lado da ponta), 3,8 no cooktop e no canto do L, 2,9 na geladeira, 2,7 nas gavetas, 1,0 na ponta. Limite adotado 5. Com 25 mm, o pior é 3,9. O montante central recebe até 73 kg; a divisória, 106.
+- Buchas dos aéreos com 65 kg/m² por nível, portas abertas: a pior soma (tração e peso) é 11,7 kgf por bucha, no das gavetas. A fischer recomenda para a SX 10×50 uns 26 kgf em tijolo furado e 70 em maciço.
+- Ancoragem: do parafuso 6×90 entram 65 mm na parede. Com azulejo e reboco de 30 mm sobram uns 35 no tijolo. Medir no primeiro furo; passando de 15 mm, usar bucha 10×80 e parafuso 6×120.
+- Prateleiras dos aéreos (vão/200, flecha dobrada pelo tempo): 11 kg no canto, 12 na pia, 13 no depurador. O limite é a barriga, não a quebra. Piso do nicho com 16 kg: 1,3 mm.
