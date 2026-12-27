@@ -174,12 +174,13 @@ function setup(){
   <p class="nota">No computador: Novo serviço, Serviço completo, Importar peças, Carregar arquivo Cortecloud. Ligue cada material à chapa e à fita da central. As ferragens não vão no arquivo. Confira os furos no botão do olho antes de autorizar.</p>`;
  }
  const salva=(nome,txt,tipo)=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([txt],{type:tipo}));a.href=u;a.download=nome;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),9e3)};
+ const carimbo=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}-${z(d.getMonth()+1)}-${z(d.getHours())}h${z(d.getMinutes())}`}; // no nome do arquivo, para não confundir com um download antigo
  function baixaJson(q){ // a cozinha toda num arquivo, ou balcões e aéreos em separado
-  salva(`cozinha-adalberto-${m.med.cookE?'cooktop-esquerda-':''}${q==='tudo'?'completa':q}.json`,JSON.stringify(paraCentral(m,q),null,1),'application/json');
+  salva(`cozinha-adalberto-${m.med.cookE?'cooktop-esquerda-':''}${q==='tudo'?'completa':q}-${carimbo()}.json`,JSON.stringify(paraCentral(m,q),null,1),'application/json');
  }
  function baixaCsv(){
   const l=[['Grupo','Móvel','Peça','C (mm)','L (mm)','Espessura','Material','Fita','Furos'],...m.pecas.map(p=>[GRUPO[p.grupo],p.mod,p.nome,num(p.C),num(p.L),p.esp,material(p,m.cfg),p.fita||(p.larga?`${p.larga} (45 mm, na obra)`:''),p.furos.length])];
-  salva('cozinha-adalberto-pecas.csv','\ufeff'+l.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\r\n'),'text/csv');
+  salva(`cozinha-adalberto-${m.med.cookE?'cooktop-esquerda-':'como-orcado-'}${m.pecas.length}-pecas-${carimbo()}.csv`,'\ufeff'+l.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\r\n'),'text/csv');
  }
 
  // ---------- passo a passo
