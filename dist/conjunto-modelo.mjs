@@ -21,7 +21,7 @@ export const PONTOS=[ // l = lado do nome no desenho
 // Tomadas que existem, lidas nas fotos e no vídeo de 19/12 com o rejunte (32,3 × 55,7 cm) de régua: erro de uns 3 cm. canto = do canto da pia (fundo e pia) ou do canto do fundo (geladeira).
 export const TOMADAS=[
  {nome:'Tomada da pia, com interruptor',curto:'Pia',parede:'Pia',canto:109,chao:111,larg:12,nota:'A uns 12 cm da torneira. Peça para conferir se o circuito tem DR.'},
- {nome:'Tomada atrás do cooktop',curto:'Cooktop',parede:'Fundo',canto:147.5,chao:110.5,larg:7.5,nota:'No meio do cooktop, uns 17 cm acima do granito. Pega calor e gordura.',notaEsq:'Fica uns 6 cm à direita do cooktop, em cima das gavetas. Boa para a bancada.'},
+ {nome:'Tomada atrás do cooktop',curto:'Cooktop',parede:'Fundo',canto:147.5,chao:110.5,larg:7.5,nota:'No meio do cooktop, uns 17 cm acima do granito. Pega calor e gordura.',notaEsq:'Fica uns 14 cm à direita do cooktop, em cima das gavetas. Boa para a bancada.'},
  {nome:'Tomada da direita, com canaleta',curto:'Direita',parede:'Fundo',canto:260,chao:111,larg:7.5,canaleta:[259.5,117,181],nota:'Fica livre, embaixo do aéreo da ponta. A canaleta sobe até 181 cm e passa atrás dele.'},
  {nome:'Tomada da geladeira',curto:'Geladeira',parede:'Geladeira',canto:148,chao:109,larg:7.5,nota:'Fica atrás da geladeira. Deixe espaço para o plugue ou use um plugue chato.'}];
 export const USA={fundo:[282,282],pia:[167],geladeira:[165]}; // largura que os móveis ocupam em cada parede; no fundo, balcões e aéreos
@@ -225,7 +225,7 @@ export function cozinha(cfg={}){
  const fg=yg-t-c.gel;if(fg<5)avisos.push(`Só ${num(fg)} cm entre a geladeira e o armário de cima. Deixe a folga do manual, em geral 5 a 10 cm.`);
  const ft=c.teto-y1-t;if(ft<0)avisos.push(`A moldura passa do friso do teto em ${num(-ft)} cm.`);else if(ft<2)avisos.push(`Só ${num(ft)} cm até o friso: a régua de cima não entra.`);
  if(yb-GRANITO<50)avisos.push(`Entre o granito e os aéreos ficam ${num(yb-GRANITO)} cm. O comum é de 50 a 60.`);
- const m={cfg:c,pecas,ferr,mods,eletros,avisos,med:{linha:r1(y1-E-10),y0,y1,t,yc,yd,yg,yn,Df,Dc,n,L,Wi,xL,zL,ft,fg,yb,XD:XDn,cookE,cookX:cookE?XDn+13:119.5,XC,XP,VAO,HK,HC:HCd,HG,lat,sobe,ys,abre,sobeDep,comCanto}};
+ const m={cfg:c,pecas,ferr,mods,eletros,avisos,med:{linha:r1(y1-E-10),y0,y1,t,yc,yd,yg,yn,Df,Dc,n,L,Wi,xL,zL,ft,fg,yb,XD:XDn,cookE,cookX:cookE?74.7:119.5,XC,XP,VAO,HK,HC:HCd,HG,lat,sobe,ys,abre,sobeDep,comCanto}};
  detalha(m);marcaPassos(m);m.obra=paraObra(m);return m;
 }
 
