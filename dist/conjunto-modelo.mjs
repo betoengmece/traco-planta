@@ -184,8 +184,10 @@ export function cozinha(cfg={}){
  chapa(mc,'Lateral da coluna, lado do depurador',F,[XC,yn-t,0,t,HL,Dc],'u',-1,true);
  chapa(mc,'Lateral da coluna, lado da ponta',F,[XP-t,yn-t,0,t,HL,Dc],'u',1,true);
  chapa(mc,'Régua de cima da coluna',F,[XC+t,y1,Dc-RC,Wi,t,RC],'y',1);
- chapa(mc,'Piso do nicho',F,[XC+t,yn-t,0,Wi,t,Dc],'y',-1,true);
- solta(mc,'Travessa do nicho',Wi,10,F.b(XC+t,yn,0,Wi,10,E),'moldura',Z,Z);
+ // cookE: o piso para na frente da travessa, que desce até o nível dele e é PASSA mais curta. Sobra um vão de 6 × 1,8 cm no canto de trás para a canaleta subir, sem recorte.
+ const PASSA=6,wt=cookE?Wi-PASSA:Wi;
+ chapa(mc,'Piso do nicho',F,[XC+t,yn-t,cookE?E:0,Wi,t,cookE?Dc-E:Dc],'y',-1,true);
+ solta(mc,'Travessa do nicho',wt,10,F.b(XC+t,cookE?yn-t:yn,0,wt,10,E),'moldura',Z,Z);
  if(abre){chapa(mc,'Chapa de baixo da coluna',F,[XC+t,y1-HK-t,0,Wi,t,Dc],'y',-1);solta(mc,'Prateleira do nicho',Wi,Dc-ATRAS,F.b(XC+t,ys,ATRAS,Wi,E,Dc-ATRAS),'moldura',neg(Y),Z);
   for(const [u,d] of [[XC,X],[XP,neg(X)]])for(const w of [16,40])obra(mc,'moldura',t<2?m35:'m50',t<2?3.5:5,[u,ys+E/2,w],d);ferr.slice(-4).forEach(f=>f.banca=true)} // antes de subir a coluna: depois os vizinhos tapam
  chapa(mp,'Régua de cima',P,[Df,y1,Df-RC,167-t-Df,t,RC],'y',1);
@@ -214,7 +216,7 @@ export function cozinha(cfg={}){
  if(cookE)lateral(mc,gav,true,hood);else{lateral(mf,gav,true,meio(gav));lateral(mf,dep,false,hood);lateral(mc,dep,true,hood)}lateral(mc,col,false,baixa(col));lateral(mc,col,true,baixa(col).map(([y,w],i)=>[y,i<2?9:w]));
  lateral(mc,pon,false,meio(pon));lateral(mp,pia[1],true,meio(pia[1]));lateral(mg,gel,false,baixa(gel));lateral(mg,gel,true,baixa(gel));
  for(const u of [XC+t,XP-t])for(const w of [6,DC/2,DC-6])ferr.push({mod:mc,grupo:'moldura',tipo:'cavilha',d:.8,comp:3,eixo:'x',c:[u+(u<200+t?.4:-.4),yn-E/2,w]});
- for(const u of [12,WC/2,WC-12]){obra(mc,'moldura',t<2?m35:'m50',t<2?3.5:5,[XC+u,yn-t,E/2],Y);obra(mc,'moldura','parede',9,[XC+u,yn+6,E],neg(Z),.6)}
+ for(const u of [12,WC/2,WC-12]){if(cookE){obra(mc,'moldura',m35,3.5,[XC+u,yn-t+E/2,0],Z);ferr.at(-1).banca=true}else obra(mc,'moldura',t<2?m35:'m50',t<2?3.5:5,[XC+u,yn-t,E/2],Y);obra(mc,'moldura','parede',9,[XC+u,yn+(cookE?4:6),E],neg(Z),.6)}
  // união entre caixas vizinhas
  for(const [m,ps] of [...(cookE?[[dep,meio(dep)]]:[]),[gav,meio(gav)],[pia[0],meio(pia[0])],[pia[1],meio(pia[1])]])for(const [y,w] of ps)obra(m.nome,'aereo','uniao',3,m.pt(E,y,w),m.loc.v(-1,0,0));
  // ---- eletros e folgas

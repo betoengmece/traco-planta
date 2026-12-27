@@ -1,5 +1,5 @@
 // Tela "Cozinha completa": a cozinha da Casa Adalberto inteira, balcões + aéreos + moldura, peça por peça.
-import {cozinha,totais,material,EXTRAS,paraCentral,num,parafusos,PADRAO,YN,CAMPOS,JUNTO,PONTOS,TOMADAS,PROIBIDO,PROIBIDOF,PROIBIDOG,RODAPE,GRANITO,PEDRA,LUGAR,USA,pes,pesDe} from './conjunto-modelo.mjs?v=27';
+import {cozinha,totais,material,EXTRAS,paraCentral,num,parafusos,PADRAO,YN,CAMPOS,JUNTO,PONTOS,TOMADAS,PROIBIDO,PROIBIDOF,PROIBIDOG,RODAPE,GRANITO,PEDRA,LUGAR,USA,pes,pesDe} from './conjunto-modelo.mjs?v=28';
 import {cpuView} from './cpu-view.mjs';
 
 const CHAVE='traco-conjunto-v4',OBRA='traco-obra-v1',menu=document.querySelector('.project-links');
@@ -263,7 +263,7 @@ function setup(){
   ['umido','Vazamento na parede da pia','Nas fotos há manchas escuras no rejunte, bem em cima da torneira, mofo no canto e marca marrom no esgoto. Resolva antes de cobrir com MDF.'],
   ['tampado','O ponto tampado perto do canto','A uns 25 cm do canto e 110 do chão. Descubra se é água ou gás.'],
   ['tubos','Os três tubos na parede do fundo','Dois ficam a 129 e 161,5 cm do canto e 119 do chão, atrás ou perto do cooktop; o outro, a 210 e 105. Descubra o que são antes do granito. Por isso não há parafuso de parede entre 121 e 170 cm.'],
-  ['canaleta','A canaleta da tomada da direita','Ela sobe até 181 cm e o aéreo da ponta começa em 163. Peça ao eletricista para encurtar ou embutir. Se ficar, faça um dente de uns 3 × 2 cm atrás, na chapa da moldura e na base do armário, a 259,5 cm do canto.'],
+  ['canaleta','A canaleta da tomada da direita',m.med.cookE?`Peça ao eletricista para cortar a canaleta em ${num(m.med.yn-6)} cm do chão. Dali ela vira para a esquerda, encostada embaixo do nicho, por uns 15 cm, e sobe pelo vão de 6 × 1,8 cm no canto direito do piso. Use canaleta de 20 × 10 mm. A tomada nova fica em cima do micro-ondas, a uns ${num(m.med.yn+36)} do chão, deitada. Faça depois de pôr a coluna no lugar.`:'Ela sobe até 181 cm e o aéreo da ponta começa em 163. Peça ao eletricista para encurtar ou embutir. Se ficar, faça um dente de uns 3 × 2 cm atrás, na chapa da moldura e na base do armário, a 259,5 cm do canto.'],
   ['gas','Ponto de gás','O manual do Atlas não deixa a mangueira encostar em gaveta nem passar por onde se guardam coisas. Deixe o ponto pronto antes do granito.'],
   ['modelos','Modelos do cooktop, da cuba e do depurador','Feche os três antes de cortar. O depurador tem que ter 80 cm de largura e até 14 de altura.'],
   ['micro','Micro-ondas no nicho',`O manual do Electrolux de 34 L diz que ele não é de embutir e pede 10 cm livres de cada lado e 30 em cima. Aqui sobram ${num(m.med.lat)} e ${num(m.med.sobe)}. ${m.med.abre?'A prateleira fica a 10 cm da parede para o ar subir por trás, mas isso não troca a folga do manual. ':''}Um modelo menor folga melhor. Não feche a frente do nicho.`],
