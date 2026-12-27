@@ -4,7 +4,7 @@ const EI={x:0,y:1,z:2},frente=p=>/^(Porta|Frente)/.test(p.nome);
 export function expostos(m,PEDRA){
  const L=[[-5,0,-5,5,270,175],[285,0,-5,5,270,175],[-5,0,-5,295,270,5],...PEDRA],dentro=(b,p,f=0)=>[0,1,2].every(i=>p[i]>b[i]-f&&p[i]<b[i]+b[i+3]+f),out=[];
  for(const f of m.ferr){
-  if(!f.comp||f.naCant||!['parafuso','moldura','longo','m50','uniao','parede','bucha8'].includes(f.tipo))continue;
+  if(!f.comp||!['parafuso','moldura','longo','m50','uniao','parede','bucha8'].includes(f.tipo))continue;
   let cab=f.cab,dir=f.dir,dono;
   if(!cab){const k=EI[f.eixo];for(const s of [-1,1]){const e=[...f.c];e[k]+=s*f.comp/2;const q=[...f.c];q[k]=e[k]-s*.5;
     const p=m.pecas.find(p=>p.mod===f.mod&&dentro(p.box,q,.01)&&Math.abs(p.box[k+3]-p.esp/10)<.02&&Math.abs((s<0?p.box[k]:p.box[k]+p.box[k+3])-e[k])<.06);if(p){cab=e;dir=[0,0,0];dir[k]=-s;dono=p;break}}
