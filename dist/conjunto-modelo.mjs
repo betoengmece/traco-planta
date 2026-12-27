@@ -1,7 +1,7 @@
 // Cozinha completa da Casa Adalberto: balcões do serviço 24891055, com o da pia esticado até o canto, + aéreos com moldura (tamponamento).
 // Medidas em cm no ambiente (x = parede do fundo, z = laterais, y = altura) e em mm nas peças.
 // Os aéreos são projeto nosso, com as regras de furação lidas nos balcões do Corte Cloud.
-import {modelo as balcoes} from './raiox12.mjs?v=17';
+import {modelo as balcoes} from './raiox12.mjs?v=18';
 import {arquivo} from './marcenaria-modulo.mjs?v=m4';
 const E=1.8,F6=.6,D=32,DC=45,X=[1,0,0],Y=[0,1,0],Z=[0,0,1],neg=v=>v.map(n=>-n||0);
 export const PADRAO={y0:165,H:70,yn:118,t:18,cor:'frape',teto:270,gel:180,canto:'movel',cook:'dir',bal:'reto'}; // bal 'L' = canto de baixo aberto pelos dois lados (só com cook 'esq' e canto 'movel'). // cook: 'dir' = como orçado; 'esq' = cooktop e depurador do lado do canto da pia, gavetas à direita
@@ -36,7 +36,7 @@ export const JUNTAS={x:[32.3,64.6,96.9,129.2,161.5,193.8,226.1,258.4],z:[31.8,64
 const MICRO=[53.9,30,42.4]; // 34 L, medidas do Electrolux MEO44
 export const pes=(a,c)=>c>100?[a+3,a+c/2-2,a+c-7]:[a+3,a+c-7]; // pés de 4 cm ao longo do balcão
 // Todos os pés de um balcão, [ao longo, fundo]. Na pia com canto, um fica sob cada montante e o do meio das portas é só na frente.
-export const pesDe=(mod,a,c,d0,d,esp,L)=>L&&mod==='Gavetas e cooktop'?[[2,0],[2,1],[90.3,0],[90.3,1],[c-7,0],[c-7,1],[44.4,1]].map(([u,k])=>[a+u,pes(d0,d)[k]]):mod==='Pia'&&c>100?[...[3,L?54:61,c-7].flatMap(u=>pes(d0,d).map(v=>[a+u,v])),[a+(L?99.2:(62+c)/2-2),pes(d0,d).at(-1)]]:(mod==='Gavetas e cooktop'?[a+3,esp?a+c-46.7:a+42.7,a+c-7]:[...pes(a,c),...(mod==='Canto'?[a+37.95]:[])]).flatMap(u=>pes(d0,d).map(v=>[u,v])).concat(mod==='Gavetas e cooktop'?[[esp?a+c-86.8:a+82.8,pes(d0,d).at(-1)]]:[]); // dois sob a divisória de cada balcão do fundo, por onde desce o peso da pedra; o 7º fica na frente, sob o montante do cooktop
+export const pesDe=(mod,a,c,d0,d,esp,L)=>L&&mod==='Gavetas e cooktop'?[[2,0],[2,1],[90.3,0],[90.3,1],[c-7,0],[c-7,1],[44.4,1]].map(([u,k])=>[a+u,pes(d0,d)[k]]):mod==='Pia'&&c>100?[...[3,L?52:61,c-7].flatMap(u=>pes(d0,d).map(v=>[a+u,v])),[a+(L?99.2:(62+c)/2-2),pes(d0,d).at(-1)]]:(mod==='Gavetas e cooktop'?[a+3,esp?a+c-46.7:a+42.7,a+c-7]:[...pes(a,c),...(mod==='Canto'?[a+37.95]:[])]).flatMap(u=>pes(d0,d).map(v=>[u,v])).concat(mod==='Gavetas e cooktop'?[[esp?a+c-86.8:a+82.8,pes(d0,d).at(-1)]]:[]); // dois sob a divisória de cada balcão do fundo, por onde desce o peso da pedra; o 7º fica na frente, sob o montante do cooktop
 // Balcões e onde começam: módulo, x, z, largura e fundo na planta.
 export const LUGAR=(comCanto,L)=>[['Gavetas e cooktop',L?55:62,0,L?132:125,55],['Canto',187,0,95,55],['Pia',0,comCanto?0:62,55,comCanto?147:85],['Temperos',0,147,55,20]];
 export const PEDRA=[[0,85,0,285,2.5,58],[0,85,58,58,2.5,111]]; // bancada em L: fundo e pia
@@ -68,7 +68,7 @@ export function cozinha(cfg={}){
  for(const [y,d] of [[15,Y],[85,neg(Y)]]){for(const w of [49.5,53.2])solto('Canto',PF,[266,y,w],d,1);for(const u of [268.9,272.3])solto('Canto',PF,[u,y,54.1],d,1)}
  for(const y of [35,50,62])solto('Canto',PF,[265.1,y,54.1],X,1); // montante no apoio do fechamento, longe dos calços das dobradiças
  if(BL){ // coluna da quina: o montante do cooktop no topo do da pia. Ripas: a do piso já vai na pia, e tudo se aperta por cima
-  for(const y of [24,45,76])solto('Gavetas e cooktop',PF,[56.8,y,55.9],neg(X));
+  for(const y of [24,45,76])solto('Gavetas e cooktop',PF,[56.8,y,54.1],neg(X));
   for(const [yy,x1] of [[16.8,57],[50.8,57]])for(const z of [13,27,41]){solto('Pia',3,[53.2,yy,z],neg(Y),yy<20);solto('Pia',3,[x1,yy,z],neg(Y))}
   for(const y of [77.5,82.5])solto('Gavetas e cooktop',3,[60,y,0],Z,1)} // travessa de trás no fundo, na ponta sem lateral
  for(const y of [24,45,76])if(comCanto&&!BL){solto('Réguas',PF,[53.2,y,5.9],X,1);solto('Réguas',PF,[63.8,y+3,5.9],neg(X))} // calço do vão: primeiro por dentro da pia, na bancada; depois pelo gaveteiro, sem as gavetas

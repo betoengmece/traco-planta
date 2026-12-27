@@ -206,9 +206,9 @@ R$ 3.359,22, não autorizado: material 2.005,04, serviço 1.354,18. 81 peças, 1
 ## Canto de baixo aberto pelos dois lados (27/12, opção `bal:'L'`, só com `cook:'esq'`)
 
 - Motivo (dono): a cuba e a prateleira embaixo dela tapavam o canto, que só abria pela porta da pia.
-- O balcão do cooktop vai de 125 para 132 e encosta de frente no da pia (x = 55), sem a lateral desse lado. Saem fechamento do canto, réguas e calço do vão. Coluna da quina = montante da pia (z 55 a 56,8) + `Montante do canto` de 664 × 88, que avança 18 mm da caixa e tampa o topo do outro; três 4,0×40.
+- O balcão do cooktop vai de 125 para 132 e encosta de frente no da pia (x = 55), sem a lateral desse lado. Saem fechamento do canto, réguas e calço do vão. Coluna da quina = montante da pia (z 53,2 a 55) + `Montante do canto` de 664 × 70, que tampa o topo do outro; três 4,0×40. Os dois param rente com as bases (na primeira versão o do canto passava 18 mm).
 - Portas: cooktop 448, pia 446, encontro em 102,15 (aéreos, cooktop e depurador não mudam). As duas do canto giram no montante central, com 155° ou 165°: agora são 8 dessas e 32 retas. Gavetas 5 cm mais estreitas (frente de 392,5).
-- Prateleira do canto 530 × 512 encontra a do cooktop (912 × 443) em x = 55, em cima de uma ripa de 400 × 70. Outra ripa igual une as bases por baixo. As duas portas do canto não abrem ao mesmo tempo entre uns 70 e 105°.
+- Prateleira do canto 512 × 512 encontra a do cooktop (912 × 443) em x = 55, em cima de uma ripa de 400 × 70. Outra ripa igual une as bases por baixo. As duas portas do canto não abrem ao mesmo tempo entre uns 70 e 105°.
 - Não há mais os 7 cm de folga no canto: esquadro das paredes passa a ser obrigatório.
 - `cargas_bancada.py esq L`, 100 kg na borda da frente, cuba e cooktop cheios: pedra de 20 mm, 6,8 MPa na frente da cuba e 6,1 na do cooktop (eram 5,4 e 3,8); com 25 mm, 4,7 e 4,2. Limite adotado 5: usar 25 mm. Ripa de 50 em pé sob a travessa quase não ajuda (6,5).
 - 197 peças de projeto, 207 com extras. Sem orçamento. `bal:'reto'` segue igual ao 24905139 com as mudanças seguintes e fica no Histórico.
