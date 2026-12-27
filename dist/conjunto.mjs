@@ -94,7 +94,7 @@ function setup(){
  const velha=Object.keys(ANTIGAS).find(k=>le(k)),dele=velha?Object.entries(le(velha)).filter(([k,v])=>k in ANTIGAS[velha]&&v!==ANTIGAS[velha][k]):[];
  let cfg={...PADRAO,...Object.fromEntries(dele),...le(CHAVE,{})},obra={ok:[],med:{},...le(OBRA,{})};
  let tela,cena,m,ets=JUNTO,passo=JUNTO.length,separa=0,aberto=0,tocando=0,espera=0,anima=0,iso='',sel=null,modo='3d',erro3d='';
- const ver={raio:false,portas:true,moldura:true,aereos:true,balcoes:true,cotas:false,furos:false};
+ const ver={raio:false,portas:true,moldura:true,aereos:true,balcoes:true,cotas:false,furos:false,tomadas:true};
  const $=s=>tela.querySelector(s);
 
  async function abrir(){
@@ -107,7 +107,7 @@ function setup(){
   tela=document.createElement('dialog');tela.id='cTela';tela.setAttribute('aria-label','Cozinha completa');
   tela.innerHTML=`<header><h2>Cozinha completa</h2><button data-v="3d">3D</button><button data-v="vistas">Vistas</button><button data-v="obra">Obra</button><button data-x aria-label="Fechar">✕</button></header>
   <section class="cv"><div class="cc"><canvas aria-label="Cozinha em 3D. Arraste para girar, toque numa peça para ver o que é."></canvas><svg class="cot" aria-hidden="true"></svg><div class="cvi" hidden></div><div class="cob" hidden></div>
-  <div class="cf"><button data-iso="" hidden>‹ Cozinha toda</button><button data-k="raio">Raio-x</button><button data-k="portas">Portas</button><button data-k="moldura">Moldura</button><button data-k="aereos">Aéreos</button><button data-k="balcoes">Balcões</button><button data-k="cotas">Cotas</button><button data-k="furos">Furos e canos</button></div>
+  <div class="cf"><button data-iso="" hidden>‹ Cozinha toda</button><button data-k="raio">Raio-x</button><button data-k="portas">Portas</button><button data-k="moldura">Moldura</button><button data-k="aereos">Aéreos</button><button data-k="balcoes">Balcões</button><button data-k="cotas">Cotas</button><button data-k="tomadas">Tomadas</button><button data-k="furos">Furos e canos</button></div>
   <div class="cz"><button data-z="1.3" aria-label="Aproximar">+</button><button data-z=".77" aria-label="Afastar">−</button><button data-centro aria-label="Recentrar">⌂</button></div>
   <div class="cp" hidden></div></div>
   <div class="cb"><div class="passo"><button data-p="-1" aria-label="Passo anterior">‹</button><div aria-live="polite"><b></b><span></span><i></i></div><button data-p="1" aria-label="Próximo passo">›</button></div>
@@ -142,7 +142,7 @@ function setup(){
   new ResizeObserver(()=>desenha()).observe($('.cc'));
  }
  const botoes=()=>{
-  tela.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k;b.classList.toggle('on',ver[k]);b.setAttribute('aria-pressed',ver[k]);b.hidden=modo==='vistas'?!['portas','furos'].includes(k):k==='furos'||!!iso&&!['raio','portas','cotas'].includes(k)});
+  tela.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k;b.classList.toggle('on',ver[k]);b.setAttribute('aria-pressed',ver[k]);b.hidden=modo==='vistas'?!['portas','tomadas','furos'].includes(k):k==='furos'||!!iso&&!['raio','portas','cotas'].includes(k)});
   tela.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===modo));tela.classList.toggle('obra',modo==='obra');const fora=modo!=='3d';
   $('.cvi').hidden=modo!=='vistas';$('.cob').hidden=modo!=='obra';$('.cf').hidden=modo==='obra';$('.cz').hidden=$('.cb').hidden=fora;$('.cf [data-iso]').hidden=!iso||fora;if(fora)$('.cp').hidden=true;else chip();
  };
@@ -228,11 +228,13 @@ function setup(){
  }
 
  // ---------- obra: o que medir, onde furar, peso, compras
- function camada(par,X,Y,yb,yt){ // faixas proibidas, canos, tomadas e furos de uma parede
+ function camada(par,X,Y,yb,yt,so){ // faixas proibidas, canos, tomadas e furos de uma parede
   const T=(x,y,t,a='middle',c='#203e38',f=5)=>`<text x="${x}" y="${y}" font-size="${f}" text-anchor="${a}" fill="${c}" stroke="#fffefb" stroke-width="1.6" paint-order="stroke">${t}</text>`;let o='';
-  if(par==='Pia')o+=PROIBIDO.map(([a,b])=>`<rect x="${Math.min(X(a),X(b))}" y="${Y(yt)}" width="${b-a}" height="${yt-yb}" fill="#b3261e" fill-opacity=".14" stroke="#b3261e" stroke-width=".4" stroke-dasharray="2 1.6"/>${T(X((a+b)/2),Y(yb+34),'não fure','middle','#8f1d16',5.4)}`).join('')+
+  if(par==='Pia'&&so){const p=PONTOS.find(p=>p.nome.startsWith('Tomada'));o+=`<rect x="${X(p.z)-6}" y="${Y(p.y)-3.8}" width="12" height="7.6" rx="1" fill="${p.cor}"/><path d="M${X(p.z)-1.4} ${Y(p.y)-1.6}v3.2m2.8-3.2v3.2" stroke="#fff" stroke-width="1"/>${T(X(p.z),Y(p.y)+10,'Já existe · '+num(p.z)+' do canto, '+num(p.y)+' do chão','middle',p.cor)}`}
+  if(par==='Pia'&&!so)o+=PROIBIDO.map(([a,b])=>`<rect x="${Math.min(X(a),X(b))}" y="${Y(yt)}" width="${b-a}" height="${yt-yb}" fill="#b3261e" fill-opacity=".14" stroke="#b3261e" stroke-width=".4" stroke-dasharray="2 1.6"/>${T(X((a+b)/2),Y(yb+34),'não fure','middle','#8f1d16',5.4)}`).join('')+
    PONTOS.map(p=>`<circle cx="${X(p.z)}" cy="${Y(p.y)}" r="2.4" fill="#fff" stroke="${p.cor}" stroke-width="1.3"/>${T(X(p.z)+5*p.l,Y(p.y)+(p.l?1.8:8),p.nome.replace(' e interruptor',''),p.l>0?'start':p.l<0?'end':'middle',p.cor)}`).join('');
   o+=m.obra.eletrica.filter(e=>e.parede===par).map(e=>`<rect x="${X(e.canto)-3.2}" y="${Y(e.chao)-3.2}" width="6.4" height="6.4" rx="1" fill="#fff" stroke="#a4570c" stroke-width=".9"/><path d="M${X(e.canto)-1.2} ${Y(e.chao)-1.4}v2.8m2.4-2.8v2.8" stroke="#a4570c" stroke-width=".9"/>${T(X(e.canto),Y(e.chao)+9,e.curto,'middle','#a4570c')}`).join('');
+  if(so)return o;
   return o+m.obra.furos.filter(f=>f.parede===par).map(f=>`<circle cx="${X(f.canto)}" cy="${Y(f.chao)}" r="1.5" fill="#203e38" stroke="#fffefb" stroke-width=".5"/>`).join('');
  }
  function gabarito(par,W,s){
@@ -280,7 +282,7 @@ function setup(){
    ['Silicone antifungo','1','Entre granito e parede, e na cuba.'],
    ['Tapa-furo e batente de silicone','1 de cada','O batente vai também na porta da ponta, que encosta na parede a 97°.']];
   C.innerHTML=sec('antes','Antes de pedir',`${lista.filter(l=>obra.ok.includes(l[0])).length} de ${lista.length}`,`<p>Meça cada parede em três alturas, em cm. O app diz se cabe.</p>${PAR.map(([k,n])=>`<fieldset class="me"><legend>${n}</legend><div>${ALT.map((a,i)=>`<label>${a}<input type="number" inputmode="decimal" step="0.1" min="0" data-med="${k+i}" value="${obra.med[k+i]??''}"></label>`).join('')}</div><output data-cabe="${k}"></output></fieldset>`).join('')}<div class="ck">${lista.map(([id,t,d])=>`<label><input type="checkbox" data-ok="${id}"${obra.ok.includes(id)?' checked':''}><span><b>${t}</b><small>${d}</small></span></label>`).join('')}</div>`)+
-  sec('pontos','Canos e tomadas',`${PONTOS.length+o.eletrica.length} pontos`,`<h3>O que já existe na parede da pia</h3><p>Medido nas fotos, com erro de uns 2 cm. Do canto × do chão, em cm.</p>${li(PONTOS.map(p=>[p.nome,`${num(p.z)} × ${num(p.y)}`,p.nota||(p.y>m.med.yb?'Fica escondida atrás do aéreo.':'Fica à vista, logo abaixo dos aéreos. Tampe com massa ou rejunte.')]))}<h3>Tomadas para deixar prontas</h3><p>Só as que ainda não existirem. Peça ao eletricista circuito de cozinha com DR de 30 mA: a tomada atual fica a uns 12 cm da torneira.</p>${li(o.eletrica.map(e=>[e.nome,`${num(e.canto)} × ${num(e.chao)}`,e.nota]))}`)+
+  sec('pontos','Canos e tomadas',`${PONTOS.length+o.eletrica.length} pontos`,`<h3>O que já existe na parede da pia</h3><p>Medido nas fotos, com erro de uns 2 cm. Do canto × do chão, em cm.</p>${li(PONTOS.map(p=>[p.nome,`${num(p.z)} × ${num(p.y)}`,p.nota||(p.y>m.med.yb?'Fica escondida atrás do aéreo.':'Fica à vista, logo abaixo dos aéreos. Tampe com massa ou rejunte.')]))}<h3>Tomadas que sugiro fazer</h3><p>São sugestão: só a da pia apareceu nas fotos. Se já houver outra tomada nas paredes do fundo ou da geladeira, meça do canto e do chão. Peça ao eletricista circuito de cozinha com DR de 30 mA: a tomada atual fica a uns 12 cm da torneira.</p>${li(o.eletrica.map(e=>[e.nome,`${num(e.canto)} × ${num(e.chao)}`,e.nota]))}`)+
   sec('furos','Gabarito dos furos',`${o.furos.length} furos`,`<p>Os furos de cima ficam numa linha só: ${num(alto)} cm do chão, ou ${num(alto-GRANITO)} acima do granito. Marque com o móvel já pousado no sarrafo, 5 cm abaixo desta linha. Os números servem para conferir e fugir dos canos. Todos contam a partir do canto da pia com o fundo; na parede da geladeira, do canto dela com o fundo.</p>${[['Fundo','Parede do fundo',285,1],['Pia','Parede da pia',170,-1],['Geladeira','Parede da geladeira',166,1]].map(([p,n,W,s])=>`<figure><figcaption>${n}</figcaption><div class="rola">${gabarito(p,W,s)}</div>${de(p)}</figure>`).join('')}`)+
   sec('peso','Peso',`até ${Math.round(Math.max(...o.pesos.map(p=>p.sobe)))} kg`,`<p>A borda de cima dos sarrafos fica a ${num(m.med.linha)} cm do chão, ou ${num(m.med.linha-GRANITO)} do granito, igual em todos. Cada armário pousa no dele; ainda assim, só solte depois de apertar as buchas. Suba sem portas e sem prateleiras.</p><table><thead><tr><th>Móvel</th><th>Sobe, kg</th><th>Cheio, kg</th></tr></thead><tbody>${o.pesos.map(p=>`<tr><td>${p.nome}</td><td>${Math.round(p.sobe)}</td><td>${Math.round(p.cheio)}</td></tr>`).join('')}</tbody></table><p class="nota">Cheio é estimativa: peso do móvel mais 65 kg por m² de prateleira.</p>`)+
   sec('compras','Ferragens e extras',`${comprar.length} itens`,`<p>Aéreos, moldura e o que falta nos balcões. Veja antes o que a central já incluiu.</p>${li(comprar)}<details data-s="barras"${aberta.includes('barras')?' open':''}><summary><b>Como cortar os puxadores</b><small>cm</small></summary>${li([...bar.balcao.map((b,i)=>[`Barra ${i+1}`,`sobra ${num(b.sobra)}`,b]),...bar.aereo.map((b,i)=>[b.usada?`Sobra da barra ${i+1}`:`Barra ${i+1}`,`sobra ${num(b.sobra)}`,b])].filter(l=>l[2].cortes.length).map(([a,b,c])=>[a,b,c.cortes.map(x=>num(x.cm)).join(' + ')]))}</details>`)+
@@ -321,7 +323,7 @@ function setup(){
   return `<svg viewBox="-8 -30 ${W+80} ${T+58}" role="img" aria-label="${titulo}, vista de frente com medidas"><defs><pattern id="cRis" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#e9ebe5"/><path d="M0 0V5" stroke="#c3c9c2" stroke-width="1"/></pattern></defs>
   <rect width="${W}" height="${T}" fill="#fffefb" stroke="#465952" stroke-width="1.2"/>${m.mods.filter(x=>x.grupo==='balcao'&&daqui(x)&&x.med[2]>5).map(x=>{const b=m.pecas.find(p=>p.mod===x.chave&&p.nome==='Base').box,a=b[i],w=b[i+3];return (x.chave==='Pia'?[...new Set(pesDe('Pia',a-1.8,w+3.6,0,55).map(q=>q[0]))]:pes(a-1,w+2)).map(u=>ret([i===0?u:0,0,i===2?u:0,4,15,4],'#4a5557')).join('')}).join('')}${pecas}${perf.join('')}
   <rect y="${Yv(87.5)}" width="${W===285?285:fundoP?85:169}" ${W===285?'':`x="${sentido>0?0:W-169}"`} height="2.5" fill="#6d7471"/>
-  ${ver.furos?camada(fundoP?'Geladeira':prof==='z'?'Fundo':'Pia',X,Yv,88,T):''}${fila(mods('aereo'),-14)}<text x="0" y="-23" font-size="6" font-weight="700" fill="#203e38">Aéreos</text>${fila(mods('balcao'),T+11)}<text x="0" y="${T+22}" font-size="6" font-weight="700" fill="#203e38">Balcões · total ${W}</text>${altura}</svg>`;
+  ${ver.furos||ver.tomadas?camada(fundoP?'Geladeira':prof==='z'?'Fundo':'Pia',X,Yv,88,T,!ver.furos):''}${fila(mods('aereo'),-14)}<text x="0" y="-23" font-size="6" font-weight="700" fill="#203e38">Aéreos</text>${fila(mods('balcao'),T+11)}<text x="0" y="${T+22}" font-size="6" font-weight="700" fill="#203e38">Balcões · total ${W}</text>${altura}</svg>`;
  }
  if(new URLSearchParams(location.search).has('conjunto'))abrir();
 }
@@ -433,7 +435,14 @@ function criaCena(T,canvas,area,cot,toque){
   r.setSize(w,h,false);const k=Math.max(tam[1]*(1+.25*ult.separa)/h,tam[0]*(1+.2*ult.separa)/w)/esc;Object.assign(cam,{left:-w*k/2,right:w*k/2,top:h*k/2,bottom:-h*k/2});cam.updateProjectionMatrix();
   cam.position.copy(alvo).addScaledVector(new T.Vector3(Math.sin(giro)*Math.cos(alto),Math.sin(alto),Math.cos(giro)*Math.cos(alto)),900);cam.lookAt(alvo);cam.updateMatrixWorld();
   cam.position.addScaledVector(new T.Vector3().setFromMatrixColumn(cam.matrixWorld,0),-pan.x*k).addScaledVector(new T.Vector3().setFromMatrixColumn(cam.matrixWorld,1),pan.y*k);cam.updateMatrixWorld();
-  r.render(S,cam);cotas(w,h);
+  r.render(S,cam);cotas(w,h);tomadas(w,h);
+ }
+ // Tomadas por cima do 3D: cheia = já existe na parede (foto); tracejada = sugestão, ainda não existe.
+ function tomadas(w,h){
+  if(!ult.ver.tomadas||ult.iso||ult.separa||ult.passo<ult.ets.length)return;
+  const e=PONTOS.find(p=>p.nome.startsWith('Tomada')),l=[{t:'Já existe',p:[.6,e.y,e.z],ok:1,v:amb.esq.visible},...M.obra.eletrica.map(e=>e.parede==='Fundo'?{t:e.curto,p:[e.canto,e.chao,.6],v:amb.fundo.visible}:{t:e.curto,p:[284.4,e.chao,e.canto],v:amb.dir.visible})].filter(q=>q.v);
+  cot.setAttribute('viewBox',`0 0 ${w} ${h}`);cot.insertAdjacentHTML('beforeend',l.map(q=>{const v=V(q.p).project(cam),x=(v.x+1)*w/2,y=(1-v.y)*h/2,c=q.ok?'#b3261e':'#a4570c',a=q.ok?13:9;
+   return `<rect x="${x-a}" y="${y-9}" width="${2*a}" height="18" rx="3" fill="${q.ok?c:'#fffefb'}" stroke="${q.ok?'#fffefb':c}" stroke-width="1.6"${q.ok?'':' stroke-dasharray="3 2"'}/><path d="M${x-3} ${y-3.5}v7m6-7v7" stroke="${q.ok?'#fffefb':c}" stroke-width="2" stroke-linecap="round"/><text x="${Math.max(q.t.length*3.4+4,Math.min(w-q.t.length*3.4-4,x))}" y="${y+22}" text-anchor="middle" font-size="12" font-weight="700" fill="${c}" stroke="#fffefb" stroke-width="3.5" paint-order="stroke">${q.t}</text>`}).join('')+`<text x="10" y="${h-9}" font-size="12" font-weight="600" stroke="#fffefb" stroke-width="3.5" paint-order="stroke"><tspan fill="#b3261e">Cheia: já existe</tspan><tspan fill="#a4570c"> · Tracejada: sugestão, a conferir</tspan></text>`);
  }
  function cotas(w,h){
   cot.innerHTML='';if(!ult.ver.cotas||ult.separa||ult.passo<ult.ets.length)return;
