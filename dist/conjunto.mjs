@@ -1,5 +1,5 @@
 // Tela "Cozinha completa": a cozinha da Casa Adalberto inteira, balcões + aéreos + moldura, peça por peça.
-import {cozinha,totais,material,EXTRAS,paraCentral,num,parafusos,PADRAO,CAMPOS,JUNTO,PONTOS,TOMADAS,PROIBIDO,PROIBIDOF,PROIBIDOG,RODAPE,GRANITO,PEDRA,LUGAR,USA,pes,pesDe} from './conjunto-modelo.mjs?v=26';
+import {cozinha,totais,material,EXTRAS,paraCentral,num,parafusos,PADRAO,YN,CAMPOS,JUNTO,PONTOS,TOMADAS,PROIBIDO,PROIBIDOF,PROIBIDOG,RODAPE,GRANITO,PEDRA,LUGAR,USA,pes,pesDe} from './conjunto-modelo.mjs?v=27';
 import {cpuView} from './cpu-view.mjs';
 
 const CHAVE='traco-conjunto-v4',OBRA='traco-obra-v1',menu=document.querySelector('.project-links');
@@ -93,7 +93,7 @@ function setup(){
  // Medida salva por uma versão antiga só vale se ele tiver mudado o valor de fábrica dela.
  const ANTIGAS={'traco-conjunto-v3':{y0:165,H:70,yn:130,t:18,cor:'frape',teto:270,gel:180,canto:'movel'},'traco-conjunto-v2':{y0:145,H:70,yn:130,t:18,cor:'frape',teto:270,gel:180},'traco-conjunto-v1':{y0:145,H:70,t:18,cor:'frape',teto:250,gel:180}};
  const velha=Object.keys(ANTIGAS).find(k=>le(k)),dele=velha?Object.entries(le(velha)).filter(([k,v])=>k in ANTIGAS[velha]&&v!==ANTIGAS[velha][k]):[];
- let cfg={...PADRAO,...Object.fromEntries(dele),...le(CHAVE,{})},obra={ok:[],med:{},...le(OBRA,{})};
+ let cfg={...PADRAO,...Object.fromEntries(dele),...le(CHAVE,{})},obra={ok:[],med:{},...le(OBRA,{})};if(cfg.cook==='esq'&&cfg.yn===118&&!cfg.yn2){cfg.yn=145}cfg.yn2=1; // quem já tinha aberto a opção à esquerda antes da nova altura
  let tela,cena,m,ets=JUNTO,passo=JUNTO.length,separa=0,aberto=0,tocando=0,espera=0,anima=0,iso='',sel=null,modo='3d',erro3d='';
  const ver={raio:false,portas:true,moldura:true,aereos:true,balcoes:true,cotas:false,furos:false,tomadas:true};
  const $=s=>tela.querySelector(s);
@@ -130,7 +130,7 @@ function setup(){
    const b=e.target.closest('button');if(!b)return;const d=b.dataset;
    if('x' in d)tela.close();
    else if(d.v){modo=d.v;para();botoes();modo==='vistas'?desenhaVistas():modo==='obra'?desenhaObra():desenha()}
-   else if(d.cook){cfg.cook=d.cook;sel=null;refaz();botoes()}
+   else if(d.cook){if(cfg.yn===YN[cfg.cook])cfg.yn=YN[d.cook];cfg.cook=d.cook;$('[name=yn]').value=cfg.yn;sel=null;refaz();botoes()}
    else if(d.k){ver[d.k]=!ver[d.k];if(d.k==='portas')aberto=0;botoes();modo==='vistas'?desenhaVistas():desenha()}
    else if(d.z)cena?.zoom(+d.z);
    else if('centro' in d)cena?.centra();
