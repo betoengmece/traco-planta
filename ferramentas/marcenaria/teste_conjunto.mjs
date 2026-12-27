@@ -1,5 +1,5 @@
 // Confere a Cozinha completa: medidas, colisões, furos, giro das portas, ordem de montagem e parafusos. Uso: node ferramentas/marcenaria/teste_conjunto.mjs [-v]
-import {cozinha,PEDRA,totais,JUNTO,PROIBIDO,JUNTAS} from '../../dist/conjunto-modelo.mjs';
+import {cozinha,PEDRA,totais,JUNTO,PROIBIDO,PROIBIDOF,PROIBIDOG,JUNTAS} from '../../dist/conjunto-modelo.mjs';
 let erros=0;const erro=(...a)=>{erros++;console.log(...a)},V=process.argv.includes('-v'),EIX={x:0,y:1,z:2};
 const nome=p=>p.mod+' · '+p.nome,sobra=(a,b)=>[0,1,2].map(k=>Math.min(a[k]+a[k+3],b[k]+b[k+3])-Math.max(a[k],b[k]));
 const dentro=(b,p,f=0)=>[0,1,2].every(i=>p[i]>b[i]-f&&p[i]<b[i]+b[i+3]+f);
@@ -43,8 +43,9 @@ for(const cfg of [{},{t:36},{canto:'vazio'},{y0:145},{y0:145,canto:'vazio',t:36}
   for(const a of cs)for(const b of cs){const d=[b.x-a.x,b.y-a.y];if(Math.abs(Math.hypot(...d)-32)<1&&(d[0]>1||d[1]>1))mx.push([(a.x+b.x)/2,(a.y+b.y)/2,d[0]>1])}
   for(const f of ob.filter(f=>EIX[f.eixo]===k&&pega(f,p))){const [x,y]=p.loc(f.c);for(const [cx,cy,h] of mx)if(Math.abs(x-cx)<(h?30:18)&&Math.abs(y-cy)<(h?18:30))erro('parafuso no calço',nome(p),x.toFixed(0),y.toFixed(0),'calço',cx,cy)}}
  // 3. parede: fora do cano, do fio e do rejunte; cabeça à frente do fundo; duas buchas ou mais por móvel
- for(const f of m.ferr.filter(f=>/^(parede|bucha8)$/.test(f.tipo))){const pia=f.dir[0]<0,z=f.cab[2];
-  if(pia&&PROIBIDO.some(([a,b])=>z>a&&z<b))erro('fura cano',f.mod,z);if(pia&&JUNTAS.z.some(j=>Math.abs(j-z)<2))erro('fura no rejunte',f.mod,z);
+ for(const f of m.ferr.filter(f=>/^(parede|bucha8)$/.test(f.tipo))){const pia=f.dir[0]<0,z=f.cab[2],[c,pr]=f.dir[2]?[f.cab[0],PROIBIDOF]:pia?[z,PROIBIDO]:[z,PROIBIDOG];
+  if(pr.some(([a,b])=>c>a&&c<b))erro('fura cano ou fio',f.mod,c);if(f.dir[2]&&JUNTAS.x.some(j=>Math.abs(j-c)<2))erro('fura no rejunte do fundo',f.mod,c);
+  if(pia&&JUNTAS.z.some(j=>Math.abs(j-z)<2))erro('fura no rejunte',f.mod,z);
   if(f.tipo==='parede'&&!m.obra.furos.some(o=>o.mod===f.mod))erro('fora do gabarito',f.mod)}
  for(const x of m.mods.filter(x=>x.grupo==='aereo'))if(m.ferr.filter(f=>f.tipo==='parede'&&f.mod===x.chave).length<2)erro('poucas buchas',x.nome);
  // 4. ordem: cada grupo entra pelo lado previsto sem bater no que já está no lugar; e sobra espaço para a parafusadeira

@@ -148,3 +148,10 @@ R$ 3.359,22, não autorizado: material 2.005,04, serviço 1.354,18. 81 peças, 1
 - Montante central do cooktop, 664 × 70 em frapê, a 83,9 cm da lateral, atrás do encontro das portas, com pé embaixo (24 pés no total). Tem 70 mm porque a prateleira vem até 48 cm. Baixa os 8,0 para 3,8 (carga ao lado dele, pedra de 20). Com ele e uma cantoneira no fundo, a prateleira de 774 apoia no meio e cede 0,3 mm com 15 kg. Balcões: 82 peças. Preço no orçamento 24903047.
 - Prateleiras, dobrando a flecha pelo tempo: gaveteiro 774 com 15 kg, 4,9 mm (pelo limite de vão/200 são 10 kg); canto 521 com 30 kg, 2,5; canto 370 com 30 kg, 0,9; canto da pia 600 com 20 kg, 2,7.
 - Não calculado: aéreos, arrancamento dos parafusos, corrediças e emenda da pedra.
+
+## Tomadas e tubos existentes (27/12)
+
+- `TOMADAS`: quatro, lidas no vídeo de 19/12 com o rejunte de régua (homografia, azulejo 32,3 × 55,7; no fundo o azulejo inteiro começa no canto da pia). Erro de uns 3 cm. As sugestões de tomada saíram, a pedido do dono.
+- Três tubos abertos na parede do fundo, de uso desconhecido: 129 e 161,5 × 119, e 210 × 105,5. `PROIBIDOF` e `PROIBIDOG` são as faixas sem furo; o teste confere, e também o rejunte do fundo.
+- Parafusos de parede mudados: depurador (112, 119, 176, 183), gavetas (93,2), ponta (264 e 275,5), geladeira (136,8). São furos da obra: o arquivo da central não mudou.
+- Canaleta da tomada da direita sobe até 181 e cruza a moldura e a base do aéreo da ponta: encurtar ou fazer um dente.

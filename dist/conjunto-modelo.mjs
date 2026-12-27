@@ -11,15 +11,24 @@ export const num=v=>String(r1(v)).replace('.',',');
 // O que já existe na parede da pia. Medido nas fotos com a trena (erro de uns 2 cm). z = do canto, y = do chão.
 export const PONTOS=[ // l = lado do nome no desenho
  {nome:'Torneira',z:96.5,y:99,cor:'#1f6fb5',l:1,nota:'A água costuma descer pela parede, bem em cima dela.'},
- {nome:'Tomada e interruptor',z:109,y:111,cor:'#b3261e',l:-1,nota:'O fio do interruptor costuma subir reto até o teto.'},
  {nome:'Ponto tampado',z:25.5,y:110.5,cor:'#1f6fb5',l:0,nota:'Tem um bujão quadrado. Descubra se é água, talvez de filtro, ou gás.'},
  {nome:'Esgoto',z:102,y:48,cor:'#7a4a21',l:1,nota:'Medido com trena. Fica no meio da janela de 30 × 30 cm do fundo da pia.'},
  {nome:'Bucha antiga',z:63.6,y:159.4,cor:'#6b6b6b',l:0,nota:''},
- {nome:'Bucha antiga',z:127.5,y:159.4,cor:'#6b6b6b',l:0,nota:''}];
+ {nome:'Bucha antiga',z:127.5,y:159.4,cor:'#6b6b6b',l:0,nota:''},
+ {nome:'Tubo aberto',x:129,y:119,cor:'#1f6fb5',l:-1,nota:'Atrás do cooktop. Sai da parede, com a boca para cima. Descubra se é água, gás ou só suporte antigo.'},
+ {nome:'Tubo aberto',x:161.5,y:119,cor:'#1f6fb5',l:1,nota:'Igual ao outro, do lado direito da tomada.'},
+ {nome:'Tubo aberto',x:210,y:105.5,cor:'#1f6fb5',l:1,nota:'Embaixo do nicho do micro-ondas, acima do granito.'}];
+// Tomadas que existem, lidas nas fotos e no vídeo de 19/12 com o rejunte (32,3 × 55,7 cm) de régua: erro de uns 3 cm. canto = do canto da pia (fundo e pia) ou do canto do fundo (geladeira).
+export const TOMADAS=[
+ {nome:'Tomada da pia, com interruptor',curto:'Pia',parede:'Pia',canto:109,chao:111,larg:12,nota:'A uns 12 cm da torneira. Peça para conferir se o circuito tem DR.'},
+ {nome:'Tomada atrás do cooktop',curto:'Cooktop',parede:'Fundo',canto:147.5,chao:110.5,larg:7.5,nota:'No meio do cooktop, uns 17 cm acima do granito. Pega calor e gordura.'},
+ {nome:'Tomada da direita, com canaleta',curto:'Direita',parede:'Fundo',canto:260,chao:111,larg:7.5,canaleta:[259.5,117,181],nota:'Fica livre, embaixo do aéreo da ponta. A canaleta sobe até 181 cm e passa atrás dele.'},
+ {nome:'Tomada da geladeira',curto:'Geladeira',parede:'Geladeira',canto:148,chao:109,larg:7.5,nota:'Fica atrás da geladeira. Deixe espaço para o plugue ou use um plugue chato.'}];
 export const USA={fundo:[282,282],pia:[167],geladeira:[165]}; // largura que os móveis ocupam em cada parede; no fundo, balcões e aéreos
+export const PROIBIDOF=[[121,170,'tomada e tubos'],[202,218,'tubo'],[256.5,262,'canaleta']],PROIBIDOG=[[140,156,'tomada']]; // o mesmo na parede do fundo e na da geladeira
 export const PROIBIDO=[[16,35.5,'ponto tampado'],[87,118,'torneira e tomada']]; // faixas em z, parede da pia, de cima a baixo
 export const RODAPE=[[53.5,52.3,231.5,1.2],[52.3,53.5,1.2,111.7],[0,164,52.3,1.2]]; // x, z, largura, fundo
-export const JUNTAS={z:[31.8,64.1,96.4,128.7,161],y:[48,103.7,159.4,215.1]}; // rejunte da parede da pia
+export const JUNTAS={x:[32.3,64.6,96.9,129.2,161.5,193.8,226.1,258.4],z:[31.8,64.1,96.4,128.7,161],y:[48,103.7,159.4,215.1]}; // rejunte da parede da pia
 const MICRO=[53.9,30,42.4]; // 34 L, medidas do Electrolux MEO44
 export const pes=(a,c)=>c>100?[a+3,a+c/2-2,a+c-7]:[a+3,a+c-7]; // pés de 4 cm ao longo do balcão
 // Todos os pés de um balcão, [ao longo, fundo]. Na pia com canto, um fica sob cada montante e o do meio das portas é só na frente.
@@ -140,19 +149,19 @@ export function cozinha(cfg={}){
   q('Porta direita',C/10,wa,B(PT,y,D+.2,wa,C/10,E),{mat:'frente'});pux(B(PT,y-3.4,D+.2,wa,3.4,E));q('Porta esquerda',C/10,wb,B(D+.2,y,PT,E,C/10,wb),{mat:'frente',frente:X});pux(B(D+.2,y-3.4,PT,E,3.4,wb));
   for(const v of [y+10,h-10.3]){cil('dobradica',3.5,1.25,'z',xL-.3-2.15,v,D+.2+.625);cil('dobradica',3.5,1.25,'x',D+.2+.625,v,zL-.3-2.15)}
   return {h}})();
- const gav=movel('Aéreo das gavetas',fundo(xL,y0),n,Hc,D,[7,n-7]);gav.prateleira();gav.porta('direita',n-.45,.15,false);
- const HD=14,HC=r1(Math.max(30,y1-t-HD-Math.min(Math.max(y0-t,GRANITO+70),GRANITO+80))),yc=y1-HC,VD=VAO-FL,dep=movel('Aéreo do depurador',fundo(XD+FL/2,yc),VD,HC-FA,D,[8,VD/2,VD-8]);
+ const gav=movel('Aéreo das gavetas',fundo(xL,y0),n,Hc,D,[7,n-12]);gav.prateleira();gav.porta('direita',n-.45,.15,false);
+ const HD=14,HC=r1(Math.max(30,y1-t-HD-Math.min(Math.max(y0-t,GRANITO+70),GRANITO+80))),yc=y1-HC,VD=VAO-FL,dep=movel('Aéreo do depurador',fundo(XD+FL/2,yc),VD,HC-FA,D,[5,12,VD-12,VD-5]); // nada no meio: ali descem o fio da tomada e os dois tubos
  // Porta que abre para cima só quando dá para alcançá-la aberta. Se são duas, a da coluna para a 90°, com limitador.
  const sobeDep=HC<=44&&y1<=216;if(sobeDep)dep.basculante();else{duas(dep);pecas.find(p=>p.mod===dep.nome&&p.nome==='Porta esquerda').limite=90}
  dep.cil('passagem',5,E,'y',VAO-12-FL/2,E/2,8);
  // 2. coluna do micro-ondas, mais funda, com nicho de moldura. Prateleira 10 cm acima dele e a 10 da parede, para o ar quente subir por trás; o armário desce até a linha do armário do depurador
  const Wi=WC-2*t,ys=yn+MICRO[1]+10,ATRAS=10,abre=yc-t-ys-E>=12,HK=abre?HC:Math.max(34,y1-yn-MICRO[1]-30),col=movel('Coluna do micro-ondas',fundo(XC+t,y1-HK),Wi,HK,DC,[8,Wi/2,Wi-8]);duas(col);
  // 3. ponta direita do fundo, com 3 cm até a parede, fechados por uma régua aparada na obra
- const pon=movel('Aéreo da ponta',fundo(XP+FL/2,y0),WP-FL/2,Hc,D,[7,WP-7]);pon.prateleira();pon.porta('esquerda',WP-FL/2-.6,.3,false);
+ const pon=movel('Aéreo da ponta',fundo(XP+FL/2,y0),WP-FL/2,Hc,D,[12,WP-6.5]);pon.prateleira();pon.porta('esquerda',WP-FL/2-.6,.3,false);
  // 4. parede da pia: furos longe da torneira, da tomada e do rejunte
  const L=(Ze-zL)/3,pia=[[zL,L,[71,84]],[zL+L,2*L,[120,140,157.5]]].map(([z0,w,fz],i)=>{const m=movel('Aéreo da pia '+(i+1),esq(z0,y0),w,Hc,D,fz.map(z=>z-z0));m.prateleira();i?duas(m):m.porta('direita',w-.45,.15,false);return m});
  // 5. em cima da geladeira, com 8 cm de folga: fundo, por isso 4 buchas
- const HG=r1(Math.min(45,Math.max(25,y1-t-c.gel-8.2))),yg=y1-HG,gel=movel('Aéreo da geladeira',dir(83+t,yg),82-2*t,HG,DC,[6,28,54,76-2*t+1.6]);duas(gel);
+ const HG=r1(Math.min(45,Math.max(25,y1-t-c.gel-8.2))),yg=y1-HG,gel=movel('Aéreo da geladeira',dir(83+t,yg),82-2*t,HG,DC,[6,28,52,76-2*t+1.6]);duas(gel);
  // ---- réguas de canto e de parede
  const rg='Réguas dos aéreos',f0=fundo(0,y0),F=fundo(0),P=esq(0),G=dir(0),m35='longo';
  grupoM(rg,Z,[3,H,1.8]);
@@ -265,18 +274,10 @@ function paraObra(m){
  const cj=[['Aéreo do canto'],['Aéreo das gavetas'],['Aéreo do depurador'],['Coluna do micro-ondas','Moldura da coluna'],['Aéreo da ponta'],['Aéreo da pia 1'],['Aéreo da pia 2'],['Aéreo da geladeira','Moldura da geladeira']];
  const pesos=cj.map(([a,...mais])=>{const ps=m.pecas.filter(p=>p.mod===a&&!ePorta(p)||mais.some(n=>p.mod===n||p.mod!==a&&p.nome.startsWith(n)&&/^Moldura/.test(p.mod))),[w,,d]=mod[a].med,cheio=peso(m.pecas.filter(p=>p.mod===a||ps.includes(p)))+(mod[a].emL?(w+d-D)*D:w*d)/1e4*65*(1+m.pecas.filter(p=>p.mod===a&&p.nome==='Prateleira').length)+(a.startsWith('Coluna')?16:0),n=m.ferr.filter(f=>f.tipo==='parede'&&(f.mod===a||mais.includes(f.mod))).length;
   return {nome:a,sobe:peso(ps),cheio,n}});
- const eletrica=[
-  ['Depurador','Depurador','Fundo',med.XC-13,med.yc+12,'10 A, dentro do armário dele. O cabo desce pela passagem de 5 cm.'],
-  ['Micro-ondas','Micro-ondas','Fundo',med.XP-12,Math.min(med.yn+38,med.y1-med.HK-6),'20 A, só para ele. Fica acima do aparelho: atrás não cabe o plugue.'],
-  ['Bancada, lado das gavetas','Bancada','Fundo',84,110,'Dupla, 20 A.'],
-  ['Bancada, lado direito','Bancada','Fundo',206,110,'Dupla, 20 A. Fica embaixo da coluna.'],
-  ['Acendimento do cooktop','Cooktop','Fundo',178,60,'10 A, dentro do balcão. O fundo do móvel precisa de um furo aqui.'],
-  ['Geladeira','Geladeira','Geladeira',90,110,'No vão entre o balcão e ela, para alcançar sem arrastar.']
- ].map(([nome,curto,parede,canto,chao,nota])=>({nome,curto,parede,canto:r1(canto),chao:r1(chao),nota}));
  const nomeP=f=>{const p=m.pecas.filter(p=>p.mod===f.mod&&ePorta(p)).sort((a,b)=>{const d=q=>Math.hypot(...[0,1,2].map(i=>q.box[i]+q.box[i+3]/2-f.box[i]-f.box[i+3]/2));return d(a)-d(b)})[0];return p?p.nome:''};
  const cortes=g=>m.ferr.filter(f=>f.tipo==='puxador'&&f.grupo===g).map(f=>({cm:r1(Math.max(f.box[3],f.box[5])),de:f.mod+' · '+nomeP(f)}));
  const bal=barras(cortes('balcao')),todas=(()=>{const l=bal.map(b=>({cortes:[],sobra:b.sobra,usada:true}));for(const c of cortes('aereo').sort((a,b)=>b.cm-a.cm)){let b=l.find(b=>b.sobra>=c.cm+.4);if(!b)l.push(b={cortes:[],sobra:300});b.cortes.push(c);b.sobra-=c.cm+.4}return l})();
- return {furos,pesos,eletrica,puxadores:{balcao:bal,aereo:todas}};
+ return {furos,pesos,puxadores:{balcao:bal,aereo:todas}};
 }
 
 // ---------- desenho de cada peça: C1 na frente, L2 na outra borda, furos vistos por dentro (padrão Corte Cloud)
