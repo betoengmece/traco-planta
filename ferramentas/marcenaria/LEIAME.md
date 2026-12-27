@@ -155,3 +155,9 @@ R$ 3.359,22, não autorizado: material 2.005,04, serviço 1.354,18. 81 peças, 1
 - Três tubos abertos na parede do fundo, de uso desconhecido: 129 e 161,5 × 119, e 210 × 105,5. `PROIBIDOF` e `PROIBIDOG` são as faixas sem furo; o teste confere, e também o rejunte do fundo.
 - Parafusos de parede mudados: depurador (112, 119, 176, 183), gavetas (93,2), ponta (264 e 275,5), geladeira (136,8). São furos da obra: o arquivo da central não mudou.
 - Canaleta da tomada da direita sobe até 181 e cruza a moldura e a base do aéreo da ponta: encurtar ou fazer um dente.
+
+## Cooktop à esquerda (27/12, opção `cook:'esq'`, sem orçamento)
+
+- Balcão "Gavetas e cooktop" espelhado (`cookEsq`): cooktop de 82,6 a 137,6 cm, gavetas à direita. Nos aéreos, o do depurador (81) encosta no canto e o das gavetas (37,4) na coluna, com a porta girando do outro lado.
+- O armário do depurador passa a ter os mesmos 70 de altura e uma chapa de baixo só vai do canto à coluna: saem a lateral do depurador e a chapa em cima dele. 205 peças. Depurador a 61,7 do granito; a porta do canto passa por cima dele.
+- `cook:'dir'` continua igual ao serviço 24904184. O teste roda as duas.

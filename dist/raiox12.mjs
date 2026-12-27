@@ -4,7 +4,7 @@
 // canto: o balcão da pia vai até o canto. fundos: fundo também no porta-pano e nos temperos. Sem os dois, é o serviço como foi orçado.
 // emL: temperos de 20 no lugar do porta-pano, na ponta da pia (que perde 5 cm), e 4 gavetas; o armário do canto ganha duas portas de 39,5 (cabem abertas antes da geladeira) e um fechamento até a parede.
 const E=1.8,CH=15,H=70;
-export function modelo({canto=false,fundos=false,folgas=false,emL=false}={}){
+export function modelo({canto=false,fundos=false,folgas=false,emL=false,cookEsq=false}={}){
  const J=folgas?.2:0,WC=folgas?95:96.5; // J = folga total na largura
  const pecas=[],ferr=[];
  // Local de cada módulo: u = largura, y = altura, w = profundidade a partir da parede.
@@ -51,15 +51,17 @@ export function modelo({canto=false,fundos=false,folgas=false,emL=false}={}){
   return {p,cx,cil,porta,prateleira,caixa,gaveta};
  }
  {const m=modulo('Gavetas e cooktop',fundo(62),125);m.caixa(true);
-  m.p('Divisória',664,513.3,43.8,CH+E,3.67,E,66.4,51.33);
+  const M=(u,a)=>cookEsq?125-u-a:u; // cookEsq: o mesmo balcão espelhado, com o cooktop do lado do canto da pia
+  m.p('Divisória',664,513.3,M(43.8,E),CH+E,3.67,E,66.4,51.33);
   for(let i=0,q=emL?4:3,v=69.7/q;i<q;i++){const y=CH+.3+i*v,n=q-i; // v = altura de cada gaveta com o vão
-   m.gaveta(n,E,43.8,y+2.2,v-4.5,49.83,v-5,37.2,47.73,45);
-   m.p('Frente gaveta '+n,(v-3.8)*10,442.5,.3,y,55,44.25,v-3.8,E,'frente');m.cx('puxador',.3,y+v-3.8,55,44.25,3.4,E)}
-  m.prateleira('Prateleira',45.6,77.6,CH+34);
+   m.gaveta(n,M(E,42),M(E,42)+42,y+2.2,v-4.5,49.83,v-5,37.2,47.73,45);
+   m.p('Frente gaveta '+n,(v-3.8)*10,442.5,M(.3,44.25),y,55,44.25,v-3.8,E,'frente');m.cx('puxador',M(.3,44.25),y+v-3.8,55,44.25,3.4,E)}
+  m.prateleira('Prateleira',M(45.6,77.6),77.6,CH+34);
   if(emL){ // montante atrás do encontro das portas: segura a frente do cooktop e, com a cantoneira do fundo, o meio da prateleira
-   m.p('Montante central',664,70,83.9,CH+E,48,E,66.4,7,'frente');for(const y of [CH+1.75,CH+H-1.75])for(const w of [49.8,53.2])m.cil('parafuso',.4,3.5,'y',84.8,y,w);
-   for(const w of [3.67,46.8])m.cx('cantoneira',84.05,CH+32.5,w,1.5,1.5,1.2)}
-  m.porta('Porta direita',39.775,44.9,'a');m.porta('Porta esquerda',39.775,84.925,'b')}
+   m.p('Montante central',664,70,M(83.9,E),CH+E,48,E,66.4,7,'frente');for(const y of [CH+1.75,CH+H-1.75])for(const w of [49.8,53.2])m.cil('parafuso',.4,3.5,'y',M(84.8,0),y,w);
+   for(const w of [3.67,46.8])m.cx('cantoneira',M(84.05,1.5),CH+32.5,w,1.5,1.5,1.2)}
+  if(cookEsq){m.porta('Porta direita',39.775,.3,'a');m.porta('Porta esquerda',39.775,40.325,'b')}
+  else{m.porta('Porta direita',39.775,44.9,'a');m.porta('Porta esquerda',39.775,84.925,'b')}}
  {const k=canto?62:0,LP=emL?85:90,VP=(LP-.9)/2,meio=k+LP/2,m=modulo('Pia',esq(62-k),LP+k);m.caixa(true,true);
   if(folgas){ // janela de 30 × 30 no fundo, em volta do esgoto (102 do canto, 48 do chão, medido com trena), com tampa parafusada por dentro
    pecas.find(p=>p.mod==='Pia'&&p.nome==='Fundo').janela=[1.85,33,87,E,30,30];m.p('Tampa da janela',360,360,22+k,30,3.65,36,36,E);pecas.at(-1).cano=[48,102,3];m.cil('furo',6,1.8,'w',40+k,48,4.55)}
