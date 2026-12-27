@@ -233,7 +233,7 @@ function usinagem(p){
 // Formato: apis.cortecloud.com.br/docs/en/guias/importacao-json
 export const arquivo=m=>({parts:m.pecas.map(p=>{
  const lado=k=>p.fita.split(' ').includes(k)?`fita ${p.mat}`:null;
- return {quantity:1,c:p.C,l:p.L,function:p.funcao,complement:m.nome,c1:lado('C1'),c2:lado('C2'),l1:lado('L1'),l2:lado('L2'),material:`${p.mat} ${p.esp}`,machining:usinagem(p)};
+ return {quantity:p.q||1,c:p.C,l:p.L,function:p.funcao,complement:m.nome,c1:lado('C1'),c2:lado('C2'),l1:lado('L1'),l2:lado('L2'),material:`${p.mat} ${p.esp}`,machining:usinagem(p)};
 })});
 
 function etapasCanto(m){

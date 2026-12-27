@@ -2,6 +2,7 @@
 // Medidas em cm no ambiente (x = parede do fundo, z = laterais, y = altura) e em mm nas peças.
 // Os aéreos são projeto nosso, com as regras de furação lidas nos balcões do Corte Cloud.
 import {modelo as balcoes} from './raiox12.mjs?v=10';
+import {arquivo} from './marcenaria-modulo.mjs?v=m4';
 const E=1.8,F6=.6,D=32,DC=45,X=[1,0,0],Y=[0,1,0],Z=[0,0,1],neg=v=>v.map(n=>-n||0);
 export const PADRAO={y0:165,H:70,yn:118,t:18,cor:'frape',teto:270,gel:180,canto:'movel'};
 export const CAMPOS={y0:['Do chão até os aéreos',130,180],H:['Altura dos aéreos',60,85],yn:['Do chão até o micro-ondas',115,150],gel:['Altura da geladeira',140,200],teto:['Do chão ao friso do teto',215,340]};
@@ -116,7 +117,8 @@ export function cozinha(cfg={}){
   q('Travessa de fixação',I,10,B(0,h-E-10,0,I,10,E));q('Travessa de reforço',I,9,B(0,E,0,I,9,E));
   q('Fundo',h-2.2,I-1.15,B(1.85,1.1,1.85,I-1.15,h-2.2,F6),{esp:6,mat:'fundo'});
   // Na parede da pia, igual aos outros: fundo de 6 mm recuado e vão de 18 mm atrás. Dois reforços em pé ligam base e tampo: um no canto, outro em cima da emenda.
-  q('Fundo do lado da pia',h-2.2,K-1.75,B(1.85,1.1,2.45,F6,h-2.2,K-1.75),{esp:6,mat:'fundo',...fx});
+  q('Fundo do lado da pia',h-2.2,K+.7-D,B(1.85,1.1,D,F6,h-2.2,K+.7-D),{esp:6,mat:'fundo',...fx}); // a central só faz um rasgo por peça, no comprimento: no trecho da base que corre pelo fundo, o de 6 mm vai sem rasgo, preso nos reforços
+  q('Fundo do canto',h-2*E,D-2.45,B(1.85,E,2.45,F6,h-2*E,D-2.45),{esp:6,mat:'fundo',...fx});
   q('Reforço do canto',h-2*E,8,B(0,E,E,E,h-2*E,8),fx);q('Reforço da emenda',h-2*E,10,B(0,E,D-5,E,h-2*E,10),fx);q('Travessa de fixação do lado',K-D-5,10,B(0,h-E-10,D+5,E,10,K-D-5),fx);
   q('Lateral esquerda',h,D,B(0,0,K,D,h,E),fx);
   q('Prateleira',I-2.65,P,B(2.65,h/2,2.65,I-2.65,E,P));q('Prateleira y',K-zp,P,B(2.65,h/2,zp,P,E,K-zp),fx);
@@ -329,7 +331,7 @@ function detalha(m){
     else if(dirV){const l2=y<p.C/2;f.tipo==='parafuso'?furo(p,x,l2?0:p.C,3,15,'parafuso topo',l2?'L2':'L1'):f.tipo==='cavilha'&&furo(p,x,l2?0:p.C,8,20,'cavilha',l2?'L2':'L1')}
    }else if(f.tipo==='cantoneira'||f.tipo==='trilho'){
     const c=centro(f.box),t=p.pos.N.findIndex(Boolean),d=Math.min(Math.abs(p.box[t]-f.box[t]-f.box[t+3]),Math.abs(p.box[t]+p.box[t+3]-f.box[t]));
-    if(d>.12||[0,1,2].some(i=>i!==t&&(c[i]<p.box[i]||c[i]>p.box[i]+p.box[i+3])))continue;
+    if(p.esp<10||d>.12||[0,1,2].some(i=>i!==t&&(c[i]<p.box[i]||c[i]>p.box[i]+p.box[i+3])))continue;
     const face=p.loc(c)[2]<0?'int':'ext',[x,y]=p.loc(c);
     if(f.tipo==='cantoneira')furo(p,x,y,3,10,'cantoneira',face);
     else if(/^(Lateral|Divisória)/.test(p.nome)){const g=/gaveta/.test(p.nome),comp=Math.round(Math.max(f.box[3],f.box[5]));
@@ -382,7 +384,7 @@ export function totais(m,grupos){
  const ps=m.pecas.filter(p=>grupos.includes(p.grupo)),mat={},fer={},fita={};let larga=0;
  for(const p of ps){const k=material(p,m.cfg);(mat[k]??=[]).push(p);const q=k.replace(/ \d+ mm/,''),borda=b=>(b[0]==='C'?p.C:p.L)/1000;
   for(const b of p.fita.split(' ').filter(Boolean))fita[q]=(fita[q]||0)+borda(b);for(const b of (p.larga||'').split(' ').filter(Boolean))larga+=borda(b)}
- const N={parafuso:'Parafuso 4,0×35',longo:'Parafuso 4,0×35',cavilha:'Cavilha 8×30',cantoneira:'Cantoneira 2 furos',moldura:'Parafuso 4,0×30, moldura e união',uniao:'Parafuso 4,0×30, moldura e união',m50:'Parafuso 4,0×50, moldura de 36',parede:'Parafuso 6×90 com bucha 10',bucha8:'Parafuso 5×50 com bucha 8',minifix:'Minifix completo',pistao:'Pistão a gás'};
+ const N={parafuso:'Parafuso 4,0×35',longo:'Parafuso 4,0×35',cavilha:'Cavilha 8×30',cantoneira:'Cantoneira 2 furos',moldura:'Parafuso 4,0×30, moldura e união',uniao:'Parafuso 4,0×30, moldura e união',m50:'Parafuso 4,0×50, moldura de 36',parede:'Parafuso 6×90 com bucha 10',bucha8:'Parafuso 5×50 com bucha 8',minifix:'Minifix de haste dupla, com 2 tambores',pistao:'Pistão a gás'};
  for(const f of m.ferr.filter(f=>grupos.includes(f.grupo))){
   if(f.tipo==='dobradica'&&f.comp){const n=f.mod==='Aéreo do canto'?'Dobradiça 35 mm de 155° ou 165°, canto':'Dobradiça 35 mm';fer[n]=(fer[n]||0)+1}
   else if(f.tipo==='puxador')fer['Puxador perfil, metros']=(fer['Puxador perfil, metros']||0)+Math.max(f.box[3],f.box[5])/100;
@@ -391,4 +393,12 @@ export function totais(m,grupos){
  }
  if(grupos.includes('moldura'))for(const e of EXTRAS)for(let i=0;i<e.q;i++){const k=material(e,m.cfg),q=k.replace(/ \d+ mm/,'');(mat[k]??=[]).push(e);if(e.fita)fita[q]=(fita[q]||0)+e.C/1000}
  return {n:ps.length+(grupos.includes('moldura')?EXTRAS.reduce((a,e)=>a+e.q,0):0),mat:Object.fromEntries(Object.entries(mat).map(([k,v])=>[k,chapas(v)])),fer,fita,larga};
+}
+
+// Peças de um pedido no formato do Corte Cloud (Importar peças > Carregar arquivo Cortecloud). q = 'balcoes' ou 'aereos'.
+export function paraCentral(m,q){
+ const mat=p=>material(p,m.cfg).replace(/ \d+ mm/,'').toLowerCase();
+ const parts=m.mods.filter(x=>(x.grupo==='balcao')===(q==='balcoes')).flatMap(x=>arquivo({nome:x.nome,pecas:m.pecas.filter(p=>p.mod===x.chave).map(p=>({...p,funcao:p.nome,mat:mat(p),furos:p.manual?[]:p.furos.filter(f=>f.tipo!=='passagem')}))}).parts);
+ if(q!=='balcoes')parts.push(...arquivo({nome:'Extras da sobra',pecas:EXTRAS.map(e=>({...e,funcao:e.nome,mat:mat(e),furos:[],rasgos:[]}))}).parts);
+ return {parts};
 }

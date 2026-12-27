@@ -1,4 +1,4 @@
-import {balcao,gaveteiro,canto,aberturas,compra,ALCA,etapas,totais,arquivo,nome} from './marcenaria-modulo.mjs?v=m3';
+import {balcao,gaveteiro,canto,aberturas,compra,ALCA,etapas,totais,arquivo,nome} from './marcenaria-modulo.mjs?v=m4';
 import {cpuView} from "./cpu-view.mjs";
 
 const CHAVE='traco-marcenaria-v1',menu=document.querySelector('.project-links');
