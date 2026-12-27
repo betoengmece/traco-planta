@@ -100,6 +100,11 @@ Temperos na ponta da pia e 4 gavetas (26/12/2026), ainda no `emL`. Balcões: 79 
 - Quatro gavetas iguais, frente de 13,6 cm. Por dentro: 35,7 × 46,2 cm, laterais com 9,6 cm úteis.
 - `LUGAR(comCanto)` diz onde começa cada balcão; os pés saem dela.
 
+## Canto dos aéreos e moldura (26/12/2026, depois dos orçamentos)
+
+- O aéreo do canto se comunica com o da pia 1: janela de 19 × 56 cm na lateral vizinha, cortada em casa (sobram 6 cm atrás, 7 na frente, 6 embaixo e 8 em cima), e três peças brancas de 80 mm fecham os 8 cm entre eles (700, 302 e 302). Ainda sem preço.
+- A moldura fica: é ela que dá o alinhamento dos aéreos. Não propor tirar. Ideia do usuário, em estudo: prender a moldura na parede primeiro, encaixar os armários e só então pôr as buchas deles. Falta dar folga: hoje armário e moldura têm a mesma medida.
+
 ## Orçamentos atuais (Modullar, 26/12/2026, nenhum autorizado)
 
 - 24903047, balcões com o montante: R$ 3.369,98 (material 2.008,40, serviço 1.361,58). 82 peças, 1 chapa frapê e 3 brancas.

@@ -116,6 +116,14 @@ export function cozinha(cfg={}){
  const pon=movel('Aéreo da ponta',fundo(XP,y0),WP,H,D,[7,WP-7]);pon.prateleira();pon.porta('esquerda',WP-.6,.3,false);
  // 4. parede da pia: furos longe da torneira, da tomada e do rejunte
  const L=(167-t-R)/2,furosPia=[[45,68,85],[120,140,157.5]],pia=[0,1].map(i=>{const z0=R+i*L,m=movel('Aéreo da pia '+(i+1),esq(z0,y0),L,H,D,furosPia[i].map(z=>z-z0));m.prateleira();duas(m);return m});
+ // Passagem do canto: a frente do aéreo do canto já é aberta atrás da régua. A lateral vizinha ganha uma janela e três peças fecham os 8 cm entre os dois móveis.
+ {const a1='Aéreo da pia 1',v=R-D,p1=pecas.find(p=>p.mod===a1&&/^Lateral/.test(p.nome)&&p.box[2]<R+.1),pp=(nome,C,box)=>pecas.push({mod:a1,grupo:'aereo',nome,C:r1(C),L:80,esp:18,box,mat:'caixa',manual:false});
+  p1.janela=[6,y0+6,R,19,H-14,E];
+  pp('Passagem, costas',H*10,[0,y0,D,E,H,v]);pp('Passagem, piso',(D-E)*10,[E,y0,D,D-E,E,v]);pp('Passagem, teto',(D-E)*10,[E,y1-E,D,D-E,E,v]);
+  for(const f of [.22,.5,.78]){obra(a1,'aereo','longo',3.5,[.9,y0+H*f,R+E],neg(Z));ferr.at(-1).banca=true}
+  for(const y of [y0+E/2,y1-E/2]){obra(a1,'aereo','longo',3.5,[0,y,D+v/2],X);ferr.at(-1).banca=true}
+  for(const y of [y0+E,y1-E-1.5])canton(a1,'aereo',[27.5,y,R-1.5,1.2,1.5,1.5]);
+  for(const f of ferr)if(f.mod===a1&&f.tipo==='cantoneira'&&!f.obra&&f.box[2]<R+4&&f.box[0]>5&&f.box[0]<8)f.box[0]=3.6} // apoio de trás da prateleira sai da frente da janela
  // 5. em cima da geladeira, com 8 cm de folga: fundo, por isso 4 buchas
  const HG=r1(Math.min(45,Math.max(25,y1-t-c.gel-8.2))),yg=y1-HG,gel=movel('Aéreo da geladeira',dir(83+t,yg),82-2*t,HG,DC,[6,28,54,76-2*t+1.6]);duas(gel);
  // ---- réguas de canto e de parede
@@ -193,7 +201,7 @@ export const JUNTO=[
  ['Aéreo do depurador','Suba com a chapa de baixo já parafusada e a passagem de 5 cm do cabo aberta com serra-copo.',[[p=>semPorta(deMod('Aéreo do depurador'))(p)||comeca('Moldura do fundo','Chapa em cima do depurador')(p),'f']]],
  ['Coluna do micro-ondas','Monte inteira no chão, com a moldura. Suba em duas pessoas e prenda também por dentro do vizinho.',[[p=>semPorta(deMod('Coluna do micro-ondas'))(p)||p.mod==='Moldura da coluna','f']]],
  ['Aéreo da ponta','Suba com o apoio da régua já parafusado. Prenda também na lateral da coluna, por dentro.',[[p=>semPorta(deMod('Aéreo da ponta'))(p)||p.nome==='Apoio da régua da parede','f']]],
- ['Aéreos da pia','Primeiro o do canto. O segundo sobe com a lateral da moldura. Una os dois antes de apertar na parede.',[[semPorta(deMod('Aéreo da pia 1')),'f'],[p=>semPorta(deMod('Aéreo da pia 2'))(p)||comeca('Moldura da pia','Lateral da porta')(p),'f']]],
+ ['Aéreos da pia','Primeiro o do canto, já com a janela da lateral cortada e as três peças da passagem parafusadas. O segundo sobe com a lateral da moldura. Una os dois antes de apertar na parede.',[[semPorta(deMod('Aéreo da pia 1')),'f'],[p=>semPorta(deMod('Aéreo da pia 2'))(p)||comeca('Moldura da pia','Lateral da porta')(p),'f']]],
  ['Aéreo da geladeira','Monte no chão, com a moldura, e suba em duas pessoas. É fundo e puxa mais o parafuso: use as 4 buchas.',[[p=>semPorta(deMod('Aéreo da geladeira'))(p)||p.mod==='Moldura da geladeira','f']]],
  ['Réguas dos aéreos','As duas do canto, juntas em L, se prendem pelo batente, por dentro. A da parede é aparada no vão e colada.',[[comeca('Réguas dos aéreos','Régua do canto'),'d'],[comeca('Réguas dos aéreos','Régua da parede'),'f']]],
  ['Moldura','Chapas de cima parafusadas por cima, onde ninguém vê. As de baixo, por dentro, sem as prateleiras.',[[p=>/^Moldura d[oa] (fundo|pia)$/.test(p.mod)&&/^Chapa de cima/.test(p.nome),'c'],[p=>/^Moldura d[oa] (fundo|pia)$/.test(p.mod)&&/^Chapa de baixo/.test(p.nome),'b']]],
