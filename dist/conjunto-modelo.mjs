@@ -1,7 +1,7 @@
 // Cozinha completa da Casa Adalberto: balcões do serviço 24891055, com o da pia esticado até o canto, + aéreos com moldura (tamponamento).
 // Medidas em cm no ambiente (x = parede do fundo, z = laterais, y = altura) e em mm nas peças.
 // Os aéreos são projeto nosso, com as regras de furação lidas nos balcões do Corte Cloud.
-import {modelo as balcoes} from './raiox12.mjs?v=20';
+import {modelo as balcoes} from './raiox12.mjs?v=21';
 import {arquivo} from './marcenaria-modulo.mjs?v=m4';
 const E=1.8,F6=.6,D=32,DC=45,X=[1,0,0],Y=[0,1,0],Z=[0,0,1],neg=v=>v.map(n=>-n||0);
 export const PADRAO={y0:165,H:70,yn:118,t:18,cor:'frape',teto:270,gel:180,canto:'movel',cook:'dir',bal:'reto'}; // bal 'L' = canto de baixo aberto pelos dois lados (só com cook 'esq' e canto 'movel'). // cook: 'dir' = como orçado; 'esq' = cooktop e depurador do lado do canto da pia, gavetas à direita
@@ -69,10 +69,10 @@ export function cozinha(cfg={}){
  for(const y of [35,50,62])solto('Canto',PF,[265.1,y,54.1],X,1); // montante no apoio do fechamento, longe dos calços das dobradiças
  if(BL){ // coluna da quina: a faixa da pia no topo da do cooktop, por dentro do canto. As duas ripas do canto, uma de cada caixa, viram uma viga de 36 × 50 da coluna à parede, embaixo da emenda das prateleiras. A do piso já vai na pia
   for(const y of [24,38,76])solto('Pia',PF,[53.2,y,54.1],X);
-  for(const y of [30.7,33.3])solto('Pia',PF,[55,y,59.1],neg(X),1);for(const y of [45.2,47.8])solto('Gavetas e cooktop',PF,[55.9,y,55],neg(Z),1);
-  solto('Pia',PF,[42,36.3,59.1],neg(Y));
-  for(const z of [13,27,41]){solto('Pia',3,[53.2,16.8,z],neg(Y),1);solto('Pia',3,[57,16.8,z],neg(Y))}
-  for(const z of [10,28,46])solto('Pia',3,[53.2,46.5,z],X);for(const y of [45.2,47.8])solto('Pia',PF,[54.1,y,0],Z,1);for(const z of [16,38]){solto('Pia',PF,[54.1,50.8,z],neg(Y),1);solto('Gavetas e cooktop',PF,[55.9,50.8,z],neg(Y),1)}
+  // ripas e prateleiras: cantoneiras por baixo e por trás da coluna, sem parafuso à vista (em raiox12)
+  
+  for(const z of [13,27,41])solto('Pia',3,[53.2,13.2,z],Y,1); // por baixo, na bancada; a base do cooktop só pousa nela
+  for(const z of [10,28,46])solto('Pia',3,[53.2,46.5,z],X);for(const y of [45.2,47.8])solto('Pia',PF,[54.1,y,0],Z,1);
   for(const y of [77.5,82.5])solto('Gavetas e cooktop',3,[60,y,0],Z,1)} // travessa de trás no fundo, na ponta sem lateral
  for(const y of [24,45,76])if(comCanto&&!BL){solto('Réguas',PF,[53.2,y,5.9],X,1);solto('Réguas',PF,[63.8,y+3,5.9],neg(X))} // calço do vão: primeiro por dentro da pia, na bancada; depois pelo gaveteiro, sem as gavetas
  for(const y of [24,50,76]){solto('Canto',3,[270.3,y,53.2],Z);if(BL)continue;solto('Réguas',PF,[55.9,y,55],Z,1);
@@ -119,7 +119,7 @@ export function cozinha(cfg={}){
    // ripa em pé sob a borda da frente da prateleira, para vão de uns 62: presa pelas laterais, por fora, e pela prateleira, por cima
    ripa(y=h/2,recuo=1){const w0=2.65+A-.6-recuo-E,w=w0+E/2;p('Ripa da frente',I*10,50,E,y-5,w0,I,5,E);pecas.at(-1).frente=neg(Y);
     const ob=(u,yy,dd)=>{obra(nome,'aereo','longo',PF,pt(u,yy,w),dd);ferr.at(-1).banca=true};
-    for(const q of [3,.9]){ob(0,y-q,loc.v(1,0,0));ob(W,y-q,loc.v(-1,0,0))}for(const u of [.12,.37,.63,.88])ob(E+I*u,y+E,neg(Y))}};
+    for(const q of [3,.9]){ob(0,y-q,loc.v(1,0,0));ob(W,y-q,loc.v(-1,0,0))}if(BL)for(const u of [.25,.75]){cx('cantoneira',E+I*u,y-1.5,w0-1.2,1.5,1.5,1.2);ferr.at(-1).obra=true}else for(const u of [.12,.37,.63,.88])ob(E+I*u,y+E,neg(Y))}};
  }
  const nome2=l=>l.esp?['esquerda','direita']:['direita','esquerda'];
  const duas=m=>{const w=m.W/2-.45,[a,z]=nome2(m.loc);m.porta(a,w,.3,true);m.porta(z,w,m.W/2+.15,false)};
@@ -162,7 +162,7 @@ export function cozinha(cfg={}){
   // Ripa em pé sob a emenda das prateleiras: vai do reforço da emenda à lateral e tira a barriga do bico de dentro do L, que não tem apoio.
   if(cookE){const w=zp-E/2,yr=y0+h/2;q('Ripa da prateleira',I-2.45,5,B(2.45,h/2-5,zp-E,I-2.45,5,E),{frente:neg(Y)});
    for(const y of [yr-4.1,yr-2]){obra(cq,'aereo','longo',PF,[xL,y,w],neg(X));ferr.at(-1).banca=true;obra(cq,'aereo','m50',5,[0,y,w],X);ferr.at(-1).banca=true}
-   for(const x of [15,30,45,60]){obra(cq,'aereo','longo',PF,[x,yr+E,w],neg(Y));ferr.at(-1).banca=true}}
+   if(BL)for(const x of [15,34,53]){ct(x,zp-E-1.2);ferr.at(-1).obra=true}else for(const x of [15,30,45,60]){obra(cq,'aereo','longo',PF,[x,yr+E,w],neg(Y));ferr.at(-1).banca=true}}
   for(const x of [8,xL/2,xL-8])obra(cq,'aereo','parede',9,[x,y0+h-E-5,2.5],neg(Z),.6);for(const z of [40,61])obra(cq,'aereo','parede',9,[2.5,y0+h-E-5,z],neg(X),.6);
   sarrafo(cq,fundo(0,y0),2.3,I-2.8,h,[8,xL/2,xL-8]);sarrafo(cq+', lado da pia',esq(0,y0),D+7,K-D-7.5,h,[D+11,61]);
   const C=h*10-41,y=h-.3-C/10,wa=xL-.3-PT,wb=zL-.3-PT,pux=b=>ferr.push({mod:cq,grupo:'aereo',tipo:'puxador',box:b});
@@ -261,8 +261,8 @@ const comeca=(mod,...ns)=>p=>p.mod===mod&&ns.some(n=>p.nome.startsWith(n));
 export const JUNTO=[
  ['Confira a parede','Risque o nível nas três paredes. Marque o cano da torneira e o fio da tomada: ali não se fura.',[]],
  ['Balcão da pia',m=>m.med.BL?'É o primeiro, encostado no canto, sem as portas. Leve já com a ripa do piso parafusada embaixo da base, sobrando 3,5 cm para fora: é nela que o balcão do cooktop pousa. Nivele nos 7 pés, com duas pessoas: um fica embaixo da coluna da quina e outro embaixo do montante. Parafuse os dois por baixo antes de pôr esses pés: eles cobrem os parafusos.':m.med.comCanto?'É o primeiro, encostado no canto: depois das gavetas ele não entra. Leve já com o calço do vão parafusado, por dentro do armário do canto. Nivele nos 7 pés, com duas pessoas: um fica embaixo de cada montante, porque é por ali que o peso da pedra desce. Parafuse os montantes por baixo antes de pôr esses pés: eles cobrem os parafusos.':'É o primeiro. Nivele nos pés: o resto se alinha por ele.',[[p=>p.mod==='Pia'&&!(ePorta(p)&&p.canto2)||p.nome==='Calço do vão','f']]],
- ['Balcões do fundo',m=>m.med.BL?'O do cooktop, sem as portas, encosta de frente no da pia: não sobra vão, por isso o canto tem que estar no esquadro. A base pousa na ripa do piso e se parafusa por cima, 3 de cada lado. Na quina, 3 parafusos postos por dentro do canto passam pela faixa da pia e entram no topo da faixa dele. As duas ripas do canto se encostam: 3 parafusos de 30, por dentro, fazem delas uma viga só. A prateleira de 912 entra na bancada, antes da coluna e do montante. Por último, o canto da geladeira. São 7 e 6 pés, com um embaixo de cada montante e dois embaixo de cada divisória.':'Gavetas e cooktop, depois o canto da geladeira. '+(m.med.cookE?'Por dentro do armário do cooktop':'Sem as gavetas')+', parafuse a lateral no calço do vão: é o que prende este lado ao da pia. Nivele nos pés e una, alinhados na frente. Cada um leva dois pés embaixo da divisória, e o do cooktop mais um na frente, embaixo do montante: é por ali que o peso da pedra desce. São 7 e 6. Ponha a prateleira antes do montante, e parafuse divisórias e montante por baixo antes desses pés.',[[p=>deMod('Gavetas e cooktop','Canto')(p)&&!p.canto2,'f']]],
- ['Temperos e réguas',m=>m.med.BL?'Temperos na ponta da pia e as quatro portas dos dois balcões. Nas duas do canto, dobradiça de 155° ou 165°. Não há réguas: a coluna da quina já fecha o encontro.':'Temperos na ponta da pia. As réguas descem por cima, já juntas em L, e se prendem '+(m.med.comCanto?'por dentro do armário do canto.':'com cantoneiras por dentro do canto. Depois do granito não há acesso.'),[[deMod('Temperos'),'f'],[p=>p.canto2,'f'],[deMod('Réguas'),'c']]],
+ ['Balcões do fundo',m=>m.med.BL?'O do cooktop, sem as portas, encosta de frente no da pia: não sobra vão, por isso o canto tem que estar no esquadro. A base pousa na ripa do piso e não precisa de parafuso. Na quina, 3 parafusos postos por dentro do canto passam pela faixa da pia e entram no topo da faixa dele. As duas ripas do canto se encostam: 3 parafusos de 30, por dentro, fazem delas uma viga só. A prateleira de 912 entra na bancada, antes da coluna e do montante. Por último, o canto da geladeira. São 7 e 6 pés, com um embaixo de cada montante e dois embaixo de cada divisória.':'Gavetas e cooktop, depois o canto da geladeira. '+(m.med.cookE?'Por dentro do armário do cooktop':'Sem as gavetas')+', parafuse a lateral no calço do vão: é o que prende este lado ao da pia. Nivele nos pés e una, alinhados na frente. Cada um leva dois pés embaixo da divisória, e o do cooktop mais um na frente, embaixo do montante: é por ali que o peso da pedra desce. São 7 e 6. Ponha a prateleira antes do montante, e parafuse divisórias e montante por baixo antes desses pés.',[[p=>deMod('Gavetas e cooktop','Canto')(p)&&!p.canto2,'f']]],
+ ['Temperos e réguas',m=>m.med.BL?'Temperos na ponta da pia e as quatro portas dos dois balcões. A lateral de fora dos temperos não leva parafuso, porque fica à vista: cavilhas com cola, sargento até secar e cinco cantoneiras por dentro. Nas duas do canto, dobradiça de 155° ou 165°. Não há réguas: a coluna da quina já fecha o encontro.':'Temperos na ponta da pia. As réguas descem por cima, já juntas em L, e se prendem '+(m.med.comCanto?'por dentro do armário do canto.':'com cantoneiras por dentro do canto. Depois do granito não há acesso.'),[[deMod('Temperos'),'f'],[p=>p.canto2,'f'],[deMod('Réguas'),'c']]],
  ['Granito',m=>(m.med.comCanto?'Só com os balcões nivelados e unidos. No canto a pedra já fica apoiada.':'Antes, prenda um sarrafo na parede do canto vazio, de 62 × 62 cm, para apoiar a pedra.')+' Frontão até 6 cm, por causa da torneira.',[],'granito'],
  ['Sarrafos',m=>'Risque uma linha de nível só, a '+num(m.med.linha)+' cm do chão ('+num(m.med.linha-GRANITO)+' do granito): é a borda de cima de todos. Cada um são duas tiras de 6 mm, coladas na véspera, com a cabeça do parafuso embutida. Ficam para sempre, dentro do vão de trás, que tem 18 mm: sobram 6 para a parede torta.',[[p=>p.mod==='Sarrafos dos aéreos','f']]],
  ['Aéreo do canto','É o primeiro, em duas pessoas. A travessa de trás pousa no sarrafo e segura o peso enquanto você aperta as buchas nas duas paredes. Confira o prumo e o esquadro: todos os outros seguem este.',[[semPorta(deMod('Aéreo do canto')),'d']]],
