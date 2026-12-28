@@ -1,5 +1,5 @@
 // Tela "Cozinha completa": a cozinha da Casa Adalberto inteira, balcões + aéreos + moldura, peça por peça.
-import {cozinha,totais,material,EXTRAS,paraCentral,num,parafusos,PADRAO,YN,Y0,HOOD,CAMPOS,JUNTO,PONTOS,TOMADAS,PROIBIDO,PROIBIDOF,PROIBIDOG,RODAPE,GRANITO,PEDRA,LUGAR,USA,pes,pesDe} from './conjunto-modelo.mjs?v=50';
+import {cozinha,totais,material,EXTRAS,paraCentral,num,parafusos,PADRAO,YN,Y0,HOOD,CAMPOS,JUNTO,PONTOS,TOMADAS,PROIBIDO,PROIBIDOF,PROIBIDOG,RODAPE,GRANITO,PEDRA,LUGAR,USA,pes,pesDe} from './conjunto-modelo.mjs?v=51';
 import {cpuView} from './cpu-view.mjs';
 import {expostos,abas} from './parafusos-vista.mjs?v=4';
 
@@ -283,7 +283,7 @@ const botoes=()=>{
   ['tubos','Os três tubos na parede do fundo','Dois ficam a 129 e 161,5 cm do canto e 119 do chão, atrás ou perto do cooktop; o outro, a 210 e 105. Descubra o que são antes do granito. Por isso não há parafuso de parede entre 121 e 170 cm.'],
   ['canaleta','A canaleta da tomada da direita',m.med.cookE?`Peça ao eletricista para cortar a canaleta em ${num(m.med.yn-6)} cm do chão. Dali ela vira para a esquerda, encostada embaixo do nicho, por uns 15 cm, e sobe pelo vão de 6 × 1,8 cm no canto direito do piso. Use canaleta de 20 × 10 mm. A tomada nova fica em cima do micro-ondas, a uns ${num(m.med.yn+36)} do chão, deitada. Faça depois de pôr a coluna no lugar.`:'Ela sobe até 181 cm e o aéreo da ponta começa em 163. Peça ao eletricista para encurtar ou embutir. Se ficar, faça um dente de uns 3 × 2 cm atrás, na chapa da moldura e na base do armário, a 259,5 cm do canto.'],
   ['gas','Ponto de gás','O manual do Atlas não deixa a mangueira encostar em gaveta nem passar por onde se guardam coisas. Deixe o ponto pronto antes do granito.'],
-  ['modelos','Modelos da cuba, do cooktop e do depurador','A cuba já está definida: 56 × 34 × 17 cm, de embutir por baixo, e a pedra tem 58 de fundo. Centro da cuba a 95,5 cm do canto e a 25,5 da parede da pia, na direção da torneira. Confira a medida de fora, com a aba: até 60 × 38 cabe, com 5 mm até o montante central. Faltam o cooktop e o depurador. '+(m.med.cookE?'O desenho conta com o Suggar Slim de 60 × 8,5 × 48 cm. O manual pede de 70 a 85 cm até a placa do fogão e aqui ficam '+num(m.med.yd-88.7)+': meça a altura do granito com o cooktop antes de furar a parede.':'O depurador tem que ter 80 cm de largura e até 14 de altura.')],
+  ['modelos','Modelos da cuba, do cooktop e do depurador','A cuba já está definida: 56 × 34 × 17 cm, de embutir por baixo, e a pedra tem 58 de fundo e 20 mm de espessura. Aguenta o uso normal com folga, mas ninguém pode sentar nem subir nela, principalmente na frente da cuba e do cooktop. Centro da cuba a 95,5 cm do canto e a 25,5 da parede da pia, na direção da torneira. Confira a medida de fora, com a aba: até 60 × 38 cabe, com 5 mm até o montante central. Faltam o cooktop e o depurador. '+(m.med.cookE?'O desenho conta com o Suggar Slim de 60 × 8,5 × 48 cm. O manual pede de 70 a 85 cm até a placa do fogão e aqui ficam '+num(m.med.yd-88.2)+': meça a altura do granito com o cooktop antes de furar a parede.':'O depurador tem que ter 80 cm de largura e até 14 de altura.')],
   ['micro','Micro-ondas no nicho',`O manual do Electrolux de 34 L diz que ele não é de embutir e pede 10 cm livres de cada lado e 30 em cima. Aqui sobram ${num(m.med.lat)} e ${num(m.med.sobe)}. ${m.med.abre?'A prateleira fica a 10 cm da parede para o ar subir por trás, mas isso não troca a folga do manual. ':''}Um modelo menor folga melhor. Não feche a frente do nicho.`],
   ['forno','Forno','Vai ficar em outro ambiente, fora deste projeto.'],
   ['tijolo','Tijolo maciço ou furado','Faça um furo de teste atrás de um aéreo. Se a broca cai no vazio, é furado, e a bucha comum gira.'],
@@ -332,7 +332,7 @@ const botoes=()=>{
   const alvo=m.pecas.filter(p=>daqui(p)&&(ver.portas||!porta(p))).map(p=>[dist(p.box),ret(p.box,cor[p.mat])]);
   const pux=ver.portas?m.ferr.filter(f=>f.tipo==='puxador'&&daqui(m.mods.find(x=>x.chave===f.mod))).map(f=>[dist(f.box)+.01,ret(f.box,'#c3c7cb')]):[];
   const el=m.eletros,ex=[];
-  if(prof==='z')ex.push(...(ver.granito?[[60,ret([m.med.cookX,87.5,0,55,1.5,46],'#263735')]]:[]),[49,ret(el.depurador,'#f7f7f5')],[48,ret(el.micro,'#e9ecee')+ret([el.micro[0]+3,el.micro[1]+4,0,36,22,1],'#5a656a')]);
+  if(prof==='z')ex.push(...(ver.granito?[[60,ret([m.med.cookX,87,0,55,1.5,46],'#263735')]]:[]),[49,ret(el.depurador,'#f7f7f5')],[48,ret(el.micro,'#e9ecee')+ret([el.micro[0]+3,el.micro[1]+4,0,36,22,1],'#5a656a')]);
   else if(fundoP)ex.push([80,ret(el.geladeira,'#dfe5e7')]);
   // perfil dos móveis das outras paredes, em cinza
   const perf=[],risca=(a,b,y,h,so)=>perf.push(`<rect x="${Math.min(X(a),X(b))}" y="${Yv(y+h)}" width="${Math.abs(b-a)}" height="${h}" fill="${so?'none':'url(#cRis)'}" stroke="#8b938f" stroke-width="${so?.6:.35}"${so?' stroke-dasharray="3 2"':''}/>`);
@@ -342,11 +342,11 @@ const botoes=()=>{
   const cota=(a,b,y,txt)=>{const [p,q]=[X(a),X(b)].sort((x,y)=>x-y),w=q-p,s=num(txt??b-a);return `<path d="M${p} ${y-2.5}v5M${q} ${y-2.5}v5M${p} ${y}H${q}" stroke="#205d50" stroke-width=".5" fill="none"/><text x="${(p+q)/2}" y="${y-(w<11?3.4:1.6)}" font-size="${w<11?4.6:5.6}" text-anchor="middle" fill="#203e38">${w<1?'':s}</text>`};
   const mods=(g,lim)=>m.mods.filter(x=>x.grupo===g&&(daqui(x)||x.emL&&prof!=='z'&&!fundoP)&&x.med[2]>5&&(!lim||lim(x))).map(x=>{const b=m.pecas.filter(p=>p.mod===x.chave&&/^Lateral/.test(p.nome)&&!/gaveta/.test(p.nome)).map(p=>p.box);return [Math.min(...b.map(q=>q[i])),Math.max(...b.map(q=>q[i]+q[i+3]))]}).sort((a,b)=>a[0]-b[0]);
   const fila=(l,y)=>{let p=0,o='';for(const [a,b] of l){if(a-p>.05)o+=cota(p,a,y);o+=cota(a,b,y);p=b}if(W-p>.05)o+=cota(p,W,y);return o};
-  const alt=[0,15,85,87.5,y0-t,y0,...(prof==='z'?[yc]:fundoP?[m.med.yg]:[]),y1,y1+t,T],altura=alt.slice(1).map((y,k)=>{const a=alt[k],h=y-a,ym=Yv((a+y)/2);return `<path d="M${W+9} ${Yv(a)}h5M${W+9} ${Yv(y)}h5M${W+11.5} ${Yv(a)}V${Yv(y)}" stroke="#205d50" stroke-width=".5"/>${h>1?`<text x="${W+16}" y="${ym+1.8}" font-size="${h<5?4:5.6}" fill="#203e38">${num(h)}</text>`:''}`}).join('')+
+  const alt=[0,15,85,87,y0-t,y0,...(prof==='z'?[yc]:fundoP?[m.med.yg]:[]),y1,y1+t,T],altura=alt.slice(1).map((y,k)=>{const a=alt[k],h=y-a,ym=Yv((a+y)/2);return `<path d="M${W+9} ${Yv(a)}h5M${W+9} ${Yv(y)}h5M${W+11.5} ${Yv(a)}V${Yv(y)}" stroke="#205d50" stroke-width=".5"/>${h>1?`<text x="${W+16}" y="${ym+1.8}" font-size="${h<5?4:5.6}" fill="#203e38">${num(h)}</text>`:''}`}).join('')+
    [y0,y1].map(y=>`<text x="${W+31}" y="${Yv(y)+1.8}" font-size="5" fill="#a4570c">▸ ${num(y)} do chão</text>`).join('');
   return `<svg viewBox="-8 -30 ${W+80} ${T+58}" role="img" aria-label="${titulo}, vista de frente com medidas"><defs><pattern id="cRis" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#e9ebe5"/><path d="M0 0V5" stroke="#c3c9c2" stroke-width="1"/></pattern></defs>
   <rect width="${W}" height="${T}" fill="#fffefb" stroke="#465952" stroke-width="1.2"/>${m.mods.filter(x=>x.grupo==='balcao'&&daqui(x)&&x.med[2]>5).map(x=>{const b=m.pecas.find(p=>p.mod===x.chave&&p.nome==='Base').box,a=b[i],w=b[i+3];return (x.chave==='Pia'?[...new Set(pesDe('Pia',a-1.8,w+3.6,0,55,0,m.med.BL).map(q=>q[0]))]:pes(a-1,w+2)).map(u=>ret([i===0?u:0,0,i===2?u:0,4,15,4],'#4a5557')).join('')}).join('')}${pecas}${perf.join('')}
-  ${ver.granito?`<rect y="${Yv(87.5)}" width="${W===285?285:fundoP?85:169}" ${W===285?'':`x="${sentido>0?0:W-169}"`} height="2.5" fill="#6d7471"/>`:''}
+  ${ver.granito?`<rect y="${Yv(87)}" width="${W===285?285:fundoP?85:169}" ${W===285?'':`x="${sentido>0?0:W-169}"`} height="2.5" fill="#6d7471"/>`:''}
   ${ver.furos||ver.tomadas?camada(fundoP?'Geladeira':prof==='z'?'Fundo':'Pia',X,Yv,88,T,!ver.furos):''}${fila(mods('aereo'),-14)}<text x="0" y="-23" font-size="6" font-weight="700" fill="#203e38">Aéreos</text>${fila(mods('balcao'),T+11)}<text x="0" y="${T+22}" font-size="6" font-weight="700" fill="#203e38">Balcões · total ${W}</text>${altura}</svg>`;
  }
  if(new URLSearchParams(location.search).has('conjunto'))abrir();
@@ -386,8 +386,8 @@ function criaCena(T,canvas,area,cot,toque){
   poe(g('esq'),[-5,0,0,5,TT,170],0xe9e7df);poe(g('dir'),[285,0,0,5,TT,166],0xe9e7df);
   const pe=g('pes');for(const [mod,x,z,w,d] of LUGAR(M.med.comCanto,M.med.BL)){const lado=mod==='Pia';for(const [p,q] of lado?pesDe(mod,z,d,x,w,0,M.med.BL):pesDe(mod,x,w,z,d,M.med.cookE,M.med.BL))poe(pe,[lado?q:p,0,lado?p:q,4,15,4],0x354043).userData.mod=mod}
   const gr=g('granito'),to=g('torneira'),st=0x5d6663;for(const b of PEDRA)poe(gr,b,st);
-  poe(gr,[7,87.5,66,37,.25,59],0x9aabb0);poe(gr,[8.5,87.6,67.5,34,.3,56],0x657a83);for(const b of [[0,98,95.5,5,2,2],[4,98,95.5,2,19,2],[4,116,95.5,18,2,2],[20,111,95.5,2,6,2]])poe(to,b,0xaab9bf);
-  const cx=M.med.cookX;poe(gr,[cx,87.5,4,55,1.2,46],0x202626);for(const [x,z] of [[13.5,16],[41.5,16],[13.5,37],[41.5,37]])poe(gr,[cx+x-6,88.7,z-6,12,1.4,12],0x4a5557);
+  poe(gr,[7,87,66,37,.25,59],0x9aabb0);poe(gr,[8.5,87.1,67.5,34,.3,56],0x657a83);for(const b of [[0,98,95.5,5,2,2],[4,98,95.5,2,19,2],[4,116,95.5,18,2,2],[20,111,95.5,2,6,2]])poe(to,b,0xaab9bf);
+  const cx=M.med.cookX;poe(gr,[cx,87,4,55,1.2,46],0x202626);for(const [x,z] of [[13.5,16],[41.5,16],[13.5,37],[41.5,37]])poe(gr,[cx+x-6,88.2,z-6,12,1.4,12],0x4a5557);
   const ro=g('rodape');for(const [x,z,w,d] of RODAPE)poe(ro,[x,.4,z,w,14.4,d],0xa9afb1);
   const po=g('pontos');for(const p of PONTOS.filter(p=>p.z))poe(po,[.1,p.y-2.5,p.z-2.5,.8,5,5],parseInt(p.cor.slice(1),16));for(const [a,b] of PROIBIDO)poe(po,[.05,88,a,.3,TT-88,b-a],0xffffff).material=vid(0xb3261e,.24);
   const fi=g('fios');for(const n of M.obra.novas){for(let i=1;i<n.fio.length;i++){const [a,b]=n.fio[i-1],[c,d]=n.fio[i];poe(fi,[Math.min(a,c)-1,Math.min(b,d)-1,0,Math.abs(a-c)+2,Math.abs(b-d)+2,1],0xffffff)}poe(fi,[n.canto-n.larg/2,n.chao-n.alt/2,0,n.larg,n.alt,3.5],0xffffff);for(const k of [-1.2,1.2])poe(fi,[n.canto+k-.3,n.chao-.9,3.5,.6,1.8,.15],0x354043)}
@@ -506,7 +506,7 @@ function criaCena(T,canvas,area,cot,toque){
    const a=[0,y,0],b=[0,y,0];a[iu]=mi[iu];b[iu]=mi[iu]+x.med[0];a[iw]=b[iw]=f;linha(a,b,num(x.med[0]));
    if(ult.iso){const c=[...a],d=[...a];c[1]=mi[1];d[1]=ma[1];linha(c,d,num(x.med[1]));const e=[...b],g=[...b];e[iw]=mi[iw];g[iw]=ma[iw];e[1]=g[1]=mi[1];linha(e,g,num(ma[iw]-mi[iw]))}
   }
-  if(!ult.iso&&ult.ver.aereos){const m=M.med;linha([106,87.5,59],[106,m.yn,59],num(m.yn-87.5),'#a4570c');linha([m.cookX+27.5,87.5,50],[m.cookX+27.5,m.yd,50],num(m.yd-87.5),'#a4570c');linha([60,m.y1+m.t,30],[60,M.cfg.teto,30],num(m.ft),'#a4570c')}
+  if(!ult.iso&&ult.ver.aereos){const m=M.med;linha([106,87,59],[106,m.yn,59],num(m.yn-87),'#a4570c');linha([m.cookX+27.5,87,50],[m.cookX+27.5,m.yd,50],num(m.yd-87),'#a4570c');linha([60,m.y1+m.t,30],[60,M.cfg.teto,30],num(m.ft),'#a4570c')}
   cot.setAttribute('viewBox',`0 0 ${w} ${h}`);cot.innerHTML=li+`<g fill="#fff" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="650">${tx}</g>`;
  }
  let pede=0;const logo=()=>{if(!pede)pede=requestAnimationFrame(()=>{pede=0;pinta()})};

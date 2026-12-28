@@ -39,8 +39,8 @@ export const pes=(a,c)=>c>100?[a+3,a+c/2-2,a+c-7]:[a+3,a+c-7]; // pés de 4 cm a
 export const pesDe=(mod,a,c,d0,d,esp,L)=>L&&mod==='Gavetas e cooktop'?[[2,0],[2,1],[90.3,0],[90.3,1],[c-7,0],[c-7,1],[44.4,1]].map(([u,k])=>[a+u,pes(d0,d)[k]]):mod==='Pia'&&c>100?[...[3,L?54:61,c-7].flatMap(u=>pes(d0,d).map(v=>[a+u,v])),[a+(L?99.2:(62+c)/2-2),pes(d0,d).at(-1)]]:(mod==='Gavetas e cooktop'?[a+3,esp?a+c-46.7:a+42.7,a+c-7]:[...pes(a,c),...(mod==='Canto'?[a+37.95]:[])]).flatMap(u=>pes(d0,d).map(v=>[u,v])).concat(mod==='Gavetas e cooktop'?[[esp?a+c-86.8:a+82.8,pes(d0,d).at(-1)]]:[]); // dois sob a divisória de cada balcão do fundo, por onde desce o peso da pedra; o 7º fica na frente, sob o montante do cooktop
 // Balcões e onde começam: módulo, x, z, largura e fundo na planta.
 export const LUGAR=(comCanto,L)=>[['Gavetas e cooktop',L?55:62,0,L?132:125,55],['Canto',187,0,95,55],['Pia',0,comCanto?0:62,55,comCanto?147:85],['Temperos',0,147,55,20]];
-export const PEDRA=[[0,85,0,285,2.5,58],[0,85,58,58,2.5,111]]; // bancada em L: fundo e pia
-export const GRANITO=87.5; // topo da bancada, do chão
+export const PEDRA=[[0,85,0,285,2,58],[0,85,58,58,2,111]]; // bancada em L: fundo e pia
+export const GRANITO=87; // topo da bancada, do chão: pedra de 20 mm
 
 // Lugar de cada parede: u = largura, y = altura, w = distância da parede. frente = para onde o móvel olha.
 const fundo=(x0,y0=0)=>({b:(u,y,w,a,h,c)=>[x0+u,y0+y,w,a,h,c],v:(u,y,w)=>[u,y,w],eixo:{u:'x',y:'y',w:'z'},frente:Z,esp:false});
@@ -176,7 +176,7 @@ export function cozinha(cfg={}){
  const gav=movel('Aéreo das gavetas',fundo(XG,y0),n,Hc,D,cookE?[n-15.4,n-5.9]:[7,n-12]);gav.prateleira();
  // cookE: o armário do depurador encolhe até o meio das portas cair no meio das de baixo, do cooktop e do depurador (102,2); a sobra vem para este, que ganha duas portas. A que encosta na coluna para a 90°, com limitador.
  if(cookE){duas(gav,V);pecas.find(p=>p.mod===gav.nome&&p.nome==='Porta esquerda').limite=90}else gav.porta('direita',n-.45,.15,false);
- const HD=HOOD[cookE?'esq':'dir'][1],HC=r1(Math.max(30,y1-t-HD-Math.min(Math.max(y0-t,GRANITO+70),GRANITO+80))),yk=y1-HC,HCd=cookE?Hc:HC,yc=y1-HCd,VD=WD-FL,dep=movel('Aéreo do depurador',fundo(XDn,yc),VD,HCd,D,cookE?[5.4,17,31,48]:[5,12,VD-12,VD-5]); // nada no meio: ali descem o fio da tomada e os dois tubos
+ const HD=HOOD[cookE?'esq':'dir'][1],HC=r1(Math.max(30,y1-t-HD-Math.min(Math.max(y0-t,157.5),167.5))),yk=y1-HC,HCd=cookE?Hc:HC,yc=y1-HCd,VD=WD-FL,dep=movel('Aéreo do depurador',fundo(XDn,yc),VD,HCd,D,cookE?[5.4,17,31,48]:[5,12,VD-12,VD-5]); // nada no meio: ali descem o fio da tomada e os dois tubos
  // Porta que abre para cima só quando dá para alcançá-la aberta. Se são duas, a da coluna para a 90°, com limitador.
  const sobeDep=!cookE&&HC<=44&&y1<=216;if(sobeDep)dep.basculante();else{duas(dep,V,V);if(cookE){dep.prateleira();dep.ripa()}else pecas.find(p=>p.mod===dep.nome&&p.nome==='Porta esquerda').limite=90}
  if(!cookE)dep.cil('passagem',5,E,'y',VAO-12-FL/2,E/2,8);

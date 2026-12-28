@@ -84,7 +84,7 @@ for(const cfg of [{},{t:36},{canto:'vazio'},{y0:145},{y0:145,canto:'vazio',t:36}
  }
  // 6. eletros com folga, portas com vão e fundo em todo balcão
  for(const x of m.mods.filter(x=>x.grupo!=='moldura'&&x.nome!=='Réguas do balcão'))if(!pecas.some(p=>p.mod===x.chave&&p.nome==='Fundo'))erro('sem fundo',x.nome);
- if(!m.avisos.length&&(m.med.yd-87.5<60||m.med.yd-87.5>90))erro('altura do depurador',m.med.yd);
+ if(!m.avisos.length&&(m.med.yd-87<60||m.med.yd-87>90))erro('altura do depurador',m.med.yd);
  if(m.med.VAO-80<.5)erro('vão do depurador');if(m.eletros.micro[2]<2)erro('micro-ondas encosta na parede');
  for(const p of pecas.filter(p=>/^Porta/.test(p.nome)&&p.grupo==='aereo'))for(const o of pecas.filter(o=>o!==p&&(o.mat==='moldura'||/^Régua|^Porta/.test(o.nome)))){const iw=p.fr.findIndex(Boolean),iu=iw?0:2,s=sobra(p.box,o.box);if(s[iw]<.5||s[1]<1)continue;const g=-s[iu];if(g>-.01&&g<.25)erro('folga da porta',nome(p),'|',nome(o),(g*10).toFixed(1)+' mm')}
  // 7. sarrafo: dentro do vão, com a travessa pousada nele, escondido pelo fundo e sem passar do alinhamento das outras linhas
