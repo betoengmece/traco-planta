@@ -30,7 +30,7 @@ def ke(a,b,D):  # a,b meios lados; integra numerica com polinomio de 12 termos
 nx,ny=285,169
 def dentro(x,z):
     if x>580 and z>580: return False
-    if 73<x<423 and 730<z<1180: return False
+    if 85<x<425 and 675<z<1235 and max(145-x,x-365,0)**2+max(735-z,z-1175,0)**2<=3600: return False # cuba 34 x 56, canto de raio 6
     if CK<x<CK+500 and 60<z<450: return False
     return True
 els=[(i,j) for i in range(nx) for j in range(ny) if dentro(i*h+5,j*h+5)]
@@ -73,7 +73,7 @@ def borda(x0,x1,z0,z1,l=15): # aro em volta de um recorte, onde o cooktop ou a c
     return [(x0-l,x1+l,z0-l,z0,1),(x0-l,x1+l,z1,z1+l,1),(x0-l,x0,z0,z1,1),(x1,x1+l,z0,z1,1)]
 def aro(c,kg):
     p=[2*0+(b[1]-b[0] if b[3]-b[2]<20 else b[3]-b[2]) for b in c];return [(*b[:4],kg*q/sum(p)) for b,q in zip(c,p)]
-USO=aro(borda(CK,CK+500,60,450),25)+aro(borda(73,423,730,1180),32) # cooktop com panelas cheias; cuba colada por baixo, cheia de agua
+USO=aro(borda(CK,CK+500,60,450),25)+aro(borda(85,425,675,1235),36) # cooktop com panelas cheias; cuba colada por baixo, cheia de agua
 def forca(t,cargas,ro=2700e-9):
     f=np.zeros(N)
     for i,j in els:
