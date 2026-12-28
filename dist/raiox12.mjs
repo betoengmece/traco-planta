@@ -19,7 +19,7 @@ export function modelo({canto=false,fundos=false,folgas=false,emL=false,cookEsq=
   const cil=(tipo,d,comp,eixo,u,y,w)=>{const c=loc.b(u,y,w,0,0,0);ferr.push({mod,tipo,d,comp,eixo:loc.eixo[eixo],c:c.slice(0,3)})};
   // Junta em u: s=1 a lateral fica antes da peça, s=-1 depois. face = face de fora da lateral.
   let sem=0;const junta=(t,face,s,y,w,c=PF)=>t==='S'&&s===sem?0:t==='S'?cil('parafuso',.4,c,'u',face+s*c/2,y,w):cil('cavilha',.8,3,'u',face+s*(E+.4),y,w);
-  const porta=(nome,larg,u,lado,C=659,abre)=>{
+  const porta=(nome,larg,u,lado,C=cantoL?658:659,abre)=>{ // cantoL: 5 mm até a pedra e 3 mm em todas as frestas, contando a do móvel vizinho
    p(nome,C,larg*10,u,CH+.3,55,larg,C/10,E,'frente');cx('puxador',u,CH+.3+C/10,55,larg,3.4,E);
    if(!lado)return;
    for(const y of [CH+.3+10,CH+.3+C/10-10]){cil('dobradica',3.5,1.3,'w',lado==='a'?u+2.15:u+larg-2.15,y,55.65);if(abre)ferr.at(-1).abre=true;
@@ -60,9 +60,9 @@ export function modelo({canto=false,fundos=false,folgas=false,emL=false,cookEsq=
   m.p('Divisória',664,513.3,DV,CH+E,3.67,E,66.4,51.33);
   const sobe=(u,ws)=>{for(const w of ws)m.cil('parafuso',.4,PF,'y',u,CH+PF/2,w)},desce=(u,ws)=>{for(const w of ws)m.cil('parafuso',.4,PF,'y',u,CH+H-PF/2,w)};
   sobe(DV+E/2,[10,30,51]);desce(DV+E/2,[48.5,52.5]);
-  for(let i=0,q=4,v=69.7/q;i<q;i++){const y=CH+.3+i*v,n=q-i;
+  for(let i=0,q=4,v=69.5/q,h=v-3.7;i<q;i++){const y=CH+.3+i*v,n=q-i;
    m.gaveta(n,M(E,G),M(E,G)+G,y+2.2,v-4.5,49.83,v-5,G-4.8,47.73,45);
-   m.p('Frente gaveta '+n,(v-3.8)*10,(G+2.25)*10,M(.3,G+2.25),y,55,G+2.25,v-3.8,E,'frente');m.cx('puxador',M(.3,G+2.25),y+v-3.8,55,G+2.25,3.4,E)}
+   m.p('Frente gaveta '+n,h*10,(G+2.4)*10,M(.15,G+2.4),y,55,G+2.4,h,E,'frente');m.cx('puxador',M(.15,G+2.4),y+h,55,G+2.4,3.4,E)}
   // coluna da quina em L, com a quina para dentro: uma faixa de 5 cm à vista de cada lado, rente com a frente, atrás das portas
   m.p('Coluna da quina',664,50,0,CH+E,53.2,5,66.4,E,'frente');for(const u of [1.3,3.8])for(const y of [CH+PF/2,CH+H-PF/2])m.cil('parafuso',.4,PF,'y',u,y,54.1);
   m.p('Ripa do canto',495,50,0,CH+29,3.7,E,5,49.5);m.escondida([E,CH+31,3.67],[E,CH+29.3,52],[E,CH+30.9,52]); // metade da viga embaixo da emenda das prateleiras: da coluna ao fundo
@@ -70,7 +70,7 @@ export function modelo({canto=false,fundos=false,folgas=false,emL=false,cookEsq=
   for(const u of [45.5+E/2]){sobe(u,[49.8,53.2]);desce(u,[49.8,53.2])}
   const y=CH+34,LP=DV-.1;m.porFora(DV+E,-1,y,[10,40]);m.porTras(y,[6,46,80]);m.p('Prateleira',LP*10,443.3,.1,y,3.67,LP,E,44.33);
   for(const [u,w] of [[45.65,46.8]])m.cx('cantoneira',u,y-1.5,w,1.5,1.5,1.2);
-  const VP=(DV+.7-2.2-.25)/2;m.porta('Porta direita',VP,2.2,'b',659,true);m.porta('Porta esquerda',VP,DV+.7-VP,'b')}
+  const VP=(DV+.75-2.2-.3)/2;m.porta('Porta direita',VP,2.2,'b',658,true);m.porta('Porta esquerda',VP,DV+.75-VP,'b')}
  else {const m=modulo('Gavetas e cooktop',fundo(62),125);m.caixa(true);
   const M=(u,a)=>cookEsq?125-u-a:u; // cookEsq: o mesmo balcão espelhado, com o cooktop do lado do canto da pia
   m.p('Divisória',664,513.3,M(43.8,E),CH+E,3.67,E,66.4,51.33);
@@ -84,11 +84,11 @@ export function modelo({canto=false,fundos=false,folgas=false,emL=false,cookEsq=
    for(const w of [3.67,46.8])m.cx('cantoneira',M(84.05,1.5),CH+32.5,w,1.5,1.5,1.2)}
   if(cookEsq){m.porta('Porta direita',39.775,.3,'a');m.porta('Porta esquerda',39.775,40.325,'b')}
   else{m.porta('Porta direita',39.775,44.9,'a');m.porta('Porta esquerda',39.775,84.925,'b')}}
- {const PIA=cookEsq&&canto&&folgas,kj=canto?62:0,k=cantoL?55:kj,LP=cantoL?92:emL?85:90,VP=cantoL?44.6:(LP-.9)/2,meio=cantoL?101.2:k+LP/2,m=modulo('Pia',esq(62-kj),LP+k);m.caixa(true,true);
+ {const PIA=cookEsq&&canto&&folgas,kj=canto?62:0,k=cantoL?55:kj,LP=cantoL?92:emL?85:90,VP=cantoL?44.675:(LP-.9)/2,meio=cantoL?101.2:k+LP/2,m=modulo('Pia',esq(62-kj),LP+k);m.caixa(true,true);
   if(folgas){ // janela de 30 × 30 no fundo, em volta do esgoto (102 do canto, 48 do chão, medido com trena), com tampa parafusada por dentro
    pecas.find(p=>p.mod==='Pia'&&p.nome==='Fundo').janela=PIA?[1.85,39.5,87,E,23.5,30]:[1.85,33,87,E,30,30];if(PIA)m.p('Tampa da janela',360,295,22+kj,36.5,3.65,36,29.5,E);else m.p('Tampa da janela',360,360,22+kj,30,3.65,36,36,E);pecas.at(-1).cano=[48,102,3];m.cil('furo',6,1.8,'w',40+kj,48,4.55)}
   else m.cil('furo',10,2.1,'w',40+kj,48,2.75);
-  if(cantoL){m.porta('Porta esquerda',VP,57.2,'b',659,true);m.porta('Porta direita',VP,57.5+VP,'b')}
+  if(cantoL){m.porta('Porta esquerda',VP,57.2,'b',658,true);m.porta('Porta direita',VP,57.5+VP,'b')}
   else{m.porta('Porta esquerda',VP,k+.3,'a');m.porta('Porta direita',VP,k+VP+.6,'b')}
   if(canto){ // montante segura a porta; fechamento tapa a frente que fica atrás das gavetas. Em frapê: cabem na sobra da chapa
    if(cantoL){m.p('Coluna da quina',664,68,53.2,CH+E,53.2,6.8,66.4,E,'frente');for(const u of [55,58.4])for(const y of [CH+PF/2,CH+H-PF/2])m.cil('parafuso',.4,PF,'y',u,y,54.1)}
@@ -112,7 +112,7 @@ export function modelo({canto=false,fundos=false,folgas=false,emL=false,cookEsq=
     m.porFora(0,1,y,[10,40]);m.porFora(40.85,-1,y,[10,40]);m.porFora(WC,-1,y,[10,40]);for(const w of [8,42])m.cx('cantoneira',40.85,y-1.5,w,1.5,1.5,1.2)}
    else{m.prateleira('Prateleira 1',E,37.25,CH+34);m.prateleira('Prateleira 2',40.85,52.35,CH+34)}
    for(const w of [10,30,51])m.cil('parafuso',.4,PF,'y',39.95,CH+PF/2,w);for(const w of [48.5,52.5])m.cil('parafuso',.4,PF,'y',39.95,CH+H-PF/2,w);
-   m.porta('Porta direita',39.5,.3,'b');m.porta('Porta esquerda',39.5,40.1,'b');
+   if(cantoL){m.porta('Porta direita',39.575,.15,'b');m.porta('Porta esquerda',39.575,40.025,'b')}else{m.porta('Porta direita',39.5,.3,'b');m.porta('Porta esquerda',39.5,40.1,'b')}
    m.p('Fechamento',700,cantoL?200:190,79.9,CH,55,98-79.9,H,E,'frente');pecas.at(-1).aparar='Vem com '+(cantoL?200:190)+' mm para aparar na obra, no vão que sobrar até a parede (uns 181).';
    m.p('Montante',664,70,78.1,CH+E,48,E,66.4,7);m.p('Apoio do fechamento',664,70,79.9,CH+E,53.2,7,66.4,E)}
   else{m.porta('Porta direita',35.6,.3,'a');
@@ -121,7 +121,7 @@ export function modelo({canto=false,fundos=false,folgas=false,emL=false,cookEsq=
  {const m=modulo('Temperos',emL?esq(147):dir(63),20,['Base','Travessa dianteira','Travessa traseira','Contra frente gaveta','Contra fundo gaveta','Frente do temperos'],emL?'Lateral direita':'Lateral esquerda'),g=fundos?[49.83,9.5,11.6,47.73,45]:[53.5,9.5,11.6,51.4,50];m.caixa(fundos,emL,'frente',false,cantoL);if(cantoL){m.escondida([16.7,16.8,12],[16.7,16.8,44],[16.7,81.7,48],[16.7,81.7,52],[16.7,36,3.67],[16.7,66,3.67]);m.cx('cantoneira',16.7,73.5,.3,1.5,1.5,1.2);ferr.at(-1).obra=true} // com fundo, a gaveta encurta e usa corrediça de 45
   if(fundos){const f=pecas.at(-1);f.C=682;f.box[1]+=.75;f.box[4]=68.2} // o fundo pousa na base, que não pode ter rasgo
   m.gaveta(1,E,18.2,48,10,...g,fundos);m.gaveta(2,E,18.2,18.5,10,...g,fundos);
-  m.porta('Frente do temperos',19.4,.3)}
+  m.porta('Frente do temperos',cantoL?19.55:19.4,cantoL?.15:.3)}
  if(!cantoL)pecas.push({mod:'Réguas',nome:'Régua 1',C:700,L:52,box:[55,CH,56.8,E,H,5.2],mat:'frente'},{mod:'Réguas',nome:'Régua 2',C:700,L:70,box:[55,CH,55,7,H,E],mat:'frente'});
  // Calço em pé no fundo do vão de 7 cm: liga o gaveteiro ao balcão da pia. 1 mm a menos para o móvel deslizar.
  if(emL&&canto&&!cantoL)pecas.push({mod:'Réguas',nome:'Calço do vão',C:700,L:69,box:[55.1,CH,5,6.9,H,E],mat:'caixa'});
