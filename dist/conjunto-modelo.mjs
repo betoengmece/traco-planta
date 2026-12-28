@@ -261,10 +261,10 @@ export function cozinha(cfg={}){
  const fg=yg-t-c.gel;if(fg<5)avisos.push(`Só ${num(fg)} cm entre a geladeira e o armário de cima. Deixe a folga do manual, em geral 5 a 10 cm.`);
  const ft=c.teto-y1-t;if(ft<0)avisos.push(`A moldura passa do friso do teto em ${num(-ft)} cm.`);else if(ft<2)avisos.push(`Só ${num(ft)} cm até o friso: a régua de cima não entra.`);
  if(yb-GRANITO<50)avisos.push(`Entre o granito e os aéreos ficam ${num(yb-GRANITO)} cm. O comum é de 50 a 60.`);
- // Sobra para acertar na parede: 15 mm no lado sem fita, atrás das laterais e na ponta que encosta na parede da geladeira. O desenho segue na medida final.
+ // Sobra para acertar na parede: só na largura, 15 mm na ponta que encosta na parede da geladeira. As laterais vêm na medida (pedido do dono): atrás delas só corre um filete de silicone. O desenho segue na medida final.
  if(BL&&t<2)for(const p of pecas){
-  const q=/^Moldura/.test(p.mod)&&/^Lateral/.test(p.nome)?'L':p.mod==='Moldura do fundo'&&/da ponta$/.test(p.nome)?'C':'';if(!q)continue;
-  const v=Math.round(p[q]);p[q]=v+15;p.aparar=`Vem com ${v+15} mm para aparar na obra, do lado da parede, que é o sem fita. Em parede reta, a medida final é ${v}.`}
+  const q=p.mod==='Moldura do fundo'&&/da ponta$/.test(p.nome)?'C':'';if(!q)continue;
+  const v=Math.round(p[q]);p[q]=v+15;p.aparar=`Vem com ${v+15} mm para aparar na obra, do lado da parede, que é o sem fita. Em parede reta, a medida final é ${v}. Meça o mesmo vão da régua da parede.`}
  const m={cfg:c,pecas,ferr,mods,eletros,avisos,med:{linha:r1(y1-E-10),y0,y1,t,yc,yd,yg,yn,Df,Dc,n,L,Wi,xL,zL,ft,fg,yb,XD:XDn,cookE,cookX:cookE?74.7:119.5,XC,XP,VAO,HK,HC:HCd,HG,lat,sobe,ys,abre,sobeDep,comCanto,BL}};
  detalha(m);marcaPassos(m);m.obra=paraObra(m);return m;
 }
