@@ -113,7 +113,7 @@ export function modelo({canto=false,fundos=false,folgas=false,emL=false,cookEsq=
    else{m.prateleira('Prateleira 1',E,37.25,CH+34);m.prateleira('Prateleira 2',40.85,52.35,CH+34)}
    for(const w of [10,30,51])m.cil('parafuso',.4,PF,'y',39.95,CH+PF/2,w);for(const w of [48.5,52.5])m.cil('parafuso',.4,PF,'y',39.95,CH+H-PF/2,w);
    m.porta('Porta direita',39.5,.3,'b');m.porta('Porta esquerda',39.5,40.1,'b');
-   m.p('Fechamento',700,190,79.9,CH,55,98-79.9,H,E,'frente');pecas.at(-1).aparar='Vem com 190 mm para aparar na obra, no vão que sobrar até a parede (uns 181).';
+   m.p('Fechamento',700,cantoL?200:190,79.9,CH,55,98-79.9,H,E,'frente');pecas.at(-1).aparar='Vem com '+(cantoL?200:190)+' mm para aparar na obra, no vão que sobrar até a parede (uns 181).';
    m.p('Montante',664,70,78.1,CH+E,48,E,66.4,7);m.p('Apoio do fechamento',664,70,79.9,CH+E,53.2,7,66.4,E)}
   else{m.porta('Porta direita',35.6,.3,'a');
   m.p('Fechamento',700,(WC-36.2)*10,36.2,CH,55,WC-36.2,H,E,'frente');m.p('Vista do fechamento',700,60,41.2,CH,56.8,E,H,6,'frente');

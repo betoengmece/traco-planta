@@ -1,7 +1,7 @@
 // Cozinha completa da Casa Adalberto: balcões do serviço 24891055, com o da pia esticado até o canto, + aéreos com moldura (tamponamento).
 // Medidas em cm no ambiente (x = parede do fundo, z = laterais, y = altura) e em mm nas peças.
 // Os aéreos são projeto nosso, com as regras de furação lidas nos balcões do Corte Cloud.
-import {modelo as balcoes} from './raiox12.mjs?v=25';
+import {modelo as balcoes} from './raiox12.mjs?v=26';
 import {arquivo} from './marcenaria-modulo.mjs?v=m4';
 const E=1.8,F6=.6,D=32,DC=45,X=[1,0,0],Y=[0,1,0],Z=[0,0,1],neg=v=>v.map(n=>-n||0);
 export const PADRAO={y0:165,H:70,yn:118,t:18,cor:'frape',teto:270,gel:180,canto:'movel',cook:'dir',bal:'reto'}; // bal 'L' = canto de baixo aberto pelos dois lados (só com cook 'esq' e canto 'movel'). // cook: 'dir' = como orçado; 'esq' = cooktop e depurador do lado do canto da pia, gavetas à direita
@@ -260,6 +260,10 @@ export function cozinha(cfg={}){
  const fg=yg-t-c.gel;if(fg<5)avisos.push(`Só ${num(fg)} cm entre a geladeira e o armário de cima. Deixe a folga do manual, em geral 5 a 10 cm.`);
  const ft=c.teto-y1-t;if(ft<0)avisos.push(`A moldura passa do friso do teto em ${num(-ft)} cm.`);else if(ft<2)avisos.push(`Só ${num(ft)} cm até o friso: a régua de cima não entra.`);
  if(yb-GRANITO<50)avisos.push(`Entre o granito e os aéreos ficam ${num(yb-GRANITO)} cm. O comum é de 50 a 60.`);
+ // Sobra para acertar na parede: 15 mm no lado sem fita, atrás das laterais e na ponta que encosta na parede da geladeira. O desenho segue na medida final.
+ if(BL&&t<2)for(const p of pecas){
+  const q=/^Moldura/.test(p.mod)&&/^Lateral/.test(p.nome)?'L':p.mod==='Moldura do fundo'&&/da ponta$/.test(p.nome)?'C':'';if(!q)continue;
+  const v=Math.round(p[q]);p[q]=v+15;p.aparar=`Vem com ${v+15} mm para aparar na obra, do lado da parede, que é o sem fita. Em parede reta, a medida final é ${v}.`}
  const m={cfg:c,pecas,ferr,mods,eletros,avisos,med:{linha:r1(y1-E-10),y0,y1,t,yc,yd,yg,yn,Df,Dc,n,L,Wi,xL,zL,ft,fg,yb,XD:XDn,cookE,cookX:cookE?74.7:119.5,XC,XP,VAO,HK,HC:HCd,HG,lat,sobe,ys,abre,sobeDep,comCanto,BL}};
  detalha(m);marcaPassos(m);m.obra=paraObra(m);return m;
 }
