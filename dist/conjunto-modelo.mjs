@@ -199,18 +199,19 @@ export function cozinha(cfg={}){
  for(const y of [24,47])obra(rg,'moldura','moldura',3,[282-E,y0+H*y/70,D-3],X);
  // ---- moldura. Vai depois dos armários, parafusada por dentro deles. Em cima basta uma régua de 12 cm na frente: o resto ninguém vê.
  grupoM(SR,Z,[285,7,1.2]);const RC=12;
+ const AT=c.bal==='L'&&t<2?.3:0; // 3 mm entre a parede e o que fecha as caixas: parede torta não empurra a peça para fora das portas
  const mf='Moldura do fundo',mp='Moldura da pia',mc='Moldura da coluna',mg='Moldura da geladeira',yb=y0-t,HL=y1+t-(yn-t);
  grupoM(mf,Z,[285,H+2*t,Df]);grupoM(mp,X,[167-Df,H+2*t,Df]);grupoM(mc,Z,[WC,HL,Dc]);grupoM(mg,neg(X),[82,HG+2*t,Dc]);
  chapa(mf,'Régua de cima',F,[Df-RC,y1,Df-RC,XC-Df+RC,t,RC],'y',1);
- if(cookE)chapa(mf,'Chapa de baixo',F,[.3,yb,0,XC-.3,t,Df],'y',-1); // tudo na mesma altura: uma chapa só, do canto à coluna, com o depurador preso embaixo
+ if(cookE)chapa(mf,'Chapa de baixo',F,[.3,yb,AT,XC-.3,t,Df-AT],'y',-1); // tudo na mesma altura: uma chapa só, do canto à coluna, com o depurador preso embaixo
  else{chapa(mf,'Chapa de baixo',F,[.3,yb,0,XD-t-.3,t,Df],'y',-1);
  chapa(mf,'Lateral do depurador',F,[XD-t,yb,0,t,H+t,Df],'u',1,true);
  chapa(mf,'Chapa em cima do depurador',F,[XD+.05,yc-t,0,VAO-.1,t,Df],'y',-1)}
  if(!cookE)ferr.push({mod:mf,grupo:'moldura',tipo:'passagem',d:5,comp:t,eixo:'y',c:[XDn+VAO-12,yc-t/2,8]});
  chapa(mf,'Régua de cima da ponta',F,[XP,y1,Df-RC,285-XP,t,RC],'y',1);
- chapa(mf,'Chapa de baixo da ponta',F,[XP,yb,0,285-XP,t,Df],'y',-1);
- chapa(mc,'Lateral da coluna, lado do depurador',F,[XC,yn-t,0,t,HL,Dc],'u',-1,true);
- chapa(mc,'Lateral da coluna, lado da ponta',F,[XP-t,yn-t,0,t,HL,Dc],'u',1,true);
+ chapa(mf,'Chapa de baixo da ponta',F,[XP,yb,AT,285-XP,t,Df-AT],'y',-1);
+ chapa(mc,'Lateral da coluna, lado do depurador',F,[XC,yn-t,AT,t,HL,Dc-AT],'u',-1,true);
+ chapa(mc,'Lateral da coluna, lado da ponta',F,[XP-t,yn-t,AT,t,HL,Dc-AT],'u',1,true);
  chapa(mc,'Régua de cima da coluna',F,[XC+t,y1,Dc-RC,Wi,t,RC],'y',1);
  // cookE: o piso para na frente da travessa, que desce até o nível dele e é PASSA mais curta. Sobra um vão de 6 × 1,8 cm no canto de trás para a canaleta subir, sem recorte.
  const PASSA=6,wt=cookE?Wi-PASSA:Wi;
@@ -219,12 +220,12 @@ export function cozinha(cfg={}){
  if(abre){chapa(mc,'Chapa de baixo da coluna',F,[XC+t,y1-HK-t,0,Wi,t,Dc],'y',-1);solta(mc,'Prateleira do nicho',Wi,Dc-ATRAS,F.b(XC+t,ys,ATRAS,Wi,E,Dc-ATRAS),'moldura',neg(Y),Z);
   for(const [u,d] of [[XC,X],[XP,neg(X)]])for(const w of [16,40])obra(mc,'moldura',t<2?m35:'m50',t<2?PF:5,[u,ys+E/2,w],d);ferr.slice(-4).forEach(f=>f.banca=true)} // antes de subir a coluna: depois os vizinhos tapam
  chapa(mp,'Régua de cima',P,[Df,y1,Df-RC,167-t-Df,t,RC],'y',1);
- chapa(mp,'Chapa de baixo',P,[Df,yb,0,167-t-Df,t,Df],'y',-1);
- chapa(mp,'Lateral da porta',P,[167-t,yb,0,t,H+2*t,Df],'u',1);
- chapa(mg,'Lateral do lado do canto',G,[83,yg-t,0,t,HG+2*t,Dc],'u',-1);
- chapa(mg,'Lateral do lado da porta',G,[165-t,yg-t,0,t,HG+2*t,Dc],'u',1);
+ chapa(mp,'Chapa de baixo',P,[Df,yb,AT,167-t-Df,t,Df-AT],'y',-1);
+ chapa(mp,'Lateral da porta',P,[167-t,yb,AT,t,H+2*t,Df-AT],'u',1);
+ chapa(mg,'Lateral do lado do canto',G,[83,yg-t,AT,t,HG+2*t,Dc-AT],'u',-1);
+ chapa(mg,'Lateral do lado da porta',G,[165-t,yg-t,AT,t,HG+2*t,Dc-AT],'u',1);
  chapa(mg,'Régua de cima',G,[83+t,y1,Dc-RC,82-2*t,t,RC],'y',1);
- chapa(mg,'Chapa de baixo',G,[83+t,yg-t,0,82-2*t,t,Dc],'y',-1);
+ chapa(mg,'Chapa de baixo',G,[83+t,yg-t,AT,82-2*t,t,Dc-AT],'y',-1);
  // Tudo por dentro das caixas. Só na coluna e na geladeira, montadas no chão, a régua de cima entra por fora.
  const baixoY=neg(Y),comp=t<2?3:5,tipoC=t<2?'moldura':'m50';
  const emCima=(mod,m,us=[m.W*.22,m.W*.78],wf=m.d-3)=>{for(const u of us)for(const w of [wf-5,wf])obra(mod,'moldura',tipoC,comp,m.pt(u,m.h+t,w),baixoY)};
@@ -261,7 +262,7 @@ export function cozinha(cfg={}){
  const fg=yg-t-c.gel;if(fg<5)avisos.push(`Só ${num(fg)} cm entre a geladeira e o armário de cima. Deixe a folga do manual, em geral 5 a 10 cm.`);
  const ft=c.teto-y1-t;if(ft<0)avisos.push(`A moldura passa do friso do teto em ${num(-ft)} cm.`);else if(ft<2)avisos.push(`Só ${num(ft)} cm até o friso: a régua de cima não entra.`);
  if(yb-GRANITO<50)avisos.push(`Entre o granito e os aéreos ficam ${num(yb-GRANITO)} cm. O comum é de 50 a 60.`);
- // Sobra para acertar na parede: só na largura, 15 mm na ponta que encosta na parede da geladeira. As laterais vêm na medida (pedido do dono): atrás delas só corre um filete de silicone. O desenho segue na medida final.
+ // Sobra para acertar na parede: só na largura, 15 mm na ponta que encosta na parede da geladeira. As laterais e as chapas de baixo param a 3 mm da parede (AT). O desenho segue na medida final.
  if(BL&&t<2)for(const p of pecas){
   const q=p.mod==='Moldura do fundo'&&/da ponta$/.test(p.nome)?'C':'';if(!q)continue;
   const v=Math.round(p[q]);p[q]=v+15;p.aparar=`Vem com ${v+15} mm para aparar na obra, do lado da parede, que é o sem fita. Em parede reta, a medida final é ${v}. Meça o mesmo vão da régua da parede.`}
