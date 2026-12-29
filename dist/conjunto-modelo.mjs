@@ -207,7 +207,7 @@ export function cozinha(cfg={}){
  chapa(mf,'Lateral do depurador',F,[XD-t,yb,0,t,H+t,Df],'u',1,true);
  chapa(mf,'Chapa em cima do depurador',F,[XD+.05,yc-t,0,VAO-.1,t,Df],'y',-1)}
  if(!cookE)ferr.push({mod:mf,grupo:'moldura',tipo:'passagem',d:5,comp:t,eixo:'y',c:[XDn+VAO-12,yc-t/2,8]});
- chapa(mf,'Régua de cima da ponta',F,[XP,y1,Df-RC,285-XP,t,RC],'y',1);
+ chapa(mf,'Régua de cima da ponta',F,BL&&t<2?[XP,y1,0,285-XP,t,Df]:[XP,y1,Df-RC,285-XP,t,RC],'y',1);
  chapa(mf,'Chapa de baixo da ponta',F,[XP,yb,0,285-XP,t,Df],'y',-1);
  chapa(mc,'Lateral da coluna, lado do depurador',F,[XC,yn-t,0,t,HL,Dc],'u',-1,true);
  chapa(mc,'Lateral da coluna, lado da ponta',F,[XP-t,yn-t,0,t,HL,Dc],'u',1,true);
@@ -261,10 +261,10 @@ export function cozinha(cfg={}){
  const fg=yg-t-c.gel;if(fg<5)avisos.push(`Só ${num(fg)} cm entre a geladeira e o armário de cima. Deixe a folga do manual, em geral 5 a 10 cm.`);
  const ft=c.teto-y1-t;if(ft<0)avisos.push(`A moldura passa do friso do teto em ${num(-ft)} cm.`);else if(ft<2)avisos.push(`Só ${num(ft)} cm até o friso: a régua de cima não entra.`);
  if(yb-GRANITO<50)avisos.push(`Entre o granito e os aéreos ficam ${num(yb-GRANITO)} cm. O comum é de 50 a 60.`);
- // Sobra para acertar na parede: só na largura, 15 mm na ponta que encosta na parede da geladeira. As laterais e as chapas de baixo vêm na medida exata (pedido do dono). O desenho segue na medida final.
+ // Sobra para acertar na parede: só na largura, 40 mm (a mesma da régua da parede) na ponta que encosta na parede da geladeira. As laterais e as chapas de baixo vêm na medida exata (pedido do dono). O desenho segue na medida final.
  if(BL&&t<2)for(const p of pecas){
   const q=p.mod==='Moldura do fundo'&&/da ponta$/.test(p.nome)?'C':'';if(!q)continue;
-  const v=Math.round(p[q]);p[q]=v+15;p.aparar=`Vem com ${v+15} mm para aparar na obra, do lado da parede, que é o sem fita. Em parede reta, a medida final é ${v}. Meça o mesmo vão da régua da parede.`}
+  const v=Math.round(p[q]);p[q]=v+40;p.aparar=`Vem com ${v+40} mm para aparar na obra, do lado da parede, que é o sem fita. Em parede reta, a medida final é ${v}. Meça o mesmo vão da régua da parede.`}
  const m={cfg:c,pecas,ferr,mods,eletros,avisos,med:{linha:r1(y1-E-10),y0,y1,t,yc,yd,yg,yn,Df,Dc,n,L,Wi,xL,zL,ft,fg,yb,XD:XDn,cookE,cookX:cookE?74.7:119.5,XC,XP,VAO,HK,HC:HCd,HG,lat,sobe,ys,abre,sobeDep,comCanto,BL}};
  detalha(m);marcaPassos(m);m.obra=paraObra(m);return m;
 }
