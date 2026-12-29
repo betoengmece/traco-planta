@@ -216,7 +216,7 @@ export function cozinha(cfg={}){
  const PASSA=6,wt=cookE?Wi-PASSA:Wi;
  chapa(mc,'Piso do nicho',F,[XC+t,yn-t,cookE?E:0,Wi,t,cookE?Dc-E:Dc],'y',-1,true);
  solta(mc,'Travessa do nicho',wt,10,F.b(XC+t,cookE?yn-t:yn,0,wt,10,E),'moldura',Z,Z);
- if(abre){chapa(mc,'Chapa de baixo da coluna',F,[XC+t,y1-HK-t,0,Wi,t,Dc],'y',-1);solta(mc,'Prateleira do nicho',Wi,DcRAS,F.b(XC+t,ys,ATRAS,Wi,E,DcRAS),'moldura',neg(Y),Z);
+ if(abre){chapa(mc,'Chapa de baixo da coluna',F,[XC+t,y1-HK-t,0,Wi,t,Dc],'y',-1);solta(mc,'Prateleira do nicho',Wi,Dc-ATRAS,F.b(XC+t,ys,ATRAS,Wi,E,Dc-ATRAS),'moldura',neg(Y),Z);
   for(const [u,d] of [[XC,X],[XP,neg(X)]])for(const w of [16,40])obra(mc,'moldura',t<2?m35:'m50',t<2?PF:5,[u,ys+E/2,w],d);ferr.slice(-4).forEach(f=>f.banca=true)} // antes de subir a coluna: depois os vizinhos tapam
  chapa(mp,'Régua de cima',P,[Df,y1,Df-RC,167-t-Df,t,RC],'y',1);
  chapa(mp,'Chapa de baixo',P,[Df,yb,0,167-t-Df,t,Df],'y',-1);
