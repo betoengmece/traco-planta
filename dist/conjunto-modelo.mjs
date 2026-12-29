@@ -402,6 +402,8 @@ function detalha(m){
     const tp=por[f.mod].find(p=>p.nome==='Tampo'),iu=door.fr[2]?0:2;for(const k of [1.6,-1.6]){const q=[...f.c];q[iu]+=k;furo(tp,37,tp.loc(q)[1],3,10,'calço dobradiça','int')}
     door.sobe=true;continue}
    const iu=door.pos.U.findIndex(Boolean),alvo=(por[f.mod]||[]).filter(p=>/^(Lateral (d|e)\w+$|Divisória|Montante)/.test(p.nome)).map(p=>({p,d:Math.abs(centro(p.box)[iu]-f.c[iu])})).sort((a,b)=>a.d-b.d)[0];
+   // reta: a porta cobre quase toda a chapa (15 a 16,5); curva: divide a chapa com a vizinha (7)
+   if(alvo){const i=door.fr[2]?0:2,b=door.box,q=alvo.p.box,dir=f.c[i]>b[i]+b[i+3]/2;f.curva=(dir?b[i]+b[i+3]-q[i]:q[i]+q[i+3]-b[i])<1.1}
    if(alvo&&alvo.d<4)for(const k of [1.6,-1.6]){const q=[...f.c];q[1]+=k;const [,y,z]=alvo.p.loc(q);furo(alvo.p,37,y,3,10,'calço dobradiça',z<9?'int':'ext')}
    door.dob=(f.c[iu]<centro(door.box)[iu])?-1:1;
   }
@@ -443,7 +445,7 @@ export function totais(m,grupos){
   for(const b of p.fita.split(' ').filter(Boolean))fita[q]=(fita[q]||0)+borda(b);for(const b of (p.larga||'').split(' ').filter(Boolean))larga+=borda(b)}
  const N={cavilha:'Cavilha 8×30',cantoneira:'Cantoneira 2 furos',moldura:'Parafuso 4,0×30, moldura e união',uniao:'Parafuso 4,0×30, moldura e união',m50:'Parafuso 4,0×50, moldura de 36',parede:'Parafuso 6×90 com bucha 10',bucha8:'Parafuso 5×50 com bucha 8',minifix:'Minifix de haste dupla, com 2 tambores',pistao:'Pistão a gás'};
  for(const f of m.ferr.filter(f=>grupos.includes(f.grupo))){
-  if(f.tipo==='dobradica'&&f.comp){const n=f.mod==='Aéreo do canto'||f.abre?'Dobradiça 35 mm de 155° ou 165°, canto':'Dobradiça 35 mm';fer[n]=(fer[n]||0)+1}
+  if(f.tipo==='dobradica'&&f.comp){const n=f.mod==='Aéreo do canto'||f.abre?'Dobradiça 35 mm de 155° ou 165°, reta, canto':'Dobradiça 35 mm de 110°, '+(f.curva?'curva':'reta');fer[n]=(fer[n]||0)+1}
   else if(f.tipo==='puxador')fer['Puxador perfil, metros']=(fer['Puxador perfil, metros']||0)+Math.max(f.box[3],f.box[5])/100;
   else if(f.tipo==='trilho')fer['Corrediça, par']=(fer['Corrediça, par']||0)+.5;
   else if(f.tipo==='parafuso'||f.tipo==='longo'){const n=`Parafuso 4,0×${f.comp*10}`;fer[n]=(fer[n]||0)+1}

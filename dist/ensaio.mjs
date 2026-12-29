@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {cpuView} from './cpu-view.mjs'
-import {cozinha,paraCentral,JUNTO,PADRAO,Y0,YN} from './conjunto-modelo.mjs?v=56'
-import {normal,rebuild,analyze,rect,pose,motions,trial,bench,escapes,shift} from './montagem-fisica.mjs?v=11'
+import {cozinha,paraCentral,JUNTO,PADRAO,Y0,YN} from './conjunto-modelo.mjs?v=57'
+import {normal,rebuild,analyze,rect,pose,motions,trial,bench,escapes,shift} from './montagem-fisica.mjs?v=12'
 const $=q=>document.querySelector(q),aside=$('aside'),foot=$('#bottom'),canvas=$('canvas'),fmt=n=>Number(n.toFixed(2)).toLocaleString('pt-BR'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const cfg={...PADRAO,cook:'esq',bal:'L',yn:YN.esq,y0:Y0.esq}
 try{const v=JSON.parse(localStorage.getItem('traco-conjunto-v5')||'{}');for(const k of ['y0','t','yn','H','teto','gel','cor','canto'])if(k in v)cfg[k]=v[k]}catch{}
