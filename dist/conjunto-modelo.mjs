@@ -197,6 +197,15 @@ export function cozinha(cfg={}){
  solta(rg,'Apoio da régua da parede',Hc,6,f0.b(282,0,D-6,E,Hc,6),'caixa',neg(X),Z);
   for(const y of [10,35,60])ferr.push({mod:rg,grupo:'moldura',tipo:'cantoneira',box:[283.8,y0+y,D-1.3,1.2,1.5,1.5],obra:true});
  for(const y of [24,47])obra(rg,'moldura','moldura',3,[282-E,y0+H*y/70,D-3],X);
+ // Em cima e embaixo do mesmo vão, uma régua solta em cada, como a da frente, com apoio próprio na lateral do aéreo da ponta.
+ const SOLTAS=BL&&t<2;
+ if(SOLTAS){
+  const ap={aparar:'Vem com 70 mm para aparar na obra, no vão que sobrar até a parede (uns 30). Corte o lado da parede.'};
+  solta(rg,'Régua de baixo da parede',Df,7,[282,y0-t,0,3,E,Df],'frente',Y,Z,{...ap});solta(rg,'Apoio da régua de baixo',25,6,[282,y0,1,E,6,25],'caixa',neg(X),neg(Y));
+  solta(rg,'Régua de cima da parede',Df,7,[282,y1,0,3,E,Df],'frente',neg(Y),Z,{...ap});solta(rg,'Apoio da régua de cima',25,6,[282,y1-6,1,E,6,25],'caixa',neg(X),Y);
+  for(const z of [5,18,D+.2-1.5])ferr.push({mod:rg,grupo:'moldura',tipo:'cantoneira',box:[283.8,y0,z,1.2,1.5,1.5],obra:true}); // a da frente junta a de baixo com a da frente
+  for(const z of [6,20]){for(const y of [y0+4.6,y1-4.6])obra(rg,'moldura','moldura',3,[282-E,y,z],X);obra(rg,'moldura','moldura',3,[282.9,y1+E,z],neg(Y))}
+ }
  // ---- moldura. Vai depois dos armários, parafusada por dentro deles. Em cima basta uma régua de 12 cm na frente: o resto ninguém vê.
  grupoM(SR,Z,[285,7,1.2]);const RC=12;
  const mf='Moldura do fundo',mp='Moldura da pia',mc='Moldura da coluna',mg='Moldura da geladeira',yb=y0-t,HL=y1+t-(yn-t);
@@ -207,8 +216,8 @@ export function cozinha(cfg={}){
  chapa(mf,'Lateral do depurador',F,[XD-t,yb,0,t,H+t,Df],'u',1,true);
  chapa(mf,'Chapa em cima do depurador',F,[XD+.05,yc-t,0,VAO-.1,t,Df],'y',-1)}
  if(!cookE)ferr.push({mod:mf,grupo:'moldura',tipo:'passagem',d:5,comp:t,eixo:'y',c:[XDn+VAO-12,yc-t/2,8]});
- chapa(mf,'Régua de cima da ponta',F,BL&&t<2?[XP,y1,0,285-XP,t,Df]:[XP,y1,Df-RC,285-XP,t,RC],'y',1);
- chapa(mf,'Chapa de baixo da ponta',F,[XP,yb,0,285-XP,t,Df],'y',-1);
+ chapa(mf,'Régua de cima da ponta',F,[XP,y1,Df-RC,(SOLTAS?282:285)-XP,t,RC],'y',1);
+ chapa(mf,'Chapa de baixo da ponta',F,[XP,yb,0,(SOLTAS?282:285)-XP,t,Df],'y',-1);
  chapa(mc,'Lateral da coluna, lado do depurador',F,[XC,yn-t,0,t,HL,Dc],'u',-1,true);
  chapa(mc,'Lateral da coluna, lado da ponta',F,[XP-t,yn-t,0,t,HL,Dc],'u',1,true);
  chapa(mc,'Régua de cima da coluna',F,[XC+t,y1,Dc-RC,Wi,t,RC],'y',1);
@@ -261,10 +270,7 @@ export function cozinha(cfg={}){
  const fg=yg-t-c.gel;if(fg<5)avisos.push(`Só ${num(fg)} cm entre a geladeira e o armário de cima. Deixe a folga do manual, em geral 5 a 10 cm.`);
  const ft=c.teto-y1-t;if(ft<0)avisos.push(`A moldura passa do friso do teto em ${num(-ft)} cm.`);else if(ft<2)avisos.push(`Só ${num(ft)} cm até o friso: a régua de cima não entra.`);
  if(yb-GRANITO<50)avisos.push(`Entre o granito e os aéreos ficam ${num(yb-GRANITO)} cm. O comum é de 50 a 60.`);
- // Sobra para acertar na parede: só na largura, 40 mm (a mesma da régua da parede) na ponta que encosta na parede da geladeira. As laterais e as chapas de baixo vêm na medida exata (pedido do dono). O desenho segue na medida final.
- if(BL&&t<2)for(const p of pecas){
-  const q=p.mod==='Moldura do fundo'&&/da ponta$/.test(p.nome)?'C':'';if(!q)continue;
-  const v=Math.round(p[q]);p[q]=v+40;p.aparar=`Vem com ${v+40} mm para aparar na obra, do lado da parede, que é o sem fita. Em parede reta, a medida final é ${v}. Meça o mesmo vão da régua da parede.`}
+ // Sobra para acertar na parede (p.aparar): só nas três réguas do vão da geladeira e no fechamento do canto. A moldura vem na medida exata.
  const m={cfg:c,pecas,ferr,mods,eletros,avisos,med:{linha:r1(y1-E-10),y0,y1,t,yc,yd,yg,yn,Df,Dc,n,L,Wi,xL,zL,ft,fg,yb,XD:XDn,cookE,cookX:cookE?74.7:119.5,XC,XP,VAO,HK,HC:HCd,HG,lat,sobe,ys,abre,sobeDep,comCanto,BL}};
  detalha(m);marcaPassos(m);m.obra=paraObra(m);return m;
 }
@@ -286,7 +292,7 @@ export const JUNTO=[
  ['Aéreos da pia','O de uma porta primeiro, encostado no do canto. Una as caixas antes de apertar na parede, pelo mesmo jeito dos do fundo.',[[semPorta(deMod('Aéreo da pia 1','Aéreo da pia 2')),'f']]],
  ['Aéreo da geladeira','Monte no chão, com a moldura, e suba em duas pessoas. É fundo e puxa mais o parafuso: use as 4 buchas.',[[p=>semPorta(deMod('Aéreo da geladeira'))(p)||p.mod==='Moldura da geladeira','f']]],
  ['Moldura','Agora ela, por dentro dos armários. As duas chapas de baixo e as duas réguas de cima se unem em L no chão, com minifix, e sobem inteiras. Depois as da ponta, a do depurador e, por último, a lateral da porta. Prenda com sargento, alinhe a frente e parafuse.',[[p=>/^Moldura d[oa] (fundo|pia)$/.test(p.mod)&&/^Chapa/.test(p.nome),'b'],[p=>/^Moldura d[oa] (fundo|pia)$/.test(p.mod)&&/^Régua/.test(p.nome),'c'],[comeca('Moldura da pia','Lateral'),'f']]],
- ['Régua da parede','Meça o vão em cima e embaixo e apare a régua. Na bancada, prenda-a no apoio com três cantoneiras, do lado da parede. Entram as duas juntas, pela frente, e se parafusam por dentro do aéreo da ponta.',[[p=>/^(Régua da parede|Apoio da régua)/.test(p.nome),'f']]],
+ ['Régua da parede','Meça o vão em cima e embaixo e apare a régua. Na bancada, prenda-a no apoio com três cantoneiras, do lado da parede. Entram as duas juntas, pela frente, e se parafusam por dentro do aéreo da ponta. No modelo atual, a de baixo vai junto com a da frente, em L, com o apoio dela. A de cima fica por último: dois parafusos por cima, que saem se cair algo no vão.',[[p=>/^(Régua da parede|Régua de baixo da parede|Apoio da régua)/.test(p.nome),'f'],[p=>p.nome==='Régua de cima da parede','c']]],
  ['Portas',m=>'Coloque todas e só então regule a folga. '+(m.med.sobeDep?'O pistão da porta de cima vai por último.':m.med.cookE?'Duas portas levam limitador de 90°: a do aéreo das gavetas ao lado da coluna e a da ponta, que bateria na parede. Nos cantos, abra uma porta até o fim e só depois a outra: juntas, elas se batem.':'A porta do depurador ao lado da coluna leva limitador de abertura.'),[[p=>p.grupo==='aereo'&&ePorta(p),'f']]],
  ['Rodapé','Encaixa nos pés com presilhas. Ponha depois de usar a pia por um dia: se pingar, você vê.',[],'rodape'],
  ['Eletros','Depurador preso embaixo do armário dele, micro-ondas no nicho e geladeira com folga em volta.',[],'eletros']

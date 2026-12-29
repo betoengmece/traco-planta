@@ -55,10 +55,10 @@ for(const cfg of [{},{t:36},{canto:'vazio'},{y0:145},{y0:145,canto:'vazio',t:36}
   if(s.extra==='granito')ja.push(...GRANITO.map(g=>({n:'granito',b:g.box})));
   const passo=[],grupos=[];
   for(const [f,vem] of s.grupos){
-   const g=pecas.filter(p=>f(p)&&!vi.has(p));if(!g.length&&!(m.med.cookE&&s.titulo==='Aéreos do fundo')&&!/^(Temperos|Balcões do fundo)/.test(s.titulo))erro('grupo vazio',s.titulo);g.forEach(p=>vi.add(p));
+   const g=pecas.filter(p=>f(p)&&!vi.has(p));if(!g.length&&!(m.med.cookE&&s.titulo==='Aéreos do fundo')&&!/^(Temperos|Balcões do fundo|Régua da parede)/.test(s.titulo))erro('grupo vazio',s.titulo);g.forEach(p=>vi.add(p));
    for(const p of g){const d=DIR[vem]||mod[p.mod].frente,alvo=[...ja,...PAREDES.map(w=>({n:w.nome,b:w.box}))].filter(o=>o.n!=='chão'||vem==='b');
     let bate=null;if(vem==='d'){for(let k=1;k<=80&&!bate;k++)bate=alvo.find(o=>Math.min(...sobra(move(p.box,d,k*.7),o.b))>.06)}
-    else bate=alvo.find(o=>Math.min(...sobra(varre(p.box,d,vem==='c'||vem==='b'?25:/^Porta/.test(p.nome)?32:/^(Apoio da régua|Régua da parede)/.test(p.nome)?45:80),o.b))>.06);
+    else bate=alvo.find(o=>Math.min(...sobra(varre(p.box,d,vem==='c'||vem==='b'?25:/^Porta/.test(p.nome)?32:/^(Apoio da régua|Régua da parede|Régua de baixo da parede)/.test(p.nome)?45:80),o.b))>.06);
     if(bate&&!/^Fundo/.test(p.nome)&&!(p.aparar))erro('não entra',s.titulo,nome(p),'bate em',bate.n)}
    ja.push(...g.map(p=>({n:nome(p),b:p.box,p})));passo.push(...g);grupos.push(g);
   }
