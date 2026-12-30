@@ -2,6 +2,7 @@
 import {cozinha,totais,material,EXTRAS,paraCentral,num,parafusos,PADRAO,YN,Y0,HOOD,CAMPOS,JUNTO,PONTOS,TOMADAS,PROIBIDO,PROIBIDOF,PROIBIDOG,RODAPE,GRANITO,PEDRA,LUGAR,USA,pes,pesDe} from './conjunto-modelo.mjs?v=58';
 import {cpuView} from './cpu-view.mjs';
 import {expostos,abas} from './parafusos-vista.mjs?v=4';
+import {andar,pedraComCuba} from './andar.mjs?v=1';
 
 const CHAVE='traco-conjunto-v5',OBRA='traco-obra-v1',menu=document.querySelector('.project-links');
 const TIPOS={'cavilha':['Cavilha ø8','#b9702c'],'parafuso passante':['Parafuso, furo passante ø3','#7a4bb0'],'parafuso topo':['Furo guia do parafuso ø3','#2f6fb5'],
@@ -45,7 +46,7 @@ function setup(){
  .cc canvas,.cc .cot{position:absolute;inset:0;width:100%;height:100%}.cc canvas{touch-action:none;cursor:grab}.cc .cot{pointer-events:none}
  .cz{position:absolute;right:8px;top:8px;display:grid;gap:6px}.cz button{width:44px;padding:0!important;font-size:19px!important}
  .ck2{position:absolute;left:8px;bottom:8px;display:flex;gap:8px;align-items:center;font-size:13px;font-weight:700;background:#fff3cf;border:1px solid #e0c36a;border-radius:10px;padding:5px 5px 5px 10px}
- .chi{position:absolute;inset:0;z-index:5;background:#16211d80;display:flex;align-items:center;justify-content:center;padding:16px}.chi>div{background:#fff;border-radius:14px;padding:16px;width:min(420px,100%);max-height:100%;overflow:auto;display:grid;gap:8px}.chi h3{margin:0 0 4px;font-size:18px}#cTela .chi button{text-align:left;padding:10px 12px}.chi small{display:block;font-weight:400;font-size:13px;opacity:.85;margin-top:2px}#cTela .chi [data-fecha]{text-align:center}#cTela .ck2 button{min-height:36px;padding:0 10px;font-size:13px}.ck2[hidden]{display:none}
+ .chi{position:absolute;inset:0;z-index:5;background:#16211d80;display:flex;align-items:center;justify-content:center;padding:16px}.chi>div{background:#fff;border-radius:14px;padding:16px;width:min(420px,100%);max-height:100%;overflow:auto;display:grid;gap:8px}.chi h3{margin:0 0 4px;font-size:18px}#cTela .chi button{text-align:left;padding:10px 12px}.chi small{display:block;font-weight:400;font-size:13px;opacity:.85;margin-top:2px}#cTela .chi [data-fecha]{text-align:center}.ras{display:grid;grid-template-columns:1fr 1fr;gap:8px}.chi .ra{position:relative;border:1px solid #cfd6cf;border-radius:8px;padding:10px 12px;color:#203e38;text-decoration:none;font-size:14px}.chi .ra b,.chi .ra img{display:block}.chi .ra img{width:34px;height:34px;margin-bottom:6px}#cTela .ck2 button{min-height:36px;padding:0 10px;font-size:13px}.ck2[hidden]{display:none}
  .cf{position:absolute;left:8px;top:8px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 68px)}
  #cTela .cf button{min-height:36px;padding:0 10px;font-size:13px}
  .cp{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#fff;border:1px solid #cfd6cf;border-radius:10px;padding:8px 10px}
@@ -109,7 +110,7 @@ function setup(){
  }
  function monta(){
   tela=document.createElement('dialog');tela.id='cTela';tela.setAttribute('aria-label','Cozinha completa');
-  tela.innerHTML=`<header><h2>Cozinha completa</h2><button data-v="3d">3D</button><button data-v="vistas">Vistas</button><button data-v="obra">Obra</button><button data-ensaio style="background:#145d50;color:white">Ensaio</button><button data-hist aria-haspopup="dialog">Histórico</button><button data-x aria-label="Fechar">✕</button></header>
+  tela.innerHTML=`<header><h2>Cozinha completa</h2><button data-v="3d">3D</button><button data-v="vistas">Vistas</button><button data-v="obra">Obra</button><button data-ensaio style="background:#145d50;color:white">Ensaio</button><button data-anda aria-haspopup="dialog" style="background:#a4570c;border-color:#a4570c;color:white">Andar</button><button data-hist aria-haspopup="dialog">Histórico</button><button data-x aria-label="Fechar">✕</button></header>
   <section class="cv"><div class="cc"><canvas aria-label="Cozinha em 3D. Arraste para girar, toque numa peça para ver o que é."></canvas><svg class="cot" aria-hidden="true"></svg><div class="cvi" hidden></div><div class="cob" hidden></div>
   <div class="cf"><button data-iso="" hidden>‹ Cozinha toda</button><button data-k="raio">Raio-x</button><button data-k="portas">Portas</button><button data-k="moldura">Moldura</button><button data-k="aereos">Aéreos</button><button data-k="balcoes">Balcões</button><button data-k="granito">Granito</button><button data-k="cotas">Cotas</button><button data-k="tomadas">Tomadas</button><button data-k="parafusos">Parafusos</button><button data-k="cantos">Cantoneiras</button><button data-k="aparar">Cortar em casa</button><button data-k="furos">Furos e canos</button></div>
   <div class="ck2" role="status" hidden><span></span><button data-modelo="">Voltar ao atual</button></div>
@@ -135,6 +136,8 @@ function setup(){
    else if(d.v){modo=d.v;para();botoes();modo==='vistas'?desenhaVistas():modo==='obra'?desenhaObra():desenha()}
    else if('ensaio' in d)window.open('./ensaio.html?'+new URLSearchParams(m.cfg),'_blank','noopener');
    else if('hist' in d)historico();
+   else if('anda' in d)escolheAndar();
+   else if('dentro' in d){$('.chi')?.remove();entra(true)}
    else if('modelo' in d){$('.chi')?.remove();muda(d.modelo)}
    else if('propostas' in d){tela.close();document.querySelector('#uShow')?.click()}
    else if('fecha' in d)$('.chi').remove();
@@ -157,6 +160,18 @@ function setup(){
   $('.chi')?.remove();const h=document.createElement('div');h.className='chi';h.setAttribute('role','dialog');h.setAttribute('aria-label','Histórico');
   h.innerHTML=`<div><h3>Histórico</h3><button data-modelo="" class="${velho?'':'on'}"><b>Modelo atual</b><small>Cooktop à esquerda, canto de baixo aberto pelos dois lados</small></button>${Object.entries(VELHOS).map(([k,v])=>`<button data-modelo="${k}" class="${velho===k?'on':''}"><b>${v.nome}</b><small>${v.nota}</small></button>`).join('')}<button data-propostas><b>As 12 propostas de cozinha</b><small>Do começo, com móveis prontos de loja e as primeiras versões em L e em U.</small></button><button data-fecha>Fechar</button></div>`;
   tela.append(h);h.querySelector('button').focus();
+ }
+ // Andar pela cozinha: dentro do desenho, ou em tamanho real pela câmera do iPhone (arquivos feitos por ferramentas/marcenaria/ra.mjs).
+ function escolheAndar(){
+  $('.chi')?.remove();const h=document.createElement('div'),ra=document.createElement('a').relList?.supports?.('ar');h.className='chi';h.setAttribute('role','dialog');h.setAttribute('aria-label','Andar pela cozinha');
+  const l=(a,t,n)=>`<a class="ra" rel="ar" href="./assets/cozinha-${a}.usdz?v=1#allowsContentScaling=0"><img alt="" src="./assets/ra.svg"><b>${t}</b><small>${n}</small></a>`;
+  h.innerHTML=`<div><h3>Andar pela cozinha</h3><button data-dentro class="on"><b>Andar dentro do desenho</b><small>O celular é a janela: vire para olhar, use a bolinha para andar e toque nas portas para abrir.</small></button>${ra?`<div class="ras">${l('fechada','Ver no meu espaço','Pela câmera, em tamanho real. Você anda de verdade.')}${l('aberta','Com tudo aberto','O mesmo, com portas e gavetas abertas.')}</div><p class="nota">Precisa de uns 3 × 3 m livres. Aponte para o chão até ela aparecer. Um dedo arrasta, dois dedos giram.</p>`:'<p class="nota">No iPhone, pelo Safari, também dá para ver a cozinha em tamanho real pela câmera e andar em volta.</p>'}<button data-fecha>Fechar</button></div>`;
+  tela.append(h);h.querySelector('button').focus();
+ }
+ function entra(toque){
+  if(!cena){erro3d&&painel();return}
+  para();iso&&isola('');modo='3d';separa=0;sel=null;botoes();vai(ets.length);
+  const a=cena.anda(tela,()=>{botoes();desenha()});if(toque&&matchMedia('(pointer:coarse)').matches)a.gira();
  }
  const tapa=m=>{const l=expostos(m,PEDRA),f=l.filter(e=>/^(frente|moldura)$/.test(e.dono?.mat)).length;return `${l.length-f} brancos e ${f} frapê`};
 const botoes=()=>{
@@ -370,7 +385,7 @@ function criaCena(T,canvas,area,cot,toque){
  r.setPixelRatio(Math.min(2,devicePixelRatio||1));
  const S=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,-3000,3000),alvo=new T.Vector3(),pan=new T.Vector2();
  S.add(new T.HemisphereLight(0xfffaf2,0xd1dfe5,1.95));const sol=new T.DirectionalLight(0xfff8ef,1.85);sol.position.set(-180,370,270);S.add(sol);
- let giro=.32,alto=.3,esc=1,tam=[340,250],M,ult,foco=null;
+ let passeio=null,giro=.32,alto=.3,esc=1,tam=[340,250],M,ult,foco=null;
  const L=(color,o={})=>new T.MeshLambertMaterial({color,...o}),frape={color:0x8c857f,emissive:0x8c857f};
  const liso={tira:L(0xd9b07a),caixa:L(0xf4f1ea),fundo:L(0xe9e5da),frente:L(frape.color,{emissive:frape.emissive}),moldura:L(0x8c857f)},vid=(c,o)=>L(c,cpu?{}:{transparent:true,opacity:o,depthWrite:false,side:T.DoubleSide});
  const raio={tira:vid(0xd98324,.75),caixa:vid(0xe9e2d2,.16),fundo:vid(0xd5dce0,.14),frente:vid(0xa3978a,.3),moldura:vid(0xc58a3c,.42)},marca=L(0x0b6b5b,cpu?{}:{transparent:true,opacity:.8});
@@ -382,18 +397,18 @@ function criaCena(T,canvas,area,cot,toque){
  function ambiente(){
   fixo.clear();const TT=M.cfg.teto,g=n=>{const k=amb[n]=new T.Group();fixo.add(k);return k},el=M.eletros;
   const ch=g('chao');for(let x=0;x<285;x+=55)for(let z=0;z<200;z+=55)poe(ch,[x,-3,z,Math.min(54.5,285-x),3,Math.min(54.5,200-z)],0xd5cfc4);
+  const an=g('anda');for(let x=0;x<285;x+=55)for(let z=200;z<450;z+=55)poe(an,[x,-3,z,Math.min(54.5,285-x),3,54.5],0xd5cfc4);for(const e of TOMADAS){const w=e.larg,v=w>8?8:12,[x,z]=e.parede==='Pia'?[.4,e.canto]:e.parede==='Fundo'?[e.canto,.4]:[284.6,e.canto],b=e.parede==='Fundo'?[w,v,.9]:[.9,v,w],o=poe(an,[x-b[0]/2,e.chao-v/2,z-b[2]/2,...b],0xfafafa);for(const k of [-1.2,1.2])poe(an,[x+(b[2]>b[0]?0:k)-(b[2]>b[0]?.55:.3),e.chao-.8,z+(b[2]>b[0]?k:0)-(b[2]>b[0]?.3:.55),b[2]>b[0]?1.1:.6,1.6,b[2]>b[0]?.6:1.1],0x354043)}
   const f=g('fundo');poe(f,[0,0,-5,285,TT,5],0xe1ded6);for(let x=0;x<285;x+=33)for(let y=0;y<TT-6;y+=50)poe(f,[x+.2,y+.2,-.05,Math.min(32.6,284.8-x),Math.min(49.6,TT-6-y),.1],0xf5f4ed);
   poe(g('esq'),[-5,0,0,5,TT,170],0xe9e7df);poe(g('dir'),[285,0,0,5,TT,166],0xe9e7df);
   const pe=g('pes');for(const [mod,x,z,w,d] of LUGAR(M.med.comCanto,M.med.BL)){const lado=mod==='Pia';for(const [p,q] of lado?pesDe(mod,z,d,x,w,0,M.med.BL):pesDe(mod,x,w,z,d,M.med.cookE,M.med.BL))poe(pe,[lado?q:p,0,lado?p:q,4,15,4],0x354043).userData.mod=mod}
-  const gr=g('granito'),to=g('torneira'),st=0x5d6663;for(const b of PEDRA)poe(gr,b,st);
-  poe(gr,[7,87,66,37,.25,59],0x9aabb0);poe(gr,[8.5,87.1,67.5,34,.3,56],0x657a83);for(const b of [[0,98,95.5,5,2,2],[4,98,95.5,2,19,2],[4,116,95.5,18,2,2],[20,111,95.5,2,6,2]])poe(to,b,0xaab9bf);
+  const gr=g('granito'),to=g('torneira'),st=0x5d6663;const pc=pedraComCuba(PEDRA,GRANITO);for(const b of pc.pedra)poe(gr,b,st);for(const b of pc.cuba)poe(gr,b,0xaeb9bd);poe(gr,pc.ralo,0x6d787c);for(const b of [[0,98,95.5,5,2,2],[4,98,95.5,2,19,2],[4,116,95.5,18,2,2],[20,111,95.5,2,6,2]])poe(to,b,0xaab9bf);
   const cx=M.med.cookX;poe(gr,[cx,87,4,55,1.2,46],0x202626);for(const [x,z] of [[13.5,16],[41.5,16],[13.5,37],[41.5,37]])poe(gr,[cx+x-6,88.2,z-6,12,1.4,12],0x4a5557);
   const ro=g('rodape');for(const [x,z,w,d] of RODAPE)poe(ro,[x,.4,z,w,14.4,d],0xa9afb1);
   const po=g('pontos');for(const p of PONTOS.filter(p=>p.z))poe(po,[.1,p.y-2.5,p.z-2.5,.8,5,5],parseInt(p.cor.slice(1),16));for(const [a,b] of PROIBIDO)poe(po,[.05,88,a,.3,TT-88,b-a],0xffffff).material=vid(0xb3261e,.24);
   const fi=g('fios');for(const n of M.obra.novas){for(let i=1;i<n.fio.length;i++){const [a,b]=n.fio[i-1],[c,d]=n.fio[i];poe(fi,[Math.min(a,c)-1,Math.min(b,d)-1,0,Math.abs(a-c)+2,Math.abs(b-d)+2,1],0xffffff)}poe(fi,[n.canto-n.larg/2,n.chao-n.alt/2,0,n.larg,n.alt,3.5],0xffffff);for(const k of [-1.2,1.2])poe(fi,[n.canto+k-.3,n.chao-.9,3.5,.6,1.8,.15],0x354043)}
   const e=g('eletros'),d=el.depurador;poe(e,d,0xf3f3f0);poe(e,[d[0]+30,d[1]+3,d[5],20,2,.3],0x9aa5a8);
   const k=el.micro;poe(e,k,0xeceeee);poe(e,[k[0]+3,k[1]+4,k[2]+k[5],35,22,.4],0x59656a);poe(e,[k[0]+41,k[1]+4,k[2]+k[5],8,22,.4],0xb9c2c4);
-  const q=el.geladeira,h=Math.round(q[4]*.67),vg=vid(0xb9c6cb,.38),ini=e.children.length;poe(e,[q[0]+6,0,q[2],q[3]-6,q[4],q[5]],0xaab9bf);poe(e,[q[0],2,q[2],5.9,h-2,q[5]],0xd0d7d9);poe(e,[q[0],h+1,q[2],5.9,q[4]-h-1,q[5]],0xd0d7d9);poe(e,[q[0]-1.2,h-34,q[2]+4,1.2,28,2],0x354043);poe(e,[q[0]-1.2,h+5,q[2]+4,1.2,22,2],0x354043);e.children.slice(ini,ini+3).forEach(o=>o.material=vg);
+  const q=el.geladeira,h=Math.round(q[4]*.67),vg=vid(0xb9c6cb,.38),ini=e.children.length;poe(e,[q[0]+6,0,q[2],q[3]-6,q[4],q[5]],0xaab9bf);poe(e,[q[0],2,q[2],5.9,h-2,q[5]],0xd0d7d9);poe(e,[q[0],h+1,q[2],5.9,q[4]-h-1,q[5]],0xd0d7d9);poe(e,[q[0]-1.2,h-34,q[2]+4,1.2,28,2],0x354043);poe(e,[q[0]-1.2,h+5,q[2]+4,1.2,22,2],0x354043);e.children.slice(ini,ini+3).forEach(o=>{o.userData.cheio=o.material;o.userData.vidro=o.material=vg});
  }
  const V=a=>new T.Vector3(...a),porta=p=>/^(Porta|Frente)/.test(p.nome);
  // Não abrem junto com a vizinha: no canto, uma porta passa na frente da outra.
@@ -430,9 +445,9 @@ function criaCena(T,canvas,area,cot,toque){
  }
  const I=new T.Matrix4(),rosa=new T.MeshBasicMaterial({color:0xff1fa2});let rosas=[];
  function matriz(x,u){
-  const mt=I.clone();if(u.aberto&&!(presa(x.p)&&!u.iso)){
-   if(x.eixo)mt.multiply(new T.Matrix4().makeTranslation(x.eixo.c)).multiply(new T.Matrix4().makeRotationAxis(x.eixo.a,x.eixo.s*u.aberto*abreAng(x.p))).multiply(new T.Matrix4().makeTranslation(x.eixo.c.clone().negate()));
-   else if(/gaveta|^Frente/.test(x.p.nome)){const n=+(x.p.nome.match(/\d/)?.[0]||1);mt.makeTranslation(V(x.p.fr).multiplyScalar(u.aberto*(x.p.mod==='Temperos'?34:12+9*(n-1))))}
+  const mt=I.clone(),ab=passeio?x.ab||0:u.aberto;if(ab&&(passeio||!(presa(x.p)&&!u.iso))){
+   if(x.eixo)mt.multiply(new T.Matrix4().makeTranslation(x.eixo.c)).multiply(new T.Matrix4().makeRotationAxis(x.eixo.a,x.eixo.s*ab*(passeio&&x.p.limite?1.5:abreAng(x.p)))).multiply(new T.Matrix4().makeTranslation(x.eixo.c.clone().negate()));
+   else if(/gaveta|^Frente/.test(x.p.nome)){const n=+(x.p.nome.match(/\d/)?.[0]||1);mt.makeTranslation(V(x.p.fr).multiplyScalar(ab*(passeio?42:x.p.mod==='Temperos'?34:12+9*(n-1))))}
   }
   return mt;
  }
@@ -443,7 +458,7 @@ function criaCena(T,canvas,area,cot,toque){
   return d;
  }
  function desenha(u){
-  if(!M)return;ult=u;const {ver,iso}=u,toda=!iso,corte=ver.aparar&&toda&&u.passo===u.ets.length&&!u.separa&&!u.aberto,raioX=ver.raio||corte;
+  if(!M)return;ult=u;if(passeio)u={...u,ver:{...u.ver,raio:false,portas:true,moldura:true,aereos:true,balcoes:true,granito:true,aparar:false,parafusos:passeio.ferr,cantos:passeio.ferr},iso:'',aberto:0,separa:0,sel:null};const {ver,iso}=u,toda=!iso,corte=ver.aparar&&toda&&u.passo===u.ets.length&&!u.separa&&!u.aberto,raioX=ver.raio||corte;
   const vis=new Map();
   for(const x of pecas){
    const {p}=x,i=u.ets.findIndex(e=>e.sel(p)),g=x.g;
@@ -464,6 +479,7 @@ function criaCena(T,canvas,area,cot,toque){
   amb.torneira.visible=toda&&ver.balcoes&&!raioX&&at('granito');amb.granito.visible=amb.torneira.visible&&ver.granito;amb.eletros.visible=toda&&!raioX&&at('eletros');amb.pes.visible=toda&&ver.balcoes;if(toda)for(const o of amb.pes.children)o.visible=u.ets.findIndex(e=>e.sel({mod:o.userData.mod,nome:'Base'}))<u.passo;amb.rodape.visible=toda&&ver.balcoes&&!raioX&&at('rodape');
   amb.eletros.children.forEach(o=>o.visible=true);
   for(const k of ['chao','fundo'])amb[k].visible=toda;amb.fundo.visible=toda&&Math.cos(giro)>-.05;amb.fios.visible=amb.fundo.visible&&u.passo===u.ets.length;amb.esq.visible=toda&&Math.sin(giro)>-.03;amb.dir.visible=toda&&Math.sin(giro)<.03;amb.pontos.visible=raioX&&amb.esq.visible;
+  amb.anda.visible=!!passeio;for(const o of amb.eletros.children)if(o.userData.vidro)o.material=passeio?o.userData.cheio:o.userData.vidro;if(passeio){for(const k of ['fundo','esq','dir','fios'])amb[k].visible=true;if(!passeio.ferr)for(const x of ferr)if(x.f.tipo==='trilho'){const g=pecas.find(q=>q.p.mod===x.f.mod&&/^Lateral/.test(q.p.nome));x.o.visible=!!g?.g.visible}return}
   if(foco!==iso){foco=iso;centra(iso)}
   logo();
  }
@@ -474,7 +490,7 @@ function criaCena(T,canvas,area,cot,toque){
    bb.getCenter(alvo);const s=bb.getSize(new T.Vector3()),d=s.length()*1.12;tam=[d,d*.86];giro=(x.frente[0]>0?Math.PI/2:x.frente[0]<0?-Math.PI/2:0)+(x.frente[0]>0?-.5:.5);alto=.32}
  }
  function pinta(){
-  const w=area.clientWidth,h=area.clientHeight;if(!w||!h||!M||!ult)return;
+  const w=area.clientWidth,h=area.clientHeight;if(!w||!h||!M||!ult||passeio)return;
   r.setSize(w,h,false);const k=Math.max(tam[1]*(1+.25*ult.separa)/h,tam[0]*(1+.2*ult.separa)/w)/esc;Object.assign(cam,{left:-w*k/2,right:w*k/2,top:h*k/2,bottom:-h*k/2});cam.updateProjectionMatrix();
   cam.position.copy(alvo).addScaledVector(new T.Vector3(Math.sin(giro)*Math.cos(alto),Math.sin(alto),Math.cos(giro)*Math.cos(alto)),900);cam.lookAt(alvo);cam.updateMatrixWorld();
   cam.position.addScaledVector(new T.Vector3().setFromMatrixColumn(cam.matrixWorld,0),-pan.x*k).addScaledVector(new T.Vector3().setFromMatrixColumn(cam.matrixWorld,1),pan.y*k);cam.updateMatrixWorld();
@@ -509,6 +525,23 @@ function criaCena(T,canvas,area,cot,toque){
   if(!ult.iso&&ult.ver.aereos){const m=M.med;linha([106,87,59],[106,m.yn,59],num(m.yn-87),'#a4570c');linha([m.cookX+27.5,87,50],[m.cookX+27.5,m.yd,50],num(m.yd-87),'#a4570c');linha([60,m.y1+m.t,30],[60,M.cfg.teto,30],num(m.ft),'#a4570c')}
   cot.setAttribute('viewBox',`0 0 ${w} ${h}`);cot.innerHTML=li+`<g fill="#fff" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="650">${tx}</g>`;
  }
+  // ---------- andar pela cozinha
+ function anda(tela,fim){
+  const olho=new T.PerspectiveCamera(68,1,1.5,1500),abertos=new Set(),movel=x=>/^Porta/.test(x.p.nome)&&x.eixo&&!x.p.sobe||/gaveta/i.test(x.p.nome)&&x.p.mat!=='tira'||x.p.nome==='Frente do temperos',grupo=x=>/^Porta/.test(x.p.nome)?[x]:pecas.filter(q=>q.p.mod===x.p.mod&&movel(q)&&!/^Porta/.test(q.p.nome)&&(x.p.mod==='Temperos'||q.p.nome.match(/\d/)?.[0]===x.p.nome.match(/\d/)?.[0]));
+  passeio={cam:olho,ferr:false};for(const x of pecas){x.ab=0;x.vaiA=0}
+  const el=M.eletros,fixas=[...PEDRA,el.depurador,el.micro,el.geladeira];let caixas=[],refaz=()=>{caixas=[...fixas,...pecas.filter(x=>!x.vaiA).map(x=>x.p.box)]};refaz();
+  const poeAb=(xs,v)=>{for(const x of xs)x.vaiA=v;refaz()},u=ult;desenha(u);
+  return andar(tela,area,{T,canvas,cam:olho,caixas:()=>caixas,
+   aplica(){const w=area.clientWidth,h=area.clientHeight;if(!w||!h)return;r.setSize(w,h,false);olho.aspect=w/h;olho.fov=w<h?74:58;olho.updateProjectionMatrix();olho.updateMatrixWorld();cot.innerHTML='';r.render(S,olho)},
+   anima(dt){let m=false;for(const x of pecas)if(x.ab!==x.vaiA){const d=dt/.55;x.ab=x.vaiA>x.ab?Math.min(x.vaiA,x.ab+d):Math.max(x.vaiA,x.ab-d);m=true}if(m)desenha(ult);return m},
+   tudo(v){poeAb(pecas.filter(x=>movel(x)&&!(v&&presa(x.p))),v?1:0)},ferragens(v){passeio.ferr=v;desenha(ult)},
+   toca(x,y){const ray=new T.Raycaster();S.updateMatrixWorld();ray.setFromCamera(new T.Vector2(x*2-1,1-y*2),olho);
+    const t=ray.intersectObjects(pecas.filter(q=>q.g.visible).map(q=>q.o).concat(amb.granito.children,ferr.filter(f=>f.f.tipo==='puxador'&&f.o.visible).flatMap(f=>f.o.children)),false)[0]?.object;if(!t)return'';
+    const q=pecas.find(q=>q.o===t)||ferr.find(f=>f.o.children.includes(t))?.dono;if(!q)return'Bancada de granito, 20 mm, a 87 cm do chão';
+    if(movel(q)){const v=q.vaiA?0:1;poeAb(grupo(q),v);if(/^Porta/.test(q.p.nome)||v)return`${q.p.mod}: ${q.p.nome.toLowerCase()}`;return''}
+    return `${q.p.nome}, ${q.p.mod}: ${num(q.p.C)} × ${num(q.p.L)} × ${q.p.esp} mm`}
+  },()=>{passeio=null;for(const x of pecas)x.ab=x.vaiA=0;fim()});
+ }
  let pede=0;const logo=()=>{if(!pede)pede=requestAnimationFrame(()=>{pede=0;pinta()})};
  const zoom=k=>{const n=Math.max(.5,Math.min(9,esc*k));pan.multiplyScalar(n/esc);esc=n};
  const dedos=new Map();let mexeu=0,dist=0,meio=null,vez=0,onde='';
@@ -526,6 +559,6 @@ function criaCena(T,canvas,area,cot,toque){
   vez=k===onde&&ult.ver.raio?vez+1:0;onde=k;if(h.length)toque(h[vez%h.length]);
  };
  canvas.oncontextmenu=e=>e.preventDefault();canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0012));logo()},{passive:false});
- return {mostra,desenha,viraCorte(){centra('');giro=-.42;alto=.2;esc=.9;pan.set(-14,0)},centra(){centra(ult?.iso||'');ult&&desenha(ult)},zoom(k){zoom(k);logo()}};
+ return {mostra,desenha,anda,viraCorte(){centra('');giro=-.42;alto=.2;esc=.9;pan.set(-14,0)},centra(){centra(ult?.iso||'');ult&&desenha(ult)},zoom(k){zoom(k);logo()}};
 }
 if(menu)setup();
