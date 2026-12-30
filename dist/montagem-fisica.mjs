@@ -1,5 +1,5 @@
 // cm no espaço, mm no arquivo. Encaixe cinemático de sólidos rígidos.
-import {JUNTO,PEDRA,RODAPE,paraCentral} from './conjunto-modelo.mjs?v=57'
+import {JUNTO,PEDRA,RODAPE,paraCentral} from './conjunto-modelo.mjs?v=58'
 const axes=[0,1,2],tol=.015,rad=Math.PI/180
 export const shift=(b,v,k)=>b.map((x,i)=>i<3?x+k*v[i]:x)
 const label=p=>p.mod+' · '+p.nome

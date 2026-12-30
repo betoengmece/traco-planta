@@ -140,7 +140,7 @@ export function cozinha(cfg={}){
  const FA=0,FL=0,Hc=H;
  // 1. canto em L, igual ao módulo Aéreo L 2 portas da central: só peças retas, tudo emendado no canto. As duas portas giram nas pontas.
  const VAO=81,XD=107,XC=XD+VAO,WC=64,XP=XC+WC,WP=285-3-XP,PT=D+2.2,Xg=XD-t-FL,Ze=167-t-FL,xL=r1((Xg-.15+PT)/2),zL=r1((Ze/3+PT-.15)*.75),cookE=c.cook==='esq',XDn=cookE?xL:XD,MEIO=102.2,WD=cookE?r1(2*(MEIO-xL)):VAO,XG=cookE?xL+WD:xL,n=cookE?XC-XG:Xg-xL,cq='Aéreo do canto';
- const canto=(()=>{const h=Hc,I=xL-E,K=zL-E,B=(x,y,z,a,b,c)=>[x,y0+y,z,a,b,c],P=28,zp=2.65+P,q=(nome,C,L,box,mais={})=>pecas.push({mod:cq,grupo:'aereo',nome,C:r1(C*10),L:r1(L*10),esp:18,box,mat:'caixa',manual:false,...mais}),fx={frente:X};
+ const canto=(()=>{const h=Hc,I=xL-E,K=zL-E,B=(x,y,z,a,b,c)=>[x,y0+y,z,a,b,c],P=BL?27.5:28,zp=2.65+P,q=(nome,C,L,box,mais={})=>pecas.push({mod:cq,grupo:'aereo',nome,C:r1(C*10),L:r1(L*10),esp:18,box,mat:'caixa',manual:false,...mais}),fx={frente:X};
   mods.push({nome:'Aéreo do canto em L',chave:cq,grupo:'aereo',med:[xL,h,zL],frente:Z,emL:true});
   q('Base',I,D,B(0,0,0,I,E,D));q('Base y',K-D,D,B(0,0,D,D,E,K-D),fx);q('Lateral direita',h,D,B(I,0,0,E,h,D));q('Tampo',I,D,B(0,h-E,0,I,E,D));q('Tampo y',K-D,D,B(0,h-E,D,D,E,K-D),fx);
   q('Travessa de fixação',I,10,B(0,h-E-10,0,I,10,E));q('Travessa de reforço',I,9,B(0,E,0,I,9,E));
@@ -167,6 +167,11 @@ export function cozinha(cfg={}){
   if(cookE){const w=zp-E/2,yr=y0+h/2;q('Ripa da prateleira',I-2.45,5,B(2.45,h/2-5,zp-E,I-2.45,5,E),{frente:neg(Y)});
    for(const y of [yr-4.1,yr-2]){obra(cq,'aereo','longo',PF,[xL,y,w],neg(X));ferr.at(-1).banca=true;obra(cq,'aereo','m50',5,[0,y,w],X);ferr.at(-1).banca=true}
    if(BL)for(const x of [15,34,53]){ct(x,zp-E-1.2);ferr.at(-1).obra=true}else for(const x of [15,30,45,60]){obra(cq,'aereo','longo',PF,[x,yr+E,w],neg(Y));ferr.at(-1).banca=true}}
+  // Coluna em L no encontro das portas, como a dos balcões: atrás da fresta aparece ela, e não o armário por dentro. 4 cm à vista de cada lado, da cor das portas.
+  if(BL){const X=4,a=D-E;q('Coluna do canto',h-2*E,E+X,B(a,E,a,E+X,h-2*E,E),{mat:'frente'});q('Coluna do canto y',h-2*E,X,B(a,E,D,E,h-2*E,X),{mat:'frente',...fx});
+   for(const [f,s] of [[0,1],[h,-1]]){for(const x of [a+1.3,a+4.4])jt('S','y',f,s,[x,0,D-E/2]);jt('S','y',f,s,[D-E/2,0,D+2.2])}
+   for(const y of [10,45,60]){obra(cq,'aereo','longo',PF,[D-E/2,y0+y,a],Z);ferr.at(-1).banca=true} // uma na outra, por dentro
+   for(const y of [h/2-3.8,h/2-1.6]){obra(cq,'aereo','uniao',3,[D-E/2+.3,y0+y,zp-E],Z);ferr.at(-1).banca=true}} // a ripa da prateleira segura o meio dela
   for(const x of [8,xL/2,xL-8])obra(cq,'aereo','parede',9,[x,y0+h-E-5,2.5],neg(Z),.6);for(const z of [40,61])obra(cq,'aereo','parede',9,[2.5,y0+h-E-5,z],neg(X),.6);
   sarrafo(cq,fundo(0,y0),2.3,I-2.8,h,[8,xL/2,xL-8]);sarrafo(cq+', lado da pia',esq(0,y0),D+7,K-D-7.5,h,[D+11,61]);
   const C=h*10-41,y=h-.3-C/10,wa=xL-V-PT,wb=zL-V-PT,pux=b=>ferr.push({mod:cq,grupo:'aereo',tipo:'puxador',box:b});
@@ -358,7 +363,7 @@ function detalha(m){
   else if(p.nome==='Tampa da janela'||/^(Fechamento$|Vista|Régua)/.test(p.nome)&&p.mat==='frente')f.push('C1','C2','L1','L2');
   else if(p.mat==='moldura')f.push(...(/engrosso|2ª/.test(p.nome)?[]:/^(Travessa|Prateleira) do nicho/.test(p.nome)?['C1','C2']:/^Lateral/.test(p.nome)?['C1','L1','L2']:['C1']));
   else if(/^Lateral/.test(p.nome))f.push('C1','L1','L2');
-  else if(/^Coluna da quina/.test(p.nome))f.push('C1','C2');
+  else if(/^Coluna d[ao] (quina|canto)/.test(p.nome))f.push('C1','C2');
   else if(p.nome==='Prateleira da cuba')f.push('C1','C2','L1','L2'); // fica embaixo de água: selada em toda a volta
   else if(/^(Base|Tampo|Prateleira|Divisória|Montante|Travessa d|Contra|Batente|Ripa)/.test(p.nome))f.push('C1');
   // em 36 mm a borda à vista leva uma fita só, de 45 mm, colada depois do engrosso
@@ -416,6 +421,7 @@ function detalha(m){
   if(h>=w)p.rasgos.push([r1(x),r1(w+.7),7.5]);else p.rasgoL=[r1(y),r1(h+.7),7.5];
  }
  for(const p of m.pecas)if(p.grupo!=='balcao'&&(p.C<200||p.L<200)&&p.furos.length&&(p.C<200&&p.L<200||p.L<60))p.manual=true;
+ for(const p of m.pecas)if(/^Coluna d/.test(p.nome)&&p.L<70&&p.furos.length)p.manual=true; // a central recusa usinar peça com menos de 70
  for(const p of m.pecas)if(p.L>1000&&p.furos.length)p.manual=true; // a central só usina com L até 1000 e C a partir de 200
 }
 
